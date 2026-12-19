@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mayur Hurpude — UX/UI &amp; Brand Designer | Pixel Valley Portfolio</title>
+  <!-- Tailwind CSS for responsive layout helpers -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Retro Pixel & Clean Body Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&family=VT323&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            pixel: ['"Press Start 2P"', 'monospace'],
+            silk: ['"Silkscreen"', 'monospace'],
+            vt: ['"VT323"', 'monospace'],
+            sans: ['"Space Grotesk"', 'sans-serif'],
+          },
+          colors: {
+            pxInk: '#1b1626',
+            pxCream: '#fff8eb',
+            pxPaper: '#f5ebd6',
+            pxMint: '#6ee7b7',
+            pxGold: '#fbbf24',
+            pxCoral: '#ff6b4a',
+            pxSky: '#6ec6ff',
+            pxSkyLight: '#bde6ff',
+            pxPine: '#1e5245',
+            pxPineDark: '#12362d',
+            pxSunsetTop: '#23163b',
+            pxSunsetMid: '#7c2d5c',
+            pxSunsetLow: '#f26a4b',
+            pxSunsetGlow: '#ffd166',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Global crisp pixel rendering helpers */
+    * {
+      box-sizing: border-box;
+    }
+    html, body {
+      overflow-x: hidden;
+      background-color: #1b1626;
+      color: #1b1626;
+    }
+    .pixel-art {
+      image-rendering: pixelated;
+      shape-rendering: crispEdges;
+    }
+
+    /* Stepped pixel border / window frame */
+    .pixel-box {
+      position: relative;
+      border: 4px solid #1b1626;
+      box-shadow:
+        6px 6px 0px #1b1626,
+        inset -4px -4px 0px rgba(27, 22, 38, 0.12),
+        inset 4px 4px 0px rgba(255, 255, 255, 0.65);
+    }
+    .pixel-box-dark {
+      position: relative;
+      border: 4px solid #1b1626;
+      box-shadow:
+        6px 6px 0px #0d0a14,
+        inset -4px -4px 0px rgba(0, 0, 0, 0.35),
+        inset 4px 4px 0px rgba(255, 255, 255, 0.14);
+    }
+
+    /* Chunky tactile pixel button */
+    .pixel-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border: 4px solid #1b1626;
+      box-shadow:
+        4px 4px 0px #1b1626,
+        inset -3px -3px 0px rgba(27, 22, 38, 0.2),
+        inset 3px 3px 0px rgba(255, 255, 255, 0.5);
+      transition: transform 0.1s steps(2), box-shadow 0.1s steps(2);
+      cursor: pointer;
+    }
+    .pixel-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow:
+        6px 6px 0px #1b1626,
+        inset -3px -3px 0px rgba(27, 22, 38, 0.2),
+        inset 3px 3px 0px rgba(255, 255, 255, 0.65);
+    }
+    .pixel-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px #1b1626;
+    }
+
+    /* Filter button active state */
+    .filter-btn.active {
+      background-color: #1b1626;
+      color: #ffd166;
+      box-shadow: 2px 2px 0px #ff6b4a;
+    }
+
+    /* Floating pixel clouds */
+    @keyframes cloudDrift {
+      0% { transform: translateX(-10vw); }
+      100% { transform: translateX(110vw); }
+    }
+    .cloud-slow {
+      animation: cloudDrift 48s linear infinite;
+    }
+    .cloud-med {
+      animation: cloudDrift 34s linear infinite;
+      animation-delay: -16s;
+    }
+    .cloud-fast {
+      animation: cloudDrift 26s linear infinite;
+      animation-delay: -8s;
+    }
+
+    /* Character gentle idle bob */
+    @keyframes bobIdle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .bob-idle {
+      animation: bobIdle 1.8s steps(3) infinite;
+    }
+
+    /* Twinkling pixel stars */
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.25; transform: scale(0.75); }
+    }
+    .star-1 { animation: twinkle 2.2s steps(2) infinite; }
+    .star-2 { animation: twinkle 3.1s steps(2) infinite 0.8s; }
+    .star-3 { animation: twinkle 2.7s steps(2) infinite 1.4s; }
+
+    /* Retro marquee strip */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 28s linear infinite;
+    }
+
+    /* Custom subtle scanline / dot texture for retro screen feel */
+    .pixel-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(27, 22, 38, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(27, 22, 38, 0.06) 1px, transparent 1px);
+      background-size: 24px 24px;
+    }
+
+    /* Pixel laptop mockup styling */
+    .laptop-screen {
+      border: 4px solid #1b1626;
+      background: #14111d;
+      box-shadow: inset 0 0 0 3px #302842;
+      position: relative;
+      overflow: hidden;
+    }
+    .laptop-base {
+      height: 14px;
+      background: #d8cfc0;
+      border: 4px solid #1b1626;
+      border-top: none;
+      margin: 0 -10px;
+      position: relative;
+      box-shadow: inset -4px -3px 0px #a89f90, 4px 4px 0px #1b1626;
+    }
+    .laptop-notch {
+      width: 48px;
+      height: 5px;
+      background: #1b1626;
+      margin: 0 auto;
+    }
+
+    /* Inventory slot tooltip */
+    .inv-slot {
+      position: relative;
+      transition: transform 0.12s steps(2), background-color 0.12s;
+    }
+    .inv-slot:hover {
+      transform: translateY(-3px);
+      background-color: #ffd166;
+    }
+    .inv-slot .inv-tip {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(4px);
+      transition: opacity 0.15s, transform 0.15s;
+    }
+    .inv-slot:hover .inv-tip {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .modal-open {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-pxGold selection:text-pxInk">
+
+  <!-- =================================================================
+       STICKY RETRO OS TOP BAR
+  ================================================================== -->
+  <header class="sticky top-0 z-40 border-b-4 border-pxInk bg-pxCream/95 backdrop-blur-sm">
+    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6 lg:px-8">
+      <!-- Brand Monogram -->
+      <a href="#top" class="flex items-center gap-2.5 group">
+        <div class="flex h-10 w-10 items-center justify-center border-4 border-pxInk bg-pxCoral font-pixel text-[11px] text-pxCream shadow-[3px_3px_0_#1b1626] transition-transform group-hover:-rotate-6">
+          MH
+        </div>
+        <div class="leading-tight">
+          <p class="font-pixel text-[10px] sm:text-[11px] tracking-tight text-pxInk">MAYUR.EXE</p>
+          <p class="font-silk text-[10px] uppercase text-pxPine">LVL 08 · UX/UI</p>
+        </div>
+      </a>
+
+      <!-- Navigation Links -->
+      <nav class="hidden items-center gap-5 font-silk text-[11px] uppercase md:flex">
+        <a href="#about" class="hover:text-pxCoral transition-colors">About</a>
+        <a href="#brands" class="hover:text-pxCoral transition-colors">Brands</a>
+        <a href="#work" class="hover:text-pxCoral transition-colors">Work</a>
+        <a href="#quests" class="hover:text-pxCoral transition-colors">Quests</a>
+        <a href="#contact" class="hover:text-pxCoral transition-colors">Contact</a>
+      </nav>
+
+      <!-- Live Clock + Behance CTA -->
+      <div class="flex items-center gap-2.5">
+        <div class="hidden items-center gap-2 border-2 border-pxInk bg-pxPaper px-2.5 py-1 font-silk text-[10px] uppercase sm:flex">
+          <span class="h-2.5 w-2.5 bg-emerald-500 border border-pxInk animate-pulse"></span>
+          <span>IND · <span id="ist-clock">--:-- IST</span></span>
+        </div>
+        <a
+          href="https://www.behance.net/mayur_ux"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="pixel-btn bg-pxGold px-3 py-1.5 font-pixel text-[9px] uppercase text-pxInk"
+        >
+          Behance ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- =================================================================
+         1. HERO SECTION — PIXEL-ART ALPINE VALLEY
+    ================================================================== -->
+    <section
+      class="relative min-h-[88vh] w-full overflow-hidden border-b-4 border-pxInk flex flex-col justify-between"
+      style="background: linear-gradient(180deg, #4ba3f7 0%, #8cd1ff 48%, #d4f0ff 78%, #ffe7c2 100%);"
+    >
+      <!-- Pixel Sun -->
+      <div class="pointer-events-none absolute right-[8%] top-[10%] sm:right-[14%] sm:top-[12%]" aria-hidden="true">
+        <svg width="96" height="96" viewBox="0 0 16 16" class="pixel-art drop-shadow-[6px_6px_0_rgba(242,106,75,0.35)]">
+          <rect x="5" y="1" width="6" height="14" fill="#ffd166" />
+          <rect x="1" y="5" width="14" height="6" fill="#ffd166" />
+          <rect x="3" y="3" width="10" height="10" fill="#ffd166" />
+          <rect x="4" y="4" width="8" height="8" fill="#fff2a6" />
+        </svg>
+      </div>
+
+      <!-- Drifting Pixel Clouds -->
+      <div class="pointer-events-none absolute inset-x-0 top-12 overflow-hidden" aria-hidden="true">
+        <div class="cloud-slow absolute top-0">
+          <svg width="140" height="56" viewBox="0 0 28 11" class="pixel-art opacity-95">
+            <rect x="6" y="1" width="10" height="4" fill="#ffffff" />
+            <rect x="2" y="4" width="24" height="6" fill="#ffffff" />
+            <rect x="4" y="8" width="20" height="2" fill="#d9efff" />
+          </svg>
+        </div>
+        <div class="cloud-med absolute top-20">
+          <svg width="110" height="44" viewBox="0 0 22 9" class="pixel-art opacity-85">
+            <rect x="5" y="1" width="9" height="3" fill="#ffffff" />
+            <rect x="1" y="3" width="20" height="5" fill="#ffffff" />
+            <rect x="3" y="6" width="16" height="2" fill="#d9efff" />
+          </svg>
+        </div>
+        <div class="cloud-fast absolute top-36">
+          <svg width="88" height="36" viewBox="0 0 18 7" class="pixel-art opacity-75">
+            <rect x="4" y="0" width="8" height="3" fill="#ffffff" />
+            <rect x="0" y="2" width="18" height="4" fill="#ffffff" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Hero Foreground Content -->
+      <div class="relative z-20 mx-auto w-full max-w-6xl px-4 pt-12 text-center sm:px-6 sm:pt-16 lg:pt-20">
+        <!-- Status Badges -->
+        <div class="mb-6 flex flex-wrap items-center justify-center gap-3">
+          <span class="border-2 border-pxInk bg-pxCream px-3 py-1 font-silk text-[10px] uppercase shadow-[3px_3px_0_#1b1626]">
+            ★ Creative Design Manager @ StayVista
+          </span>
+          <span class="border-2 border-pxInk bg-pxMint px-3 py-1 font-silk text-[10px] uppercase shadow-[3px_3px_0_#1b1626]">
+            ● Indore, India
+          </span>
+        </div>
+
+        <!-- Main Title -->
+        <h1 class="font-pixel text-2xl leading-[1.4] text-pxInk sm:text-4xl lg:text-5xl drop-shadow-[4px_4px_0_rgba(255,255,255,0.85)]">
+          MAYUR HURPUDE
+        </h1>
+
+        <p class="mx-auto mt-4 inline-block border-4 border-pxInk bg-pxInk px-4 py-2 font-pixel text-[10px] uppercase tracking-wider text-pxGold sm:text-xs shadow-[4px_4px_0_#ff6b4a]">
+          UX/UI &amp; BRAND DESIGNER
+        </p>
+
+        <p class="mx-auto mt-6 max-w-2xl border-2 border-pxInk bg-pxCream/90 px-4 py-3 font-sans text-base font-medium leading-relaxed text-pxInk shadow-[4px_4px_0_#1b1626] sm:text-lg">
+          &ldquo;Design the <span class="font-bold text-pxCoral">right thing</span> and design the thing
+          <span class="font-bold underline decoration-pxGold decoration-4 underline-offset-4">right</span>.&rdquo;
+        </p>
+
+        <!-- Primary CTAs -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
+          <a
+            href="#work"
+            class="pixel-btn bg-pxCoral px-5 py-3 font-pixel text-[10px] uppercase text-pxCream sm:text-xs"
+          >
+            ▶ PLAY / EXPLORE WORK
+          </a>
+          <a
+            href="https://www.behance.net/mayur_ux"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pixel-btn bg-pxCream px-5 py-3 font-pixel text-[10px] uppercase text-pxInk sm:text-xs"
+          >
+            BEHANCE ↗
+          </a>
+        </div>
+      </div>
+
+      <!-- Layered Pixel-Art Alpine Valley Mountains + Pine Trees + Character -->
+      <div class="relative z-10 mt-10 w-full sm:mt-14" id="hero-parallax">
+        <!-- Charming CSS/SVG Pixel Character Standing in the Valley -->
+        <div class="pointer-events-none absolute bottom-[36%] left-1/2 z-30 -translate-x-1/2 bob-idle sm:bottom-[40%]">
+          <svg width="76" height="92" viewBox="0 0 19 23" class="pixel-art drop-shadow-[4px_4px_0_rgba(27,22,38,0.4)]">
+            <!-- Ground shadow -->
+            <rect x="4" y="21" width="11" height="2" fill="rgba(27,22,38,0.28)" />
+            <!-- Cap / Hair -->
+            <rect x="5" y="1" width="9" height="3" fill="#ff6b4a" />
+            <rect x="4" y="3" width="11" height="2" fill="#1b1626" />
+            <!-- Head / Face -->
+            <rect x="5" y="5" width="9" height="6" fill="#f3c69f" />
+            <!-- Glasses -->
+            <rect x="5" y="7" width="4" height="2" fill="#1b1626" />
+            <rect x="10" y="7" width="4" height="2" fill="#1b1626" />
+            <rect x="9" y="7" width="1" height="1" fill="#1b1626" />
+            <rect x="6" y="7" width="1" height="1" fill="#8cd1ff" />
+            <rect x="11" y="7" width="1" height="1" fill="#8cd1ff" />
+            <!-- Smile -->
+            <rect x="8" y="10" width="3" height="1" fill="#b86b52" />
+            <!-- Hoodie / Torso -->
+            <rect x="4" y="11" width="11" height="6" fill="#2d6a5b" />
+            <rect x="7" y="11" width="5" height="2" fill="#ffd166" />
+            <!-- Arms holding mini stylus/tablet -->
+            <rect x="2" y="12" width="2" height="4" fill="#f3c69f" />
+            <rect x="15" y="12" width="2" height="4" fill="#f3c69f" />
+            <rect x="14" y="11" width="4" height="5" fill="#1b1626" />
+            <rect x="15" y="12" width="2" height="3" fill="#6ee7b7" />
+            <!-- Pants & Boots -->
+            <rect x="5" y="17" width="4" height="3" fill="#1b1626" />
+            <rect x="10" y="17" width="4" height="3" fill="#1b1626" />
+            <rect x="4" y="20" width="5" height="2" fill="#5c3a21" />
+            <rect x="10" y="20" width="5" height="2" fill="#5c3a21" />
+          </svg>
+        </div>
+
+        <!-- Back Mountain Range -->
+        <svg viewBox="0 0 1200 220" preserveAspectRatio="none" class="block h-28 w-full pixel-art sm:h-44 lg:h-52">
+          <!-- Distant alpine peaks -->
+          <polygon points="0,220 0,130 90,70 180,130 280,45 390,120 510,60 630,135 760,35 890,125 1020,55 1130,115 1200,80 1200,220" fill="#6b8eb5" />
+          <!-- Snow caps -->
+          <polygon points="280,45 245,74 265,70 280,82 298,68 316,74" fill="#f0f7ff" />
+          <polygon points="760,35 720,66 742,60 760,76 780,62 800,66" fill="#f0f7ff" />
+          <polygon points="1020,55 985,80 1008,76 1020,88 1038,74 1054,80" fill="#f0f7ff" />
+          <!-- Mid-ground pine ridge -->
+          <polygon points="0,220 0,155 140,110 290,165 450,125 600,170 740,120 920,168 1090,115 1200,150 1200,220" fill="#2e6f5c" />
+          <!-- Foreground grass meadow -->
+          <rect x="0" y="168" width="1200" height="52" fill="#3b946a" />
+          <rect x="0" y="168" width="1200" height="8" fill="#6ee7b7" />
+          <rect x="0" y="206" width="1200" height="14" fill="#1e5245" />
+          <!-- Pixel pine trees left & right -->
+          <g fill="#12362d">
+            <rect x="60" y="128" width="8" height="44" fill="#5c3a21" />
+            <polygon points="64,76 34,128 94,128" />
+            <polygon points="64,98 26,144 102,144" />
+
+            <rect x="130" y="138" width="8" height="34" fill="#5c3a21" />
+            <polygon points="134,96 108,138 160,138" />
+
+            <rect x="1050" y="130" width="8" height="42" fill="#5c3a21" />
+            <polygon points="1054,78 1024,130 1084,130" />
+            <polygon points="1054,102 1018,146 1090,146" />
+
+            <rect x="1125" y="140" width="8" height="32" fill="#5c3a21" />
+            <polygon points="1129,102 1104,140 1154,140" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Retro Pixel Marquee Divider -->
+    <div class="overflow-hidden border-b-4 border-pxInk bg-pxInk py-3 text-pxCream">
+      <div class="marquee-track font-pixel text-[10px] uppercase tracking-widest">
+        <span class="mx-6">★ UX/UI DESIGN</span>
+        <span class="mx-6 text-pxGold">◆ BRAND &amp; COMMUNICATION</span>
+        <span class="mx-6">★ DESIGN SYSTEMS</span>
+        <span class="mx-6 text-pxMint">◆ WEBSITE UI</span>
+        <span class="mx-6">★ DIGITAL ADVERTISING</span>
+        <span class="mx-6 text-pxCoral">◆ ICONOGRAPHY &amp; LOGOS</span>
+        <span class="mx-6">★ VIDEO &amp; MOTION</span>
+        <!-- Seamless duplicate -->
+        <span class="mx-6">★ UX/UI DESIGN</span>
+        <span class="mx-6 text-pxGold">◆ BRAND &amp; COMMUNICATION</span>
+        <span class="mx-6">★ DESIGN SYSTEMS</span>
+        <span class="mx-6 text-pxMint">◆ WEBSITE UI</span>
+        <span class="mx-6">★ DIGITAL ADVERTISING</span>
+        <span class="mx-6 text-pxCoral">◆ ICONOGRAPHY &amp; LOGOS</span>
+        <span class="mx-6">★ VIDEO &amp; MOTION</span>
+      </div>
+    </div>
+
+    <!-- =================================================================
+         2. ABOUT SECTION — RETRO RPG/OS WINDOWS ("BIO", "NOW" & "TOOLS")
+    ================================================================== -->
+    <section id="about" class="pixel-grid-bg border-b-4 border-pxInk bg-pxPaper px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-10 text-center sm:text-left">
+          <span class="font-silk text-xs uppercase text-pxCoral">[ 01 / CHARACTER SHEET ]</span>
+          <h2 class="mt-2 font-pixel text-xl text-pxInk sm:text-3xl">ABOUT &amp; LOADOUT</h2>
+        </div>
+
+        <div class="grid gap-8 lg:grid-cols-12">
+          <!-- LEFT WINDOW: Bio + Education -->
+          <div class="pixel-box bg-pxCream lg:col-span-7 flex flex-col">
+            <!-- Window Title Bar -->
+            <div class="flex items-center justify-between border-b-4 border-pxInk bg-pxCoral px-4 py-2 text-pxCream">
+              <span class="font-pixel text-[10px] uppercase">BIO_MAYUR.TXT</span>
+              <div class="flex items-center gap-1.5">
+                <span class="h-3.5 w-3.5 border-2 border-pxInk bg-pxGold"></span>
+                <span class="h-3.5 w-3.5 border-2 border-pxInk bg-pxMint"></span>
+                <span class="h-3.5 w-3.5 border-2 border-pxInk bg-pxCream"></span>
+              </div>
+            </div>
+
+            <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between gap-6">
+              <div>
+                <p class="font-silk text-xs uppercase text-pxPine">Summary</p>
+                <p class="mt-3 text-base leading-relaxed text-pxInk sm:text-lg">
+                  I am passionate about <strong>people, interfaces, and helping startups succeed</strong>.
+                  My motto for every project is to <em>design the right thing and design the thing right</em>.
+                  Creating simple, streamlined solutions to complex problems is my goal.
+                </p>
+
+                <div class="mt-6 flex flex-wrap gap-3 font-silk text-[11px] uppercase">
+                  <span class="border-2 border-pxInk bg-pxPaper px-3 py-1">📍 Indore, MP 452009</span>
+                  <span class="border-2 border-pxInk bg-pxMint/60 px-3 py-1">🎯 8+ Yrs XP</span>
+                </div>
+              </div>
+
+              <!-- Education Mini-List -->
+              <div class="border-t-4 border-dashed border-pxInk/25 pt-5">
+                <p class="font-pixel text-[10px] uppercase text-pxInk mb-3">EDUCATION &amp; TRAINING</p>
+                <div class="grid gap-3 sm:grid-cols-2">
+                  <div class="border-2 border-pxInk bg-pxPaper p-3">
+                    <p class="font-silk text-[11px] font-bold text-pxCoral">2019 – 2020</p>
+                    <p class="mt-1 font-bold text-sm">UX Design</p>
+                    <p class="text-xs text-pxInk/75">Udemy / Coursera</p>
+                  </div>
+                  <div class="border-2 border-pxInk bg-pxPaper p-3">
+                    <p class="font-silk text-[11px] font-bold text-pxCoral">2011 – 2013</p>
+                    <p class="mt-1 font-bold text-sm">Diploma in Animation &amp; VFX</p>
+                    <p class="text-xs text-pxInk/75">Virtual Voyage</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- RIGHT COLUMN: "NOW" Status + "TOOLS" Inventory Grid -->
+          <div class="flex flex-col gap-8 lg:col-span-5">
+            <!-- NOW Window -->
+            <div class="pixel-box bg-pxCream">
+              <div class="flex items-center justify-between border-b-4 border-pxInk bg-pxPine px-4 py-2 text-pxCream">
+                <span class="font-pixel text-[10px] uppercase">STATUS_NOW.SYS</span>
+                <span class="h-3 w-3 bg-pxMint border-2 border-pxInk animate-pulse"></span>
+              </div>
+              <div class="p-5 sm:p-6">
+                <p class="font-silk text-[11px] uppercase text-pxCoral">Currently Equipped Role</p>
+                <h3 class="mt-1.5 font-sans text-lg font-bold leading-snug">
+                  Creative Design Manager, Brand &amp; Communication
+                </h3>
+                <p class="mt-1 font-silk text-xs text-pxPine">StayVista Pvt. Ltd. · July 2022 – Present</p>
+                <p class="mt-3 text-sm text-pxInk/80">
+                  Leading guest stay experience visuals, conversion-driven emails, paid ad creatives, website UI iterations, and brand collateral.
+                </p>
+              </div>
+            </div>
+
+            <!-- TOOLS Inventory Window -->
+            <div class="pixel-box bg-pxCream">
+              <div class="flex items-center justify-between border-b-4 border-pxInk bg-pxGold px-4 py-2 text-pxInk">
+                <span class="font-pixel text-[10px] uppercase">TOOLS_INVENTORY (6/6)</span>
+                <span class="font-silk text-[10px]">SLOTS</span>
+              </div>
+              <div class="grid grid-cols-3 gap-3 p-5">
+                <!-- Figma -->
+                <div class="inv-slot border-2 border-pxInk bg-pxPaper p-3 text-center">
+                  <div class="mx-auto flex h-10 w-10 items-center justify-center border-2 border-pxInk bg-pxInk font-pixel text-[10px] text-pxMint">Fg</div>
+                  <p class="mt-2 font-silk text-[10px] font-bold">Figma</p>
+                  <span class="inv-tip absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap border-2 border-pxInk bg-pxInk px-2 py-0.5 font-silk text-[9px] text-pxGold">UI &amp; Systems</span>
+                </div>
+                <!-- Adobe XD -->
+                <div class="inv-slot border-2 border-pxInk bg-pxPaper p-3 text-center">
+                  <div class="mx-auto flex h-10 w-10 items-center justify-center border-2 border-pxInk bg-[#470137] font-pixel text-[10px] text-[#ff61f6]">Xd</div>
+                  <p class="mt-2 font-silk text-[10px] font-bold">Adobe XD</p>
+                  <span class="inv-tip absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap border-2 border-pxInk bg-pxInk px-2 py-0.5 font-silk text-[9px] text-pxGold">Prototyping</span>
+                </div>
+                <!-- Photoshop -->
+                <div class="inv-slot border-2 border-pxInk bg-pxPaper p-3 text-center">
+                  <div class="mx-auto flex h-10 w-10 items-center justify-center border-2 border-pxInk bg-[#001e36] font-pixel text-[10px] text-[#31a8ff]">Ps</div>
+                  <p class="mt-2 font-silk text-[10px] font-bold">Photoshop</p>
+                  <span class="inv-tip absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap border-2 border-pxInk bg-pxInk px-2 py-0.5 font-silk text-[9px] text-pxGold">Visuals &amp; Ads</span>
+                </div>
+                <!-- Illustrator -->
+                <div class="inv-slot border-2 border-pxInk bg-pxPaper p-3 text-center">
+                  <div class="mx-auto flex h-10 w-10 items-center justify-center border-2 border-pxInk bg-[#330000] font-pixel text-[10px] text-[#ff9a00]">Ai</div>
+                  <p class="mt-2 font-silk text-[10px] font-bold">Illustrator</p>
+                  <span class="inv-tip absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap border-2 border-pxInk bg-pxInk px-2 py-0.5 font-silk text-[9px] text-pxGold">Logos &amp; Icons</span>
+                </div>
+                <!-- Premiere Pro -->
+                <div class="inv-slot border-2 border-pxInk bg-pxPaper p-3 text-center">
+                  <div class="mx-auto flex h-10 w-10 items-center justify-center border-2 border-pxInk bg-[#00005b] font-pixel text-[10px] text-[#9999ff]">Pr</div>
+                  <p class="mt-2 font-silk text-[10px] font-bold">Premiere</p>
+                  <span class="inv-tip absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap border-2 border-pxInk bg-pxInk px-2 py-0.5 font-silk text-[9px] text-pxGold">Video Editing</span>
+                </div>
+                <!-- After Effects -->
+                <div class="inv-slot border-2 border-pxInk bg-pxPaper p-3 text-center">
+                  <div class="mx-auto flex h-10 w-10 items-center justify-center border-2 border-pxInk bg-[#00005b] font-pixel text-[10px] text-[#d291ff]">Ae</div>
+                  <p class="mt-2 font-silk text-[10px] font-bold">After FX</p>
+                  <span class="inv-tip absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap border-2 border-pxInk bg-pxInk px-2 py-0.5 font-silk text-[9px] text-pxGold">Animation</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         3. BRAND / CLIENT LOGO GRID WITH PIXEL FRAMES
+    ================================================================== -->
+    <section id="brands" class="border-b-4 border-pxInk bg-pxCream px-4 py-14 sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-8 text-center">
+          <span class="font-silk text-xs uppercase text-pxPine">[ 02 / GUILD &amp; PARTNERS ]</span>
+          <h2 class="mt-2 font-pixel text-lg text-pxInk sm:text-2xl">BRANDS &amp; PRODUCTS</h2>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+          <div class="pixel-box bg-pxPaper p-5 text-center transition-transform hover:-translate-y-1">
+            <p class="font-pixel text-[11px] text-pxInk">STAYVISTA</p>
+            <p class="mt-1.5 font-silk text-[10px] text-pxPine">stayvista.com</p>
+          </div>
+          <div class="pixel-box bg-pxPaper p-5 text-center transition-transform hover:-translate-y-1">
+            <p class="font-pixel text-[11px] text-pxCoral">BIKAYI</p>
+            <p class="mt-1.5 font-silk text-[10px] text-pxInk/70">bik.ai</p>
+          </div>
+          <div class="pixel-box bg-pxPaper p-5 text-center transition-transform hover:-translate-y-1">
+            <p class="font-pixel text-[11px] text-pxInk">STAGE</p>
+            <p class="mt-1.5 font-silk text-[10px] text-pxPine">stage.in</p>
+          </div>
+          <div class="pixel-box bg-pxPaper p-5 text-center transition-transform hover:-translate-y-1">
+            <p class="font-pixel text-[11px] text-pxCoral">FOODMATE</p>
+            <p class="mt-1.5 font-silk text-[10px] text-pxInk/70">Food Media</p>
+          </div>
+          <div class="pixel-box bg-pxPaper p-5 text-center col-span-2 sm:col-span-1 transition-transform hover:-translate-y-1">
+            <p class="font-pixel text-[11px] text-pxPine">CATCH UP</p>
+            <p class="mt-1.5 font-silk text-[10px] text-pxInk/70">Vatsana App</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4. SHOWCASE WITH STATS & PIXEL WINDOWS
+    ================================================================== -->
+    <section class="border-b-4 border-pxInk bg-pxPine px-4 py-14 text-pxCream sm:px-6 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div class="pixel-box-dark bg-[#194439] p-5">
+            <p class="font-silk text-[10px] uppercase text-pxMint">EXP.LEVEL</p>
+            <p class="mt-2 font-pixel text-2xl text-pxGold">8+ YRS</p>
+            <div class="mt-3 h-3 w-full border-2 border-pxInk bg-pxInk">
+              <div class="h-full w-[90%] bg-pxMint"></div>
+            </div>
+            <p class="mt-2 font-sans text-xs text-pxCream/80">Brand, Product &amp; Visual Design</p>
+          </div>
+          <div class="pixel-box-dark bg-[#194439] p-5">
+            <p class="font-silk text-[10px] uppercase text-pxMint">CORE.PRODUCTS</p>
+            <p class="mt-2 font-pixel text-2xl text-pxGold">3+ APPS</p>
+            <div class="mt-3 h-3 w-full border-2 border-pxInk bg-pxInk">
+              <div class="h-full w-[78%] bg-pxGold"></div>
+            </div>
+            <p class="mt-2 font-sans text-xs text-pxCream/80">StayVista, Bikayi, STAGE &amp; FoodMate</p>
+          </div>
+          <div class="pixel-box-dark bg-[#194439] p-5">
+            <p class="font-silk text-[10px] uppercase text-pxMint">SKILL.TREE</p>
+            <p class="mt-2 font-pixel text-2xl text-pxGold">14+</p>
+            <div class="mt-3 h-3 w-full border-2 border-pxInk bg-pxInk">
+              <div class="h-full w-[94%] bg-pxCoral"></div>
+            </div>
+            <p class="mt-2 font-sans text-xs text-pxCream/80">UX/UI, Systems, Ads, Motion &amp; Video</p>
+          </div>
+          <div class="pixel-box-dark bg-[#194439] p-5">
+            <p class="font-silk text-[10px] uppercase text-pxMint">PRO.TOOLS</p>
+            <p class="mt-2 font-pixel text-2xl text-pxGold">6/6</p>
+            <div class="mt-3 h-3 w-full border-2 border-pxInk bg-pxInk">
+              <div class="h-full w-full bg-pxSky"></div>
+            </div>
+            <p class="mt-2 font-sans text-xs text-pxCream/80">Figma, XD, Ps, Ai, Pr &amp; Ae</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         5. WORK GALLERY WITH PIXEL LAPTOP MOCKUPS
+    ================================================================== -->
+    <section id="work" class="pixel-grid-bg border-b-4 border-pxInk bg-pxPaper px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span class="font-silk text-xs uppercase text-pxCoral">[ 03 / SELECTED CARTRIDGES ]</span>
+            <h2 class="mt-2 font-pixel text-xl text-pxInk sm:text-3xl">WORK GALLERY</h2>
+          </div>
+
+          <!-- Filter Buttons -->
+          <div class="flex flex-wrap gap-2" id="filters">
+            <button data-filter="all" class="filter-btn active pixel-btn bg-pxCream px-3 py-2 font-silk text-[10px] uppercase text-pxInk">ALL</button>
+            <button data-filter="brand" class="filter-btn pixel-btn bg-pxCream px-3 py-2 font-silk text-[10px] uppercase text-pxInk">BRAND &amp; PRINT</button>
+            <button data-filter="ui" class="filter-btn pixel-btn bg-pxCream px-3 py-2 font-silk text-[10px] uppercase text-pxInk">UX &amp; UI</button>
+            <button data-filter="motion" class="filter-btn pixel-btn bg-pxCream px-3 py-2 font-silk text-[10px] uppercase text-pxInk">SOCIAL &amp; VIDEO</button>
+          </div>
+        </div>
+
+        <!-- Laptop Grid -->
+        <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-3" id="project-grid">
+          <!-- Injected by JavaScript -->
+        </div>
+
+        <!-- Behance Archive Callout -->
+        <div class="mt-12 pixel-box bg-pxCream p-6 text-center">
+          <p class="font-silk text-xs uppercase text-pxPine">Want to inspect more full-res layouts?</p>
+          <p class="mt-2 font-sans text-base font-medium">
+            Explore the full archive on
+            <a href="https://www.behance.net/mayur_ux" target="_blank" rel="noopener noreferrer" class="font-bold text-pxCoral underline decoration-2 underline-offset-4 hover:text-pxInk">
+              behance.net/mayur_ux ↗
+            </a>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         6. EXPERIENCE QUEST LOG
+    ================================================================== -->
+    <section id="quests" class="border-b-4 border-pxInk bg-pxCream px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <div class="mx-auto max-w-7xl">
+        <div class="mb-12">
+          <span class="font-silk text-xs uppercase text-pxCoral">[ 04 / CAMPAIGN HISTORY ]</span>
+          <h2 class="mt-2 font-pixel text-xl text-pxInk sm:text-3xl">EXPERIENCE QUEST LOG</h2>
+        </div>
+
+        <div class="space-y-8">
+          <!-- Quest 01: StayVista -->
+          <article class="pixel-box bg-pxPaper">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b-4 border-pxInk bg-pxInk px-5 py-3 text-pxCream">
+              <div class="flex items-center gap-3">
+                <span class="bg-pxGold px-2 py-0.5 font-pixel text-[9px] text-pxInk">LVL 03</span>
+                <span class="font-pixel text-[10px] sm:text-xs">STAYVISTA PVT. LTD.</span>
+              </div>
+              <span class="font-silk text-[11px] uppercase text-pxMint">July 2022 – Present · ACTIVE</span>
+            </div>
+            <div class="p-6 sm:p-8">
+              <h3 class="text-xl font-bold sm:text-2xl">Creative Design Manager, Brand &amp; Communication</h3>
+              <p class="mt-1 font-silk text-xs text-pxCoral">stayvista.com</p>
+              <ul class="mt-5 grid gap-3 text-sm leading-relaxed text-pxInk/90 sm:grid-cols-2 sm:text-base">
+                <li class="flex gap-2.5"><span class="font-pixel text-[10px] text-pxCoral mt-1">▶</span>Designing visuals that support guests' stay experiences.</li>
+                <li class="flex gap-2.5"><span class="font-pixel text-[10px] text-pxCoral mt-1">▶</span>Create email designs to support sales conversion.</li>
+                <li class="flex gap-2.5"><span class="font-pixel text-[10px] text-pxCoral mt-1">▶</span>Develop Google and Facebook advertising creatives for lead generation.</li>
+                <li class="flex gap-2.5"><span class="font-pixel text-[10px] text-pxCoral mt-1">▶</span>Manage website UI and incorporate guest feedback.</li>
+                <li class="flex gap-2.5 sm:col-span-2"><span class="font-pixel text-[10px] text-pxCoral mt-1">▶</span>Designing brand collateral that helps bring business to StayVista.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Quest 02: Bikayi -->
+          <article class="pixel-box bg-pxPaper">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b-4 border-pxInk bg-pxPine px-5 py-3 text-pxCream">
+              <div class="flex items-center gap-3">
+                <span class="bg-pxCream px-2 py-0.5 font-pixel text-[9px] text-pxInk">LVL 02</span>
+                <span class="font-pixel text-[10px] sm:text-xs">BIKAYI / COMIDA TECHNOLOGIES</span>
+              </div>
+              <span class="font-silk text-[11px] uppercase text-pxGold">Jan 2021 – June 2022 · CLEARED</span>
+            </div>
+            <div class="p-6 sm:p-8">
+              <h3 class="text-xl font-bold sm:text-2xl">Sr. Visual Designer</h3>
+              <p class="mt-1 font-silk text-xs text-pxPine">bik.ai</p>
+              <ul class="mt-5 grid gap-3 text-sm leading-relaxed text-pxInk/90 sm:grid-cols-2 sm:text-base">
+                <li class="flex gap-2.5"><span class="font-pixel text-[10px] text-pxPine mt-1">▶</span>Planned and designed marketing content for the app.</li>
+                <li class="flex gap-2.5"><span class="font-pixel text-[10px] text-pxPine mt-1">▶</span>Worked on interactive notifications and in-app banners.</li>
+                <li class="flex gap-2.5"><span class="font-pixel text-[10px] text-pxPine mt-1">▶</span>Created a design system for marketing.</li>
+                <li class="flex gap-2.5"><span class="font-pixel text-[10px] text-pxPine mt-1">▶</span>Worked on iconography and app iterations.</li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- Quest 03: Vatsana / STAGE & FoodMate -->
+          <article class="pixel-box bg-pxPaper">
+            <div class="flex flex-wrap items-center justify-between gap-3 border-b-4 border-pxInk bg-pxCoral px-5 py-3 text-pxCream">
+              <div class="flex items-center gap-3">
+                <span class="bg-pxInk px-2 py-0.5 font-pixel text-[9px] text-pxGold">LVL 01</span>
+                <span class="font-pixel text-[10px] sm:text-xs">VATSANA TECHNOLOGIES PVT. LTD.</span>
+              </div>
+              <span class="font-silk text-[11px] uppercase text-pxCream">June 2018 – Nov 2020 · CLEARED</span>
+            </div>
+            <div class="p-6 sm:p-8">
+              <h3 class="text-xl font-bold sm:text-2xl">Graphic Designer &amp; Video Editor — STAGE &amp; FoodMate</h3>
+              <p class="mt-1 font-silk text-xs text-pxCoral">stage.in · @foodmate_cooking</p>
+              <ul class="mt-5 grid gap-3 text-sm leading-relaxed text-pxInk/90 sm:grid-cols-2 sm:text-base">
+                <li class="flex gap-2.5"><span class="font-pixel text-[10px] text-pxCoral mt-1">▶</span>Designed engaging visual content, social media creatives, and promotional graphics for the STAGE app.</li>
+                <li class="flex gap-2.5"><span class="font-pixel text-[10px] text-pxCoral mt-1">▶</span>Created video thumbnails and cover designs to enhance content visibility and audience engagement.</li>
+                <li class="flex gap-2.5"><span class="font-pixel text-[10px] text-pxCoral mt-1">▶</span>Worked on UI design elements, icons, logos, and animations while maintaining brand consistency.</li>
+                <li class="flex gap-2.5"><span class="font-pixel text-[10px] text-pxCoral mt-1">▶</span>Planned social content, website banners, ads, and edited food videos for FoodMate &amp; Catch Up.</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         7. SUNSET CONTACT SECTION WITH BIG PIXEL CTA
+    ================================================================== -->
+    <footer
+      id="contact"
+      class="relative overflow-hidden text-pxCream pt-20"
+      style="background: linear-gradient(180deg, #23163b 0%, #5e2750 38%, #c94b4b 70%, #f26a4b 88%, #ffd166 100%);"
+    >
+      <!-- Twinkling Pixel Stars -->
+      <div class="pointer-events-none absolute inset-x-0 top-0 h-56" aria-hidden="true">
+        <div class="star-1 absolute left-[10%] top-12 h-2 w-2 bg-pxCream"></div>
+        <div class="star-2 absolute left-[24%] top-24 h-2.5 w-2.5 bg-pxGold"></div>
+        <div class="star-3 absolute left-[42%] top-10 h-2 w-2 bg-pxCream"></div>
+        <div class="star-1 absolute right-[16%] top-16 h-2.5 w-2.5 bg-pxGold"></div>
+        <div class="star-2 absolute right-[30%] top-28 h-2 w-2 bg-pxCream"></div>
+        <div class="star-3 absolute right-[8%] top-36 h-2 w-2 bg-pxMint"></div>
+      </div>
+
+      <!-- Contact Content -->
+      <div class="relative z-20 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
+        <span class="inline-block border-2 border-pxGold bg-pxInk/70 px-3 py-1 font-silk text-[11px] uppercase text-pxGold">
+          [ FINAL STAGE · SAVE POINT ]
+        </span>
+        <h2 class="mt-5 font-pixel text-xl leading-relaxed sm:text-3xl lg:text-4xl drop-shadow-[4px_4px_0_#1b1626]">
+          READY TO START A NEW PROJECT?
+        </h2>
+        <p class="mx-auto mt-4 max-w-xl font-sans text-base text-pxCream/90 sm:text-lg">
+          Let&rsquo;s craft simple, high-converting brand experiences, design systems, and interfaces together.
+        </p>
+
+        <!-- Big Tactile Copy Email Button -->
+        <div class="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
+          <button
+            id="copy-email"
+            class="pixel-btn bg-pxGold px-6 py-4 font-pixel text-[10px] uppercase text-pxInk sm:text-xs"
+          >
+            ✉ COPY: maya.hurpude@gmail.com
+          </button>
+          <a
+            href="tel:+919981514625"
+            class="pixel-btn bg-pxCream px-6 py-4 font-pixel text-[10px] uppercase text-pxInk sm:text-xs"
+          >
+            ☎ +91 99815 14625
+          </a>
+        </div>
+
+        <!-- Social Links -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-6 font-silk text-xs uppercase">
+          <a href="https://www.linkedin.com/in/mayurhurpude/" target="_blank" rel="noopener noreferrer" class="border-b-2 border-pxGold pb-0.5 hover:text-pxGold">LinkedIn ↗</a>
+          <a href="https://www.behance.net/mayur_ux" target="_blank" rel="noopener noreferrer" class="border-b-2 border-pxGold pb-0.5 hover:text-pxGold">Behance ↗</a>
+          <span class="text-pxCream/80">Indore, MP 452009</span>
+        </div>
+      </div>
+
+      <!-- Sunset Mountain Silhouettes -->
+      <div class="relative z-10 mt-16 w-full">
+        <svg viewBox="0 0 1200 140" preserveAspectRatio="none" class="block h-24 w-full pixel-art sm:h-32">
+          <polygon points="0,140 0,70 120,25 250,80 390,30 540,85 690,20 840,75 990,35 1120,70 1200,45 1200,140" fill="#2d193d" />
+          <polygon points="0,140 0,95 180,60 360,105 560,65 760,100 960,55 1200,90 1200,140" fill="#1b1626" />
+        </svg>
+        <div class="bg-pxInk px-4 py-4 text-center font-silk text-[10px] uppercase text-pxCream/60">
+          © 2026 Mayur Hurpude · Crafted in Pixel Valley
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =================================================================
+       INTERACTIVE RETRO CASE STUDY MODAL
+  ================================================================== -->
+  <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-pxInk/85 p-4 backdrop-blur-sm">
+    <div class="pixel-box relative max-h-[90vh] w-full max-w-2xl overflow-y-auto bg-pxCream">
+      <!-- Title Bar -->
+      <div class="flex items-center justify-between border-b-4 border-pxInk bg-pxInk px-4 py-2.5 text-pxCream">
+        <span id="modal-tag" class="font-pixel text-[9px] uppercase text-pxGold"></span>
+        <button id="close-modal" class="border-2 border-pxCream bg-pxCoral px-2.5 py-0.5 font-pixel text-[9px] text-pxCream hover:bg-pxGold hover:text-pxInk">
+          ESC ✕
+        </button>
+      </div>
+      <div class="p-6 sm:p-8">
+        <h3 id="modal-title" class="font-pixel text-base leading-snug text-pxInk sm:text-xl"></h3>
+        <p id="modal-company" class="mt-2 font-silk text-xs uppercase text-pxPine"></p>
+
+        <div id="modal-visual" class="my-6 flex h-44 items-center justify-center border-4 border-pxInk p-6 text-center shadow-[4px_4px_0_#1b1626]"></div>
+
+        <p id="modal-desc" class="text-sm leading-relaxed text-pxInk/90 sm:text-base"></p>
+
+        <div class="mt-6 border-t-4 border-dashed border-pxInk/20 pt-4">
+          <p class="font-silk text-[11px] uppercase text-pxInk/70">Deliverables Equipped</p>
+          <div id="modal-deliverables" class="mt-2.5 flex flex-wrap gap-2"></div>
+        </div>
+
+        <div class="mt-7 flex flex-wrap items-center justify-between gap-4 border-t-4 border-pxInk pt-4">
+          <a
+            href="https://www.behance.net/mayur_ux"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="font-silk text-xs uppercase text-pxCoral underline underline-offset-4 hover:text-pxInk"
+          >
+            View on Behance ↗
+          </a>
+          <div class="flex gap-2">
+            <button id="prev-case" class="pixel-btn bg-pxPaper px-3 py-1.5 font-pixel text-[9px] uppercase text-pxInk">← PREV</button>
+            <button id="next-case" class="pixel-btn bg-pxGold px-3 py-1.5 font-pixel text-[9px] uppercase text-pxInk">NEXT →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Retro Confirmation Toast -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden border-4 border-pxInk bg-pxGold px-4 py-3 font-pixel text-[10px] text-pxInk shadow-[5px_5px_0_#1b1626]">
+    ✔ EMAIL COPIED!
+  </div>
+
+  <script>
+    // 1. Live Indore IST Clock
+    function updateClock() {
+      const now = new Date();
+      const ist = now.toLocaleTimeString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      });
+      const el = document.getElementById('ist-clock');
+      if (el) el.textContent = ist + ' IST';
+    }
+    updateClock();
+    setInterval(updateClock, 30000);
+
+    // 2. Resume-backed Project Cartridges
+    const projects = [
+      {
+        id: 0,
+        category: 'brand',
+        tag: 'Hospitality & Brand',
+        title: 'StayVista Brand & Guest Experience',
+        company: 'StayVista Pvt. Ltd. · 2022–Present',
+        screenBg: 'bg-[#1e5245] text-[#ffd166]',
+        visualLabel: 'STAYVISTA\nBRAND SYSTEM',
+        desc: 'Designing visuals that elevate guests’ stay experiences across properties, sales-converting email designs, Google & Facebook lead-gen ad creatives, and business-driving brand collateral.',
+        deliverables: ['Guest Experience Visuals', 'Email Design', 'Google & Meta Ads', 'Brand Collateral'],
+      },
+      {
+        id: 1,
+        category: 'ui',
+        tag: 'Website UI & UX',
+        title: 'StayVista Web UI Iterations',
+        company: 'StayVista Pvt. Ltd. · 2022–Present',
+        screenBg: 'bg-[#1b1626] text-[#6ee7b7]',
+        visualLabel: 'WEB UI\nITERATIONS',
+        desc: 'Managing website UI and continuously incorporating real guest feedback to streamline navigation, clarify visual hierarchy, and improve conversion flows.',
+        deliverables: ['Website UI', 'Guest Feedback Loops', 'Booking Flow UX'],
+      },
+      {
+        id: 2,
+        category: 'ui',
+        tag: 'Design Systems',
+        title: 'Bikayi Marketing Design System',
+        company: 'Bikayi / Comida Technologies · 2021–2022',
+        screenBg: 'bg-[#5e2750] text-[#ffd166]',
+        visualLabel: 'BIK.AI\nDESIGN SYSTEM',
+        desc: 'Created a scalable marketing design system for the Bikayi app, paired with interactive notifications, in-app promotional banners, custom iconography, and app iterations.',
+        deliverables: ['Marketing Design System', 'Interactive Notifications', 'In-app Banners', 'Iconography'],
+      },
+      {
+        id: 3,
+        category: 'motion',
+        tag: 'Content & Video',
+        title: 'STAGE App Visuals & Social',
+        company: 'Vatsana Technologies · 2018–2020',
+        screenBg: 'bg-[#c94b4b] text-[#fff8eb]',
+        visualLabel: 'STAGE APP\nCREATIVES',
+        desc: 'Designed engaging social media creatives, promotional graphics, video thumbnails, cover designs, and UI layout elements for the STAGE app with cross-functional teams.',
+        deliverables: ['Social Media Creatives', 'Video Thumbnails', 'Cover Designs', 'UI Elements'],
+      },
+      {
+        id: 4,
+        category: 'motion',
+        tag: 'Food Media & Motion',
+        title: 'FoodMate Video & Brand Content',
+        company: 'Vatsana Technologies · 2018–2020',
+        screenBg: 'bg-[#23163b] text-[#ff6b4a]',
+        visualLabel: 'FOODMATE\nVIDEO & LOGO',
+        desc: 'Planned and designed social media content, website banners, and advertisements for FoodMate, alongside editing food videos, logo design, and animation.',
+        deliverables: ['Video Editing', 'Website Banners', 'Logo Design', 'Animation'],
+      },
+      {
+        id: 5,
+        category: 'brand',
+        tag: 'Product Collaboration',
+        title: 'Catch Up App Assets & Icons',
+        company: 'Vatsana Technologies · 2018–2020',
+        screenBg: 'bg-[#3b946a] text-[#fff8eb]',
+        visualLabel: 'CATCH UP\nICONOGRAPHY',
+        desc: 'Designed consistent icon sets, graphic assets, and promotional layouts while collaborating with product teams across Stage and Catch Up.',
+        deliverables: ['Iconography', 'Graphic Assets', 'Brand Consistency'],
+      },
+    ];
+
+    const grid = document.getElementById('project-grid');
+    let currentIndex = 0;
+
+    function renderProjects(filter = 'all') {
+      const list = filter === 'all' ? projects : projects.filter((p) => p.category === filter);
+      grid.innerHTML = list
+        .map(
+          (p) => `
+          <article
+            onclick="openModal(${p.id})"
+            class="group cursor-pointer flex flex-col"
+          >
+            <!-- Retro Pixel Laptop Mockup -->
+            <div class="px-2 transition-transform duration-150 group-hover:-translate-y-1.5">
+              <div class="laptop-screen rounded-t-sm">
+                <!-- Bezel Header with Pixel LED -->
+                <div class="flex items-center justify-between bg-[#251f33] px-3 py-1.5 border-b-2 border-pxInk">
+                  <div class="flex gap-1.5">
+                    <span class="h-2 w-2 bg-pxCoral"></span>
+                    <span class="h-2 w-2 bg-pxGold"></span>
+                  </div>
+                  <span class="font-silk text-[8px] uppercase text-pxCream/60">${p.tag}</span>
+                  <span class="h-2 w-2 bg-pxMint"></span>
+                </div>
+                <!-- Screen Display -->
+                <div class="${p.screenBg} flex h-40 flex-col items-center justify-center p-5 text-center">
+                  <span class="whitespace-pre-line font-pixel text-xs leading-relaxed sm:text-sm">${p.visualLabel}</span>
+                  <span class="mt-3 border border-current px-2 py-0.5 font-silk text-[9px] uppercase opacity-90 group-hover:bg-pxCream group-hover:text-pxInk transition-colors">
+                    OPEN FILE ↗
+                  </span>
+                </div>
+              </div>
+              <div class="laptop-base">
+                <div class="laptop-notch"></div>
+              </div>
+            </div>
+
+            <!-- Card Metadata -->
+            <div class="mt-5 px-1 flex-1 flex flex-col">
+              <h3 class="font-sans text-lg font-bold text-pxInk group-hover:text-pxCoral transition-colors">${p.title}</h3>
+              <p class="mt-1 font-silk text-[10px] uppercase text-pxPine">${p.company}</p>
+              <p class="mt-2 text-sm leading-relaxed text-pxInk/80 flex-1">${p.desc}</p>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    renderProjects();
+
+    document.querySelectorAll('.filter-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProjects(btn.dataset.filter);
+      });
+    });
+
+    // 3. Interactive Case Study Modal
+    const modal = document.getElementById('case-modal');
+    function openModal(id) {
+      currentIndex = projects.findIndex((p) => p.id === id);
+      const p = projects[currentIndex];
+      document.getElementById('modal-tag').textContent = p.tag;
+      document.getElementById('modal-title').textContent = p.title;
+      document.getElementById('modal-company').textContent = p.company;
+      const visual = document.getElementById('modal-visual');
+      visual.className = `my-6 flex h-44 items-center justify-center border-4 border-pxInk p-6 text-center shadow-[4px_4px_0_#1b1626] ${p.screenBg}`;
+      visual.innerHTML = `<span class="whitespace-pre-line font-pixel text-sm sm:text-base leading-relaxed">${p.visualLabel}</span>`;
+      document.getElementById('modal-desc').textContent = p.desc;
+      document.getElementById('modal-deliverables').innerHTML = p.deliverables
+        .map((d) => `<span class="border-2 border-pxInk bg-pxPaper px-2.5 py-1 font-silk text-[10px] uppercase">${d}</span>`)
+        .join('');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.classList.add('modal-open');
+    }
+
+    function closeModal() {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.classList.remove('modal-open');
+    }
+
+    document.getElementById('close-modal').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
+    });
+    document.getElementById('prev-case').addEventListener('click', () => {
+      const next = (currentIndex - 1 + projects.length) % projects.length;
+      openModal(projects[next].id);
+    });
+    document.getElementById('next-case').addEventListener('click', () => {
+      const next = (currentIndex + 1) % projects.length;
+      openModal(projects[next].id);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    // 4. Copy Email with iFrame-safe execCommand fallback
+    document.getElementById('copy-email').addEventListener('click', () => {
+      const email = 'maya.hurpude@gmail.com';
+      const tempInput = document.createElement('input');
+      tempInput.value = email;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+      } catch (err) {
+        // Silent fallback
+      }
+      document.body.removeChild(tempInput);
+      const toast = document.getElementById('toast');
+      toast.classList.remove('hidden');
+      setTimeout(() => toast.classList.add('hidden'), 2400);
+    });
+  </script>
+</body>
+</html>
