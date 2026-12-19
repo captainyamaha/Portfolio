@@ -1,878 +1,864 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Mayur Hurpude — UX/UI &amp; Brand Designer | Pixel Valley Portfolio</title>
-  <!-- Tailwind CSS for responsive layout helpers -->
+  <title>Mayur Hurpude (Slack) — UX/UI &amp; Brand Designer</title>
+  <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Retro Pixel & Clean Body Fonts -->
+  <!-- Google Fonts: Lato & Inter for authentic Slack typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;500;600;700&family=VT323&display=swap"
-    rel="stylesheet"
-  />
+  <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
       theme: {
         extend: {
           fontFamily: {
-            pixel: ['"Press Start 2P"', 'monospace'],
-            silk: ['"Silkscreen"', 'monospace'],
-            vt: ['"VT323"', 'monospace'],
-            sans: ['"Space Grotesk"', 'sans-serif'],
+            slack: ['Lato', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
           },
           colors: {
-            pxInk: '#1b1626',
-            pxCream: '#fff8eb',
-            pxPaper: '#f5ebd6',
-            pxMint: '#6ee7b7',
-            pxGold: '#fbbf24',
-            pxCoral: '#ff6b4a',
-            pxSky: '#6ec6ff',
-            pxSkyLight: '#bde6ff',
-            pxPine: '#1e5245',
-            pxPineDark: '#12362d',
-            pxSunsetTop: '#23163b',
-            pxSunsetMid: '#7c2d5c',
-            pxSunsetLow: '#f26a4b',
-            pxSunsetGlow: '#ffd166',
+            slack: {
+              topbar: '#350D36',
+              rail: '#350D36',
+              sidebar: '#3F0E40',
+              sidebarHover: '#350D36',
+              sidebarActive: '#1164A3',
+              sidebarText: '#CFC3CF',
+              border: '#522653',
+              green: '#2BAC76',
+              blue: '#1264A3',
+              link: '#1264A3',
+              text: '#1D1C1D',
+              muted: '#616061',
+              surface: '#F8F8F8',
+            },
           },
         },
       },
     };
   </script>
   <style>
-    /* Global crisp pixel rendering helpers */
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
     html, body {
-      overflow-x: hidden;
-      background-color: #1b1626;
-      color: #1b1626;
-    }
-    .pixel-art {
-      image-rendering: pixelated;
-      shape-rendering: crispEdges;
-    }
-
-    /* Stepped pixel border / window frame */
-    .pixel-box {
-      position: relative;
-      border: 4px solid #1b1626;
-      box-shadow:
-        6px 6px 0px #1b1626,
-        inset -4px -4px 0px rgba(27, 22, 38, 0.12),
-        inset 4px 4px 0px rgba(255, 255, 255, 0.65);
-    }
-    .pixel-box-dark {
-      position: relative;
-      border: 4px solid #1b1626;
-      box-shadow:
-        6px 6px 0px #0d0a14,
-        inset -4px -4px 0px rgba(0, 0, 0, 0.35),
-        inset 4px 4px 0px rgba(255, 255, 255, 0.14);
-    }
-
-    /* Chunky tactile pixel button */
-    .pixel-btn {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 0.5rem;
-      border: 4px solid #1b1626;
-      box-shadow:
-        4px 4px 0px #1b1626,
-        inset -3px -3px 0px rgba(27, 22, 38, 0.2),
-        inset 3px 3px 0px rgba(255, 255, 255, 0.5);
-      transition: transform 0.1s steps(2), box-shadow 0.1s steps(2);
-      cursor: pointer;
-    }
-    .pixel-btn:hover {
-      transform: translate(-2px, -2px);
-      box-shadow:
-        6px 6px 0px #1b1626,
-        inset -3px -3px 0px rgba(27, 22, 38, 0.2),
-        inset 3px 3px 0px rgba(255, 255, 255, 0.65);
-    }
-    .pixel-btn:active {
-      transform: translate(3px, 3px);
-      box-shadow: 1px 1px 0px #1b1626;
-    }
-
-    /* Filter button active state */
-    .filter-btn.active {
-      background-color: #1b1626;
-      color: #ffd166;
-      box-shadow: 2px 2px 0px #ff6b4a;
-    }
-
-    /* Floating pixel clouds */
-    @keyframes cloudDrift {
-      0% { transform: translateX(-10vw); }
-      100% { transform: translateX(110vw); }
-    }
-    .cloud-slow {
-      animation: cloudDrift 48s linear infinite;
-    }
-    .cloud-med {
-      animation: cloudDrift 34s linear infinite;
-      animation-delay: -16s;
-    }
-    .cloud-fast {
-      animation: cloudDrift 26s linear infinite;
-      animation-delay: -8s;
-    }
-
-    /* Character gentle idle bob */
-    @keyframes bobIdle {
-      0%, 100% { transform: translateY(0px); }
-      50% { transform: translateY(-6px); }
-    }
-    .bob-idle {
-      animation: bobIdle 1.8s steps(3) infinite;
-    }
-
-    /* Twinkling pixel stars */
-    @keyframes twinkle {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.25; transform: scale(0.75); }
-    }
-    .star-1 { animation: twinkle 2.2s steps(2) infinite; }
-    .star-2 { animation: twinkle 3.1s steps(2) infinite 0.8s; }
-    .star-3 { animation: twinkle 2.7s steps(2) infinite 1.4s; }
-
-    /* Retro marquee strip */
-    @keyframes marqueeScroll {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-    .marquee-track {
-      display: flex;
-      width: max-content;
-      animation: marqueeScroll 28s linear infinite;
-    }
-
-    /* Custom subtle scanline / dot texture for retro screen feel */
-    .pixel-grid-bg {
-      background-image:
-        linear-gradient(to right, rgba(27, 22, 38, 0.06) 1px, transparent 1px),
-        linear-gradient(to bottom, rgba(27, 22, 38, 0.06) 1px, transparent 1px);
-      background-size: 24px 24px;
-    }
-
-    /* Pixel laptop mockup styling */
-    .laptop-screen {
-      border: 4px solid #1b1626;
-      background: #14111d;
-      box-shadow: inset 0 0 0 3px #302842;
-      position: relative;
+      height: 100%;
+      margin: 0;
+      font-family: 'Lato', 'Inter', system-ui, -apple-system, sans-serif;
+      color: #1D1C1D;
+      background-color: #350D36;
       overflow: hidden;
     }
-    .laptop-base {
-      height: 14px;
-      background: #d8cfc0;
-      border: 4px solid #1b1626;
-      border-top: none;
-      margin: 0 -10px;
-      position: relative;
-      box-shadow: inset -4px -3px 0px #a89f90, 4px 4px 0px #1b1626;
+
+    /* Subtle custom scrollbars like Slack desktop */
+    .slack-scroll::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
     }
-    .laptop-notch {
-      width: 48px;
-      height: 5px;
-      background: #1b1626;
-      margin: 0 auto;
+    .slack-scroll::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .slack-scroll::-webkit-scrollbar-thumb {
+      background: rgba(29, 28, 29, 0.25);
+      border-radius: 9999px;
+      border: 2px solid transparent;
+      background-clip: content-box;
+    }
+    .slack-scroll-dark::-webkit-scrollbar {
+      width: 6px;
+    }
+    .slack-scroll-dark::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .slack-scroll-dark::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 9999px;
     }
 
-    /* Inventory slot tooltip */
-    .inv-slot {
-      position: relative;
-      transition: transform 0.12s steps(2), background-color 0.12s;
+    .msg-row:hover {
+      background-color: #F8F8F8;
     }
-    .inv-slot:hover {
-      transform: translateY(-3px);
-      background-color: #ffd166;
+    .msg-row:hover .msg-actions {
+      opacity: 1;
+      pointer-events: auto;
     }
-    .inv-slot .inv-tip {
+    .msg-actions {
       opacity: 0;
       pointer-events: none;
-      transform: translateY(4px);
-      transition: opacity 0.15s, transform 0.15s;
-    }
-    .inv-slot:hover .inv-tip {
-      opacity: 1;
-      transform: translateY(0);
+      transition: opacity 0.12s ease;
     }
 
-    .modal-open {
-      overflow: hidden;
+    .reaction-pill {
+      transition: all 0.12s ease;
+    }
+    .reaction-pill:hover {
+      background-color: #FFFFFF;
+      border-color: #1D1C1D;
+    }
+    .reaction-pill.active {
+      background-color: #E8F5FA;
+      border-color: #1264A3;
+      color: #1264A3;
+      font-weight: 700;
+    }
+
+    .channel-item.active {
+      background-color: #1164A3 !important;
+      color: #FFFFFF !important;
+    }
+
+    @keyframes toastSlide {
+      0% { transform: translateY(16px); opacity: 0; }
+      100% { transform: translateY(0); opacity: 1; }
+    }
+    .toast-anim {
+      animation: toastSlide 0.2s ease-out forwards;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+    .status-pulse {
+      animation: pulseDot 2.5s infinite;
     }
   </style>
 </head>
-<body class="font-sans antialiased selection:bg-pxGold selection:text-pxInk">
+<body class="h-screen w-screen flex flex-col select-none sm:select-auto">
 
-  <!-- =================================================================
-       STICKY RETRO OS TOP BAR
-  ================================================================== -->
-  <header class="sticky top-0 z-40 border-b-4 border-pxInk bg-pxCream/95 backdrop-blur-sm">
-    <div class="mx-auto flex max-w-7xl items-center justify-between px-4 py-2.5 sm:px-6 lg:px-8">
-      <!-- Brand Monogram -->
-      <a href="#top" class="flex items-center gap-2.5 group">
-        <div class="flex h-10 w-10 items-center justify-center border-4 border-pxInk bg-pxCoral font-pixel text-[11px] text-pxCream shadow-[3px_3px_0_#1b1626] transition-transform group-hover:-rotate-6">
-          MH
-        </div>
-        <div class="leading-tight">
-          <p class="font-pixel text-[10px] sm:text-[11px] tracking-tight text-pxInk">MAYUR.EXE</p>
-          <p class="font-silk text-[10px] uppercase text-pxPine">LVL 08 · UX/UI</p>
-        </div>
-      </a>
-
-      <!-- Navigation Links -->
-      <nav class="hidden items-center gap-5 font-silk text-[11px] uppercase md:flex">
-        <a href="#about" class="hover:text-pxCoral transition-colors">About</a>
-        <a href="#brands" class="hover:text-pxCoral transition-colors">Brands</a>
-        <a href="#work" class="hover:text-pxCoral transition-colors">Work</a>
-        <a href="#quests" class="hover:text-pxCoral transition-colors">Quests</a>
-        <a href="#contact" class="hover:text-pxCoral transition-colors">Contact</a>
-      </nav>
-
-      <!-- Live Clock + Behance CTA -->
-      <div class="flex items-center gap-2.5">
-        <div class="hidden items-center gap-2 border-2 border-pxInk bg-pxPaper px-2.5 py-1 font-silk text-[10px] uppercase sm:flex">
-          <span class="h-2.5 w-2.5 bg-emerald-500 border border-pxInk animate-pulse"></span>
-          <span>IND · <span id="ist-clock">--:-- IST</span></span>
-        </div>
-        <a
-          href="https://www.behance.net/mayur_ux"
-          target="_blank"
-          rel="noopener noreferrer"
-          class="pixel-btn bg-pxGold px-3 py-1.5 font-pixel text-[9px] uppercase text-pxInk"
-        >
-          Behance ↗
-        </a>
+  <!-- TOP AUBERGINE BAR (#350D36) -->
+  <header class="h-11 shrink-0 bg-[#350D36] flex items-center justify-between px-3 border-b border-[#522653]/60 text-white z-30">
+    <!-- Left: macOS Dots + Mobile Menu + History Arrows -->
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="hidden sm:flex items-center gap-2 mr-1" aria-hidden="true">
+        <span class="w-3 h-3 rounded-full bg-[#FF5F56] inline-block"></span>
+        <span class="w-3 h-3 rounded-full bg-[#FFBD2E] inline-block"></span>
+        <span class="w-3 h-3 rounded-full bg-[#27C93F] inline-block"></span>
       </div>
+      <!-- Mobile sidebar toggle -->
+      <button id="mobile-menu-btn" class="md:hidden p-1.5 rounded hover:bg-white/10 text-[#CFC3CF]" aria-label="Open channels sidebar">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <div class="hidden sm:flex items-center gap-1 text-[#CFC3CF]">
+        <button id="history-back" class="p-1 rounded hover:bg-white/10 disabled:opacity-30" title="Back" disabled>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+        <button id="history-forward" class="p-1 rounded hover:bg-white/10 disabled:opacity-30" title="Forward" disabled>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Center: Interactive Search Bar -->
+    <div class="relative flex-1 max-w-xl mx-3">
+      <div class="flex items-center bg-[#5A325B]/80 hover:bg-[#643A65] focus-within:bg-white focus-within:text-[#1D1C1D] transition-colors rounded-md px-2.5 h-7 border border-white/15">
+        <svg class="w-3.5 h-3.5 mr-2 shrink-0 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+        </svg>
+        <input
+          id="global-search"
+          type="text"
+          placeholder="Search Mayur Hurpude..."
+          class="w-full bg-transparent text-[13px] outline-none placeholder-white/75 focus:placeholder-gray-500"
+          autocomplete="off"
+        />
+        <span class="hidden sm:inline text-[10px] opacity-60 ml-2 border border-current/30 rounded px-1">⌘K</span>
+      </div>
+      <!-- Search Results Dropdown -->
+      <div id="search-results" class="hidden absolute top-9 left-0 right-0 bg-white text-[#1D1C1D] rounded-lg shadow-2xl border border-gray-200 max-h-80 overflow-y-auto slack-scroll z-50"></div>
+    </div>
+
+    <!-- Right: Clock & Help/Profile -->
+    <div class="flex items-center gap-2 text-[#CFC3CF]">
+      <span id="live-clock" class="hidden lg:inline text-[12px] font-medium tabular-nums mr-1">01:17 PM IST</span>
+      <button id="open-profile-top" class="p-1 rounded hover:bg-white/10" title="About Mayur Hurpude">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="9" />
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3m.08 4h.01" />
+        </svg>
+      </button>
     </div>
   </header>
 
-  <main id="top">
-    <!-- =================================================================
-         1. HERO SECTION — PIXEL-ART ALPINE VALLEY
-    ================================================================== -->
-    <section
-      class="relative min-h-[88vh] w-full overflow-hidden border-b-4 border-pxInk flex flex-col justify-between"
-      style="background: linear-gradient(180deg, #4ba3f7 0%, #8cd1ff 48%, #d4f0ff 78%, #ffe7c2 100%);"
-    >
-      <!-- Pixel Sun -->
-      <div class="pointer-events-none absolute right-[8%] top-[10%] sm:right-[14%] sm:top-[12%]" aria-hidden="true">
-        <svg width="96" height="96" viewBox="0 0 16 16" class="pixel-art drop-shadow-[6px_6px_0_rgba(242,106,75,0.35)]">
-          <rect x="5" y="1" width="6" height="14" fill="#ffd166" />
-          <rect x="1" y="5" width="14" height="6" fill="#ffd166" />
-          <rect x="3" y="3" width="10" height="10" fill="#ffd166" />
-          <rect x="4" y="4" width="8" height="8" fill="#fff2a6" />
-        </svg>
-      </div>
+  <!-- MAIN APP BODY -->
+  <div class="flex flex-1 min-h-0 overflow-hidden relative">
 
-      <!-- Drifting Pixel Clouds -->
-      <div class="pointer-events-none absolute inset-x-0 top-12 overflow-hidden" aria-hidden="true">
-        <div class="cloud-slow absolute top-0">
-          <svg width="140" height="56" viewBox="0 0 28 11" class="pixel-art opacity-95">
-            <rect x="6" y="1" width="10" height="4" fill="#ffffff" />
-            <rect x="2" y="4" width="24" height="6" fill="#ffffff" />
-            <rect x="4" y="8" width="20" height="2" fill="#d9efff" />
-          </svg>
-        </div>
-        <div class="cloud-med absolute top-20">
-          <svg width="110" height="44" viewBox="0 0 22 9" class="pixel-art opacity-85">
-            <rect x="5" y="1" width="9" height="3" fill="#ffffff" />
-            <rect x="1" y="3" width="20" height="5" fill="#ffffff" />
-            <rect x="3" y="6" width="16" height="2" fill="#d9efff" />
-          </svg>
-        </div>
-        <div class="cloud-fast absolute top-36">
-          <svg width="88" height="36" viewBox="0 0 18 7" class="pixel-art opacity-75">
-            <rect x="4" y="0" width="8" height="3" fill="#ffffff" />
-            <rect x="0" y="2" width="18" height="4" fill="#ffffff" />
-          </svg>
-        </div>
-      </div>
+    <!-- LEFT NARROW WORKSPACE RAIL (#350D36) -->
+    <aside class="hidden sm:flex w-[64px] shrink-0 bg-[#350D36] flex-col items-center py-3 justify-between border-r border-[#522653]/60 z-20">
+      <div class="flex flex-col items-center gap-4">
+        <!-- Workspace Icon MH -->
+        <button id="rail-workspace" class="w-9 h-9 rounded-lg bg-white text-[#350D36] font-black text-sm flex items-center justify-center shadow ring-2 ring-white/40 hover:opacity-90 transition" title="Mayur Hurpude Workspace">
+          MH
+        </button>
 
-      <!-- Hero Foreground Content -->
-      <div class="relative z-20 mx-auto w-full max-w-6xl px-4 pt-12 text-center sm:px-6 sm:pt-16 lg:pt-20">
-        <!-- Status Badges -->
-        <div class="mb-6 flex flex-wrap items-center justify-center gap-3">
-          <span class="border-2 border-pxInk bg-pxCream px-3 py-1 font-silk text-[10px] uppercase shadow-[3px_3px_0_#1b1626]">
-            ★ Creative Design Manager @ StayVista
-          </span>
-          <span class="border-2 border-pxInk bg-pxMint px-3 py-1 font-silk text-[10px] uppercase shadow-[3px_3px_0_#1b1626]">
-            ● Indore, India
-          </span>
-        </div>
-
-        <!-- Main Title -->
-        <h1 class="font-pixel text-2xl leading-[1.4] text-pxInk sm:text-4xl lg:text-5xl drop-shadow-[4px_4px_0_rgba(255,255,255,0.85)]">
-          MAYUR HURPUDE
-        </h1>
-
-        <p class="mx-auto mt-4 inline-block border-4 border-pxInk bg-pxInk px-4 py-2 font-pixel text-[10px] uppercase tracking-wider text-pxGold sm:text-xs shadow-[4px_4px_0_#ff6b4a]">
-          UX/UI &amp; BRAND DESIGNER
-        </p>
-
-        <p class="mx-auto mt-6 max-w-2xl border-2 border-pxInk bg-pxCream/90 px-4 py-3 font-sans text-base font-medium leading-relaxed text-pxInk shadow-[4px_4px_0_#1b1626] sm:text-lg">
-          &ldquo;Design the <span class="font-bold text-pxCoral">right thing</span> and design the thing
-          <span class="font-bold underline decoration-pxGold decoration-4 underline-offset-4">right</span>.&rdquo;
-        </p>
-
-        <!-- Primary CTAs -->
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-4">
-          <a
-            href="#work"
-            class="pixel-btn bg-pxCoral px-5 py-3 font-pixel text-[10px] uppercase text-pxCream sm:text-xs"
-          >
-            ▶ PLAY / EXPLORE WORK
-          </a>
-          <a
-            href="https://www.behance.net/mayur_ux"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="pixel-btn bg-pxCream px-5 py-3 font-pixel text-[10px] uppercase text-pxInk sm:text-xs"
-          >
-            BEHANCE ↗
-          </a>
-        </div>
-      </div>
-
-      <!-- Layered Pixel-Art Alpine Valley Mountains + Pine Trees + Character -->
-      <div class="relative z-10 mt-10 w-full sm:mt-14" id="hero-parallax">
-        <!-- Charming CSS/SVG Pixel Character Standing in the Valley -->
-        <div class="pointer-events-none absolute bottom-[36%] left-1/2 z-30 -translate-x-1/2 bob-idle sm:bottom-[40%]">
-          <svg width="76" height="92" viewBox="0 0 19 23" class="pixel-art drop-shadow-[4px_4px_0_rgba(27,22,38,0.4)]">
-            <!-- Ground shadow -->
-            <rect x="4" y="21" width="11" height="2" fill="rgba(27,22,38,0.28)" />
-            <!-- Cap / Hair -->
-            <rect x="5" y="1" width="9" height="3" fill="#ff6b4a" />
-            <rect x="4" y="3" width="11" height="2" fill="#1b1626" />
-            <!-- Head / Face -->
-            <rect x="5" y="5" width="9" height="6" fill="#f3c69f" />
-            <!-- Glasses -->
-            <rect x="5" y="7" width="4" height="2" fill="#1b1626" />
-            <rect x="10" y="7" width="4" height="2" fill="#1b1626" />
-            <rect x="9" y="7" width="1" height="1" fill="#1b1626" />
-            <rect x="6" y="7" width="1" height="1" fill="#8cd1ff" />
-            <rect x="11" y="7" width="1" height="1" fill="#8cd1ff" />
-            <!-- Smile -->
-            <rect x="8" y="10" width="3" height="1" fill="#b86b52" />
-            <!-- Hoodie / Torso -->
-            <rect x="4" y="11" width="11" height="6" fill="#2d6a5b" />
-            <rect x="7" y="11" width="5" height="2" fill="#ffd166" />
-            <!-- Arms holding mini stylus/tablet -->
-            <rect x="2" y="12" width="2" height="4" fill="#f3c69f" />
-            <rect x="15" y="12" width="2" height="4" fill="#f3c69f" />
-            <rect x="14" y="11" width="4" height="5" fill="#1b1626" />
-            <rect x="15" y="12" width="2" height="3" fill="#6ee7b7" />
-            <!-- Pants & Boots -->
-            <rect x="5" y="17" width="4" height="3" fill="#1b1626" />
-            <rect x="10" y="17" width="4" height="3" fill="#1b1626" />
-            <rect x="4" y="20" width="5" height="2" fill="#5c3a21" />
-            <rect x="10" y="20" width="5" height="2" fill="#5c3a21" />
-          </svg>
-        </div>
-
-        <!-- Back Mountain Range -->
-        <svg viewBox="0 0 1200 220" preserveAspectRatio="none" class="block h-28 w-full pixel-art sm:h-44 lg:h-52">
-          <!-- Distant alpine peaks -->
-          <polygon points="0,220 0,130 90,70 180,130 280,45 390,120 510,60 630,135 760,35 890,125 1020,55 1130,115 1200,80 1200,220" fill="#6b8eb5" />
-          <!-- Snow caps -->
-          <polygon points="280,45 245,74 265,70 280,82 298,68 316,74" fill="#f0f7ff" />
-          <polygon points="760,35 720,66 742,60 760,76 780,62 800,66" fill="#f0f7ff" />
-          <polygon points="1020,55 985,80 1008,76 1020,88 1038,74 1054,80" fill="#f0f7ff" />
-          <!-- Mid-ground pine ridge -->
-          <polygon points="0,220 0,155 140,110 290,165 450,125 600,170 740,120 920,168 1090,115 1200,150 1200,220" fill="#2e6f5c" />
-          <!-- Foreground grass meadow -->
-          <rect x="0" y="168" width="1200" height="52" fill="#3b946a" />
-          <rect x="0" y="168" width="1200" height="8" fill="#6ee7b7" />
-          <rect x="0" y="206" width="1200" height="14" fill="#1e5245" />
-          <!-- Pixel pine trees left & right -->
-          <g fill="#12362d">
-            <rect x="60" y="128" width="8" height="44" fill="#5c3a21" />
-            <polygon points="64,76 34,128 94,128" />
-            <polygon points="64,98 26,144 102,144" />
-
-            <rect x="130" y="138" width="8" height="34" fill="#5c3a21" />
-            <polygon points="134,96 108,138 160,138" />
-
-            <rect x="1050" y="130" width="8" height="42" fill="#5c3a21" />
-            <polygon points="1054,78 1024,130 1084,130" />
-            <polygon points="1054,102 1018,146 1090,146" />
-
-            <rect x="1125" y="140" width="8" height="32" fill="#5c3a21" />
-            <polygon points="1129,102 1104,140 1154,140" />
-          </g>
-        </svg>
-      </div>
-    </section>
-
-    <!-- Retro Pixel Marquee Divider -->
-    <div class="overflow-hidden border-b-4 border-pxInk bg-pxInk py-3 text-pxCream">
-      <div class="marquee-track font-pixel text-[10px] uppercase tracking-widest">
-        <span class="mx-6">★ UX/UI DESIGN</span>
-        <span class="mx-6 text-pxGold">◆ BRAND &amp; COMMUNICATION</span>
-        <span class="mx-6">★ DESIGN SYSTEMS</span>
-        <span class="mx-6 text-pxMint">◆ WEBSITE UI</span>
-        <span class="mx-6">★ DIGITAL ADVERTISING</span>
-        <span class="mx-6 text-pxCoral">◆ ICONOGRAPHY &amp; LOGOS</span>
-        <span class="mx-6">★ VIDEO &amp; MOTION</span>
-        <!-- Seamless duplicate -->
-        <span class="mx-6">★ UX/UI DESIGN</span>
-        <span class="mx-6 text-pxGold">◆ BRAND &amp; COMMUNICATION</span>
-        <span class="mx-6">★ DESIGN SYSTEMS</span>
-        <span class="mx-6 text-pxMint">◆ WEBSITE UI</span>
-        <span class="mx-6">★ DIGITAL ADVERTISING</span>
-        <span class="mx-6 text-pxCoral">◆ ICONOGRAPHY &amp; LOGOS</span>
-        <span class="mx-6">★ VIDEO &amp; MOTION</span>
-      </div>
-    </div>
-
-    <!-- =================================================================
-         2. ABOUT SECTION — RETRO RPG/OS WINDOWS ("BIO", "NOW" & "TOOLS")
-    ================================================================== -->
-    <section id="about" class="pixel-grid-bg border-b-4 border-pxInk bg-pxPaper px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-      <div class="mx-auto max-w-7xl">
-        <div class="mb-10 text-center sm:text-left">
-          <span class="font-silk text-xs uppercase text-pxCoral">[ 01 / CHARACTER SHEET ]</span>
-          <h2 class="mt-2 font-pixel text-xl text-pxInk sm:text-3xl">ABOUT &amp; LOADOUT</h2>
-        </div>
-
-        <div class="grid gap-8 lg:grid-cols-12">
-          <!-- LEFT WINDOW: Bio + Education -->
-          <div class="pixel-box bg-pxCream lg:col-span-7 flex flex-col">
-            <!-- Window Title Bar -->
-            <div class="flex items-center justify-between border-b-4 border-pxInk bg-pxCoral px-4 py-2 text-pxCream">
-              <span class="font-pixel text-[10px] uppercase">BIO_MAYUR.TXT</span>
-              <div class="flex items-center gap-1.5">
-                <span class="h-3.5 w-3.5 border-2 border-pxInk bg-pxGold"></span>
-                <span class="h-3.5 w-3.5 border-2 border-pxInk bg-pxMint"></span>
-                <span class="h-3.5 w-3.5 border-2 border-pxInk bg-pxCream"></span>
-              </div>
-            </div>
-
-            <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between gap-6">
-              <div>
-                <p class="font-silk text-xs uppercase text-pxPine">Summary</p>
-                <p class="mt-3 text-base leading-relaxed text-pxInk sm:text-lg">
-                  I am passionate about <strong>people, interfaces, and helping startups succeed</strong>.
-                  My motto for every project is to <em>design the right thing and design the thing right</em>.
-                  Creating simple, streamlined solutions to complex problems is my goal.
-                </p>
-
-                <div class="mt-6 flex flex-wrap gap-3 font-silk text-[11px] uppercase">
-                  <span class="border-2 border-pxInk bg-pxPaper px-3 py-1">📍 Indore, MP 452009</span>
-                  <span class="border-2 border-pxInk bg-pxMint/60 px-3 py-1">🎯 8+ Yrs XP</span>
-                </div>
-              </div>
-
-              <!-- Education Mini-List -->
-              <div class="border-t-4 border-dashed border-pxInk/25 pt-5">
-                <p class="font-pixel text-[10px] uppercase text-pxInk mb-3">EDUCATION &amp; TRAINING</p>
-                <div class="grid gap-3 sm:grid-cols-2">
-                  <div class="border-2 border-pxInk bg-pxPaper p-3">
-                    <p class="font-silk text-[11px] font-bold text-pxCoral">2019 – 2020</p>
-                    <p class="mt-1 font-bold text-sm">UX Design</p>
-                    <p class="text-xs text-pxInk/75">Udemy / Coursera</p>
-                  </div>
-                  <div class="border-2 border-pxInk bg-pxPaper p-3">
-                    <p class="font-silk text-[11px] font-bold text-pxCoral">2011 – 2013</p>
-                    <p class="mt-1 font-bold text-sm">Diploma in Animation &amp; VFX</p>
-                    <p class="text-xs text-pxInk/75">Virtual Voyage</p>
-                  </div>
-                </div>
-              </div>
-            </div>
+        <!-- Rail Nav Icons -->
+        <button onclick="selectChannel('about-me')" class="flex flex-col items-center gap-0.5 text-white group" title="Home">
+          <div class="w-9 h-9 rounded-lg bg-white/20 flex items-center justify-center group-hover:bg-white/25 transition">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z" />
+            </svg>
           </div>
+          <span class="text-[10px] font-bold">Home</span>
+        </button>
 
-          <!-- RIGHT COLUMN: "NOW" Status + "TOOLS" Inventory Grid -->
-          <div class="flex flex-col gap-8 lg:col-span-5">
-            <!-- NOW Window -->
-            <div class="pixel-box bg-pxCream">
-              <div class="flex items-center justify-between border-b-4 border-pxInk bg-pxPine px-4 py-2 text-pxCream">
-                <span class="font-pixel text-[10px] uppercase">STATUS_NOW.SYS</span>
-                <span class="h-3 w-3 bg-pxMint border-2 border-pxInk animate-pulse"></span>
-              </div>
-              <div class="p-5 sm:p-6">
-                <p class="font-silk text-[11px] uppercase text-pxCoral">Currently Equipped Role</p>
-                <h3 class="mt-1.5 font-sans text-lg font-bold leading-snug">
-                  Creative Design Manager, Brand &amp; Communication
-                </h3>
-                <p class="mt-1 font-silk text-xs text-pxPine">StayVista Pvt. Ltd. · July 2022 – Present</p>
-                <p class="mt-3 text-sm text-pxInk/80">
-                  Leading guest stay experience visuals, conversion-driven emails, paid ad creatives, website UI iterations, and brand collateral.
-                </p>
-              </div>
-            </div>
-
-            <!-- TOOLS Inventory Window -->
-            <div class="pixel-box bg-pxCream">
-              <div class="flex items-center justify-between border-b-4 border-pxInk bg-pxGold px-4 py-2 text-pxInk">
-                <span class="font-pixel text-[10px] uppercase">TOOLS_INVENTORY (6/6)</span>
-                <span class="font-silk text-[10px]">SLOTS</span>
-              </div>
-              <div class="grid grid-cols-3 gap-3 p-5">
-                <!-- Figma -->
-                <div class="inv-slot border-2 border-pxInk bg-pxPaper p-3 text-center">
-                  <div class="mx-auto flex h-10 w-10 items-center justify-center border-2 border-pxInk bg-pxInk font-pixel text-[10px] text-pxMint">Fg</div>
-                  <p class="mt-2 font-silk text-[10px] font-bold">Figma</p>
-                  <span class="inv-tip absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap border-2 border-pxInk bg-pxInk px-2 py-0.5 font-silk text-[9px] text-pxGold">UI &amp; Systems</span>
-                </div>
-                <!-- Adobe XD -->
-                <div class="inv-slot border-2 border-pxInk bg-pxPaper p-3 text-center">
-                  <div class="mx-auto flex h-10 w-10 items-center justify-center border-2 border-pxInk bg-[#470137] font-pixel text-[10px] text-[#ff61f6]">Xd</div>
-                  <p class="mt-2 font-silk text-[10px] font-bold">Adobe XD</p>
-                  <span class="inv-tip absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap border-2 border-pxInk bg-pxInk px-2 py-0.5 font-silk text-[9px] text-pxGold">Prototyping</span>
-                </div>
-                <!-- Photoshop -->
-                <div class="inv-slot border-2 border-pxInk bg-pxPaper p-3 text-center">
-                  <div class="mx-auto flex h-10 w-10 items-center justify-center border-2 border-pxInk bg-[#001e36] font-pixel text-[10px] text-[#31a8ff]">Ps</div>
-                  <p class="mt-2 font-silk text-[10px] font-bold">Photoshop</p>
-                  <span class="inv-tip absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap border-2 border-pxInk bg-pxInk px-2 py-0.5 font-silk text-[9px] text-pxGold">Visuals &amp; Ads</span>
-                </div>
-                <!-- Illustrator -->
-                <div class="inv-slot border-2 border-pxInk bg-pxPaper p-3 text-center">
-                  <div class="mx-auto flex h-10 w-10 items-center justify-center border-2 border-pxInk bg-[#330000] font-pixel text-[10px] text-[#ff9a00]">Ai</div>
-                  <p class="mt-2 font-silk text-[10px] font-bold">Illustrator</p>
-                  <span class="inv-tip absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap border-2 border-pxInk bg-pxInk px-2 py-0.5 font-silk text-[9px] text-pxGold">Logos &amp; Icons</span>
-                </div>
-                <!-- Premiere Pro -->
-                <div class="inv-slot border-2 border-pxInk bg-pxPaper p-3 text-center">
-                  <div class="mx-auto flex h-10 w-10 items-center justify-center border-2 border-pxInk bg-[#00005b] font-pixel text-[10px] text-[#9999ff]">Pr</div>
-                  <p class="mt-2 font-silk text-[10px] font-bold">Premiere</p>
-                  <span class="inv-tip absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap border-2 border-pxInk bg-pxInk px-2 py-0.5 font-silk text-[9px] text-pxGold">Video Editing</span>
-                </div>
-                <!-- After Effects -->
-                <div class="inv-slot border-2 border-pxInk bg-pxPaper p-3 text-center">
-                  <div class="mx-auto flex h-10 w-10 items-center justify-center border-2 border-pxInk bg-[#00005b] font-pixel text-[10px] text-[#d291ff]">Ae</div>
-                  <p class="mt-2 font-silk text-[10px] font-bold">After FX</p>
-                  <span class="inv-tip absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap border-2 border-pxInk bg-pxInk px-2 py-0.5 font-silk text-[9px] text-pxGold">Animation</span>
-                </div>
-              </div>
-            </div>
+        <button onclick="selectChannel('dm-mayur')" class="flex flex-col items-center gap-0.5 text-[#CFC3CF] hover:text-white group" title="Direct Messages">
+          <div class="w-9 h-9 rounded-lg flex items-center justify-center group-hover:bg-white/15 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+            </svg>
           </div>
-        </div>
-      </div>
-    </section>
+          <span class="text-[10px] font-medium">DMs</span>
+        </button>
 
-    <!-- =================================================================
-         3. BRAND / CLIENT LOGO GRID WITH PIXEL FRAMES
-    ================================================================== -->
-    <section id="brands" class="border-b-4 border-pxInk bg-pxCream px-4 py-14 sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-7xl">
-        <div class="mb-8 text-center">
-          <span class="font-silk text-xs uppercase text-pxPine">[ 02 / GUILD &amp; PARTNERS ]</span>
-          <h2 class="mt-2 font-pixel text-lg text-pxInk sm:text-2xl">BRANDS &amp; PRODUCTS</h2>
-        </div>
-
-        <div class="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          <div class="pixel-box bg-pxPaper p-5 text-center transition-transform hover:-translate-y-1">
-            <p class="font-pixel text-[11px] text-pxInk">STAYVISTA</p>
-            <p class="mt-1.5 font-silk text-[10px] text-pxPine">stayvista.com</p>
+        <button onclick="selectChannel('experience')" class="flex flex-col items-center gap-0.5 text-[#CFC3CF] hover:text-white group" title="Activity & Experience">
+          <div class="w-9 h-9 rounded-lg flex items-center justify-center group-hover:bg-white/15 transition relative">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
+            </svg>
+            <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-[#E01E5A]"></span>
           </div>
-          <div class="pixel-box bg-pxPaper p-5 text-center transition-transform hover:-translate-y-1">
-            <p class="font-pixel text-[11px] text-pxCoral">BIKAYI</p>
-            <p class="mt-1.5 font-silk text-[10px] text-pxInk/70">bik.ai</p>
+          <span class="text-[10px] font-medium">Activity</span>
+        </button>
+
+        <button onclick="openRightPanel('profile')" class="flex flex-col items-center gap-0.5 text-[#CFC3CF] hover:text-white group" title="More / Profile">
+          <div class="w-9 h-9 rounded-lg flex items-center justify-center group-hover:bg-white/15 transition">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h.01M12 12h.01M19 12h.01" />
+            </svg>
           </div>
-          <div class="pixel-box bg-pxPaper p-5 text-center transition-transform hover:-translate-y-1">
-            <p class="font-pixel text-[11px] text-pxInk">STAGE</p>
-            <p class="mt-1.5 font-silk text-[10px] text-pxPine">stage.in</p>
-          </div>
-          <div class="pixel-box bg-pxPaper p-5 text-center transition-transform hover:-translate-y-1">
-            <p class="font-pixel text-[11px] text-pxCoral">FOODMATE</p>
-            <p class="mt-1.5 font-silk text-[10px] text-pxInk/70">Food Media</p>
-          </div>
-          <div class="pixel-box bg-pxPaper p-5 text-center col-span-2 sm:col-span-1 transition-transform hover:-translate-y-1">
-            <p class="font-pixel text-[11px] text-pxPine">CATCH UP</p>
-            <p class="mt-1.5 font-silk text-[10px] text-pxInk/70">Vatsana App</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         4. SHOWCASE WITH STATS & PIXEL WINDOWS
-    ================================================================== -->
-    <section class="border-b-4 border-pxInk bg-pxPine px-4 py-14 text-pxCream sm:px-6 lg:px-8">
-      <div class="mx-auto max-w-7xl">
-        <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          <div class="pixel-box-dark bg-[#194439] p-5">
-            <p class="font-silk text-[10px] uppercase text-pxMint">EXP.LEVEL</p>
-            <p class="mt-2 font-pixel text-2xl text-pxGold">8+ YRS</p>
-            <div class="mt-3 h-3 w-full border-2 border-pxInk bg-pxInk">
-              <div class="h-full w-[90%] bg-pxMint"></div>
-            </div>
-            <p class="mt-2 font-sans text-xs text-pxCream/80">Brand, Product &amp; Visual Design</p>
-          </div>
-          <div class="pixel-box-dark bg-[#194439] p-5">
-            <p class="font-silk text-[10px] uppercase text-pxMint">CORE.PRODUCTS</p>
-            <p class="mt-2 font-pixel text-2xl text-pxGold">3+ APPS</p>
-            <div class="mt-3 h-3 w-full border-2 border-pxInk bg-pxInk">
-              <div class="h-full w-[78%] bg-pxGold"></div>
-            </div>
-            <p class="mt-2 font-sans text-xs text-pxCream/80">StayVista, Bikayi, STAGE &amp; FoodMate</p>
-          </div>
-          <div class="pixel-box-dark bg-[#194439] p-5">
-            <p class="font-silk text-[10px] uppercase text-pxMint">SKILL.TREE</p>
-            <p class="mt-2 font-pixel text-2xl text-pxGold">14+</p>
-            <div class="mt-3 h-3 w-full border-2 border-pxInk bg-pxInk">
-              <div class="h-full w-[94%] bg-pxCoral"></div>
-            </div>
-            <p class="mt-2 font-sans text-xs text-pxCream/80">UX/UI, Systems, Ads, Motion &amp; Video</p>
-          </div>
-          <div class="pixel-box-dark bg-[#194439] p-5">
-            <p class="font-silk text-[10px] uppercase text-pxMint">PRO.TOOLS</p>
-            <p class="mt-2 font-pixel text-2xl text-pxGold">6/6</p>
-            <div class="mt-3 h-3 w-full border-2 border-pxInk bg-pxInk">
-              <div class="h-full w-full bg-pxSky"></div>
-            </div>
-            <p class="mt-2 font-sans text-xs text-pxCream/80">Figma, XD, Ps, Ai, Pr &amp; Ae</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         5. WORK GALLERY WITH PIXEL LAPTOP MOCKUPS
-    ================================================================== -->
-    <section id="work" class="pixel-grid-bg border-b-4 border-pxInk bg-pxPaper px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-      <div class="mx-auto max-w-7xl">
-        <div class="mb-10 flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <span class="font-silk text-xs uppercase text-pxCoral">[ 03 / SELECTED CARTRIDGES ]</span>
-            <h2 class="mt-2 font-pixel text-xl text-pxInk sm:text-3xl">WORK GALLERY</h2>
-          </div>
-
-          <!-- Filter Buttons -->
-          <div class="flex flex-wrap gap-2" id="filters">
-            <button data-filter="all" class="filter-btn active pixel-btn bg-pxCream px-3 py-2 font-silk text-[10px] uppercase text-pxInk">ALL</button>
-            <button data-filter="brand" class="filter-btn pixel-btn bg-pxCream px-3 py-2 font-silk text-[10px] uppercase text-pxInk">BRAND &amp; PRINT</button>
-            <button data-filter="ui" class="filter-btn pixel-btn bg-pxCream px-3 py-2 font-silk text-[10px] uppercase text-pxInk">UX &amp; UI</button>
-            <button data-filter="motion" class="filter-btn pixel-btn bg-pxCream px-3 py-2 font-silk text-[10px] uppercase text-pxInk">SOCIAL &amp; VIDEO</button>
-          </div>
-        </div>
-
-        <!-- Laptop Grid -->
-        <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-3" id="project-grid">
-          <!-- Injected by JavaScript -->
-        </div>
-
-        <!-- Behance Archive Callout -->
-        <div class="mt-12 pixel-box bg-pxCream p-6 text-center">
-          <p class="font-silk text-xs uppercase text-pxPine">Want to inspect more full-res layouts?</p>
-          <p class="mt-2 font-sans text-base font-medium">
-            Explore the full archive on
-            <a href="https://www.behance.net/mayur_ux" target="_blank" rel="noopener noreferrer" class="font-bold text-pxCoral underline decoration-2 underline-offset-4 hover:text-pxInk">
-              behance.net/mayur_ux ↗
-            </a>
-          </p>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         6. EXPERIENCE QUEST LOG
-    ================================================================== -->
-    <section id="quests" class="border-b-4 border-pxInk bg-pxCream px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
-      <div class="mx-auto max-w-7xl">
-        <div class="mb-12">
-          <span class="font-silk text-xs uppercase text-pxCoral">[ 04 / CAMPAIGN HISTORY ]</span>
-          <h2 class="mt-2 font-pixel text-xl text-pxInk sm:text-3xl">EXPERIENCE QUEST LOG</h2>
-        </div>
-
-        <div class="space-y-8">
-          <!-- Quest 01: StayVista -->
-          <article class="pixel-box bg-pxPaper">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b-4 border-pxInk bg-pxInk px-5 py-3 text-pxCream">
-              <div class="flex items-center gap-3">
-                <span class="bg-pxGold px-2 py-0.5 font-pixel text-[9px] text-pxInk">LVL 03</span>
-                <span class="font-pixel text-[10px] sm:text-xs">STAYVISTA PVT. LTD.</span>
-              </div>
-              <span class="font-silk text-[11px] uppercase text-pxMint">July 2022 – Present · ACTIVE</span>
-            </div>
-            <div class="p-6 sm:p-8">
-              <h3 class="text-xl font-bold sm:text-2xl">Creative Design Manager, Brand &amp; Communication</h3>
-              <p class="mt-1 font-silk text-xs text-pxCoral">stayvista.com</p>
-              <ul class="mt-5 grid gap-3 text-sm leading-relaxed text-pxInk/90 sm:grid-cols-2 sm:text-base">
-                <li class="flex gap-2.5"><span class="font-pixel text-[10px] text-pxCoral mt-1">▶</span>Designing visuals that support guests' stay experiences.</li>
-                <li class="flex gap-2.5"><span class="font-pixel text-[10px] text-pxCoral mt-1">▶</span>Create email designs to support sales conversion.</li>
-                <li class="flex gap-2.5"><span class="font-pixel text-[10px] text-pxCoral mt-1">▶</span>Develop Google and Facebook advertising creatives for lead generation.</li>
-                <li class="flex gap-2.5"><span class="font-pixel text-[10px] text-pxCoral mt-1">▶</span>Manage website UI and incorporate guest feedback.</li>
-                <li class="flex gap-2.5 sm:col-span-2"><span class="font-pixel text-[10px] text-pxCoral mt-1">▶</span>Designing brand collateral that helps bring business to StayVista.</li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- Quest 02: Bikayi -->
-          <article class="pixel-box bg-pxPaper">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b-4 border-pxInk bg-pxPine px-5 py-3 text-pxCream">
-              <div class="flex items-center gap-3">
-                <span class="bg-pxCream px-2 py-0.5 font-pixel text-[9px] text-pxInk">LVL 02</span>
-                <span class="font-pixel text-[10px] sm:text-xs">BIKAYI / COMIDA TECHNOLOGIES</span>
-              </div>
-              <span class="font-silk text-[11px] uppercase text-pxGold">Jan 2021 – June 2022 · CLEARED</span>
-            </div>
-            <div class="p-6 sm:p-8">
-              <h3 class="text-xl font-bold sm:text-2xl">Sr. Visual Designer</h3>
-              <p class="mt-1 font-silk text-xs text-pxPine">bik.ai</p>
-              <ul class="mt-5 grid gap-3 text-sm leading-relaxed text-pxInk/90 sm:grid-cols-2 sm:text-base">
-                <li class="flex gap-2.5"><span class="font-pixel text-[10px] text-pxPine mt-1">▶</span>Planned and designed marketing content for the app.</li>
-                <li class="flex gap-2.5"><span class="font-pixel text-[10px] text-pxPine mt-1">▶</span>Worked on interactive notifications and in-app banners.</li>
-                <li class="flex gap-2.5"><span class="font-pixel text-[10px] text-pxPine mt-1">▶</span>Created a design system for marketing.</li>
-                <li class="flex gap-2.5"><span class="font-pixel text-[10px] text-pxPine mt-1">▶</span>Worked on iconography and app iterations.</li>
-              </ul>
-            </div>
-          </article>
-
-          <!-- Quest 03: Vatsana / STAGE & FoodMate -->
-          <article class="pixel-box bg-pxPaper">
-            <div class="flex flex-wrap items-center justify-between gap-3 border-b-4 border-pxInk bg-pxCoral px-5 py-3 text-pxCream">
-              <div class="flex items-center gap-3">
-                <span class="bg-pxInk px-2 py-0.5 font-pixel text-[9px] text-pxGold">LVL 01</span>
-                <span class="font-pixel text-[10px] sm:text-xs">VATSANA TECHNOLOGIES PVT. LTD.</span>
-              </div>
-              <span class="font-silk text-[11px] uppercase text-pxCream">June 2018 – Nov 2020 · CLEARED</span>
-            </div>
-            <div class="p-6 sm:p-8">
-              <h3 class="text-xl font-bold sm:text-2xl">Graphic Designer &amp; Video Editor — STAGE &amp; FoodMate</h3>
-              <p class="mt-1 font-silk text-xs text-pxCoral">stage.in · @foodmate_cooking</p>
-              <ul class="mt-5 grid gap-3 text-sm leading-relaxed text-pxInk/90 sm:grid-cols-2 sm:text-base">
-                <li class="flex gap-2.5"><span class="font-pixel text-[10px] text-pxCoral mt-1">▶</span>Designed engaging visual content, social media creatives, and promotional graphics for the STAGE app.</li>
-                <li class="flex gap-2.5"><span class="font-pixel text-[10px] text-pxCoral mt-1">▶</span>Created video thumbnails and cover designs to enhance content visibility and audience engagement.</li>
-                <li class="flex gap-2.5"><span class="font-pixel text-[10px] text-pxCoral mt-1">▶</span>Worked on UI design elements, icons, logos, and animations while maintaining brand consistency.</li>
-                <li class="flex gap-2.5"><span class="font-pixel text-[10px] text-pxCoral mt-1">▶</span>Planned social content, website banners, ads, and edited food videos for FoodMate &amp; Catch Up.</li>
-              </ul>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- =================================================================
-         7. SUNSET CONTACT SECTION WITH BIG PIXEL CTA
-    ================================================================== -->
-    <footer
-      id="contact"
-      class="relative overflow-hidden text-pxCream pt-20"
-      style="background: linear-gradient(180deg, #23163b 0%, #5e2750 38%, #c94b4b 70%, #f26a4b 88%, #ffd166 100%);"
-    >
-      <!-- Twinkling Pixel Stars -->
-      <div class="pointer-events-none absolute inset-x-0 top-0 h-56" aria-hidden="true">
-        <div class="star-1 absolute left-[10%] top-12 h-2 w-2 bg-pxCream"></div>
-        <div class="star-2 absolute left-[24%] top-24 h-2.5 w-2.5 bg-pxGold"></div>
-        <div class="star-3 absolute left-[42%] top-10 h-2 w-2 bg-pxCream"></div>
-        <div class="star-1 absolute right-[16%] top-16 h-2.5 w-2.5 bg-pxGold"></div>
-        <div class="star-2 absolute right-[30%] top-28 h-2 w-2 bg-pxCream"></div>
-        <div class="star-3 absolute right-[8%] top-36 h-2 w-2 bg-pxMint"></div>
-      </div>
-
-      <!-- Contact Content -->
-      <div class="relative z-20 mx-auto max-w-5xl px-4 text-center sm:px-6 lg:px-8">
-        <span class="inline-block border-2 border-pxGold bg-pxInk/70 px-3 py-1 font-silk text-[11px] uppercase text-pxGold">
-          [ FINAL STAGE · SAVE POINT ]
-        </span>
-        <h2 class="mt-5 font-pixel text-xl leading-relaxed sm:text-3xl lg:text-4xl drop-shadow-[4px_4px_0_#1b1626]">
-          READY TO START A NEW PROJECT?
-        </h2>
-        <p class="mx-auto mt-4 max-w-xl font-sans text-base text-pxCream/90 sm:text-lg">
-          Let&rsquo;s craft simple, high-converting brand experiences, design systems, and interfaces together.
-        </p>
-
-        <!-- Big Tactile Copy Email Button -->
-        <div class="mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row">
-          <button
-            id="copy-email"
-            class="pixel-btn bg-pxGold px-6 py-4 font-pixel text-[10px] uppercase text-pxInk sm:text-xs"
-          >
-            ✉ COPY: maya.hurpude@gmail.com
-          </button>
-          <a
-            href="tel:+919981514625"
-            class="pixel-btn bg-pxCream px-6 py-4 font-pixel text-[10px] uppercase text-pxInk sm:text-xs"
-          >
-            ☎ +91 99815 14625
-          </a>
-        </div>
-
-        <!-- Social Links -->
-        <div class="mt-8 flex flex-wrap items-center justify-center gap-6 font-silk text-xs uppercase">
-          <a href="https://www.linkedin.com/in/mayurhurpude/" target="_blank" rel="noopener noreferrer" class="border-b-2 border-pxGold pb-0.5 hover:text-pxGold">LinkedIn ↗</a>
-          <a href="https://www.behance.net/mayur_ux" target="_blank" rel="noopener noreferrer" class="border-b-2 border-pxGold pb-0.5 hover:text-pxGold">Behance ↗</a>
-          <span class="text-pxCream/80">Indore, MP 452009</span>
-        </div>
-      </div>
-
-      <!-- Sunset Mountain Silhouettes -->
-      <div class="relative z-10 mt-16 w-full">
-        <svg viewBox="0 0 1200 140" preserveAspectRatio="none" class="block h-24 w-full pixel-art sm:h-32">
-          <polygon points="0,140 0,70 120,25 250,80 390,30 540,85 690,20 840,75 990,35 1120,70 1200,45 1200,140" fill="#2d193d" />
-          <polygon points="0,140 0,95 180,60 360,105 560,65 760,100 960,55 1200,90 1200,140" fill="#1b1626" />
-        </svg>
-        <div class="bg-pxInk px-4 py-4 text-center font-silk text-[10px] uppercase text-pxCream/60">
-          © 2026 Mayur Hurpude · Crafted in Pixel Valley
-        </div>
-      </div>
-    </footer>
-  </main>
-
-  <!-- =================================================================
-       INTERACTIVE RETRO CASE STUDY MODAL
-  ================================================================== -->
-  <div id="case-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-pxInk/85 p-4 backdrop-blur-sm">
-    <div class="pixel-box relative max-h-[90vh] w-full max-w-2xl overflow-y-auto bg-pxCream">
-      <!-- Title Bar -->
-      <div class="flex items-center justify-between border-b-4 border-pxInk bg-pxInk px-4 py-2.5 text-pxCream">
-        <span id="modal-tag" class="font-pixel text-[9px] uppercase text-pxGold"></span>
-        <button id="close-modal" class="border-2 border-pxCream bg-pxCoral px-2.5 py-0.5 font-pixel text-[9px] text-pxCream hover:bg-pxGold hover:text-pxInk">
-          ESC ✕
+          <span class="text-[10px] font-medium">More</span>
         </button>
       </div>
-      <div class="p-6 sm:p-8">
-        <h3 id="modal-title" class="font-pixel text-base leading-snug text-pxInk sm:text-xl"></h3>
-        <p id="modal-company" class="mt-2 font-silk text-xs uppercase text-pxPine"></p>
 
-        <div id="modal-visual" class="my-6 flex h-44 items-center justify-center border-4 border-pxInk p-6 text-center shadow-[4px_4px_0_#1b1626]"></div>
+      <!-- Bottom User Avatar -->
+      <button onclick="openRightPanel('profile')" class="relative group" title="Mayur Hurpude — Available">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-[#2BAC76] to-[#1164A3] flex items-center justify-center text-white font-bold text-xs shadow overflow-hidden">
+          <img src="ACE64A7D-741E-41CE-8C61-45ABD0012687.jpg" alt="Mayur Hurpude" class="w-full h-full object-cover object-top" onerror="this.remove();" />
+          <span class="pointer-events-none">MH</span>
+        </div>
+        <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 rounded-full bg-[#2BAC76] border-2 border-[#350D36]"></span>
+      </button>
+    </aside>
 
-        <p id="modal-desc" class="text-sm leading-relaxed text-pxInk/90 sm:text-base"></p>
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" class="hidden fixed inset-0 bg-black/50 z-30 md:hidden"></div>
 
-        <div class="mt-6 border-t-4 border-dashed border-pxInk/20 pt-4">
-          <p class="font-silk text-[11px] uppercase text-pxInk/70">Deliverables Equipped</p>
-          <div id="modal-deliverables" class="mt-2.5 flex flex-wrap gap-2"></div>
+    <!-- LEFT SIDEBAR (#3F0E40) -->
+    <nav id="channels-sidebar" class="fixed md:static inset-y-0 left-0 w-[260px] shrink-0 bg-[#3F0E40] text-[#CFC3CF] flex flex-col z-40 transform -translate-x-full md:translate-x-0 transition-transform duration-200 ease-out border-r border-[#522653]">
+      <!-- Workspace Header -->
+      <div class="h-14 shrink-0 px-4 flex items-center justify-between border-b border-[#522653] hover:bg-[#350D36] cursor-pointer transition-colors" onclick="openRightPanel('profile')">
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <h1 class="text-[16px] font-black text-white truncate">Mayur Hurpude</h1>
+            <svg class="w-3.5 h-3.5 text-white shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+            </svg>
+          </div>
+          <div class="flex items-center gap-1.5 text-[11px] text-[#CFC3CF]">
+            <span class="w-2 h-2 rounded-full bg-[#2BAC76] inline-block status-pulse shrink-0"></span>
+            <span class="truncate">Available for select projects</span>
+          </div>
+        </div>
+        <button id="close-sidebar-mobile" class="md:hidden p-1 text-white/70 hover:text-white" aria-label="Close sidebar">
+          ✕
+        </button>
+      </div>
+
+      <!-- Sidebar Scroll Area -->
+      <div class="flex-1 overflow-y-auto slack-scroll-dark py-3 space-y-5">
+        <!-- Quick Jump Links -->
+        <div class="px-2 space-y-0.5 text-[14px]">
+          <button onclick="openRightPanel('profile')" class="w-full flex items-center gap-2.5 px-2.5 py-1 rounded-md hover:bg-[#350D36] text-left transition-colors">
+            <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+            </svg>
+            <span>Profile &amp; Contact</span>
+          </button>
+          <a href="https://www.behance.net/mayur_ux" target="_blank" rel="noopener noreferrer" class="w-full flex items-center gap-2.5 px-2.5 py-1 rounded-md hover:bg-[#350D36] text-left transition-colors">
+            <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+            </svg>
+            <span>Behance Portfolio</span>
+          </a>
         </div>
 
-        <div class="mt-7 flex flex-wrap items-center justify-between gap-4 border-t-4 border-pxInk pt-4">
-          <a
-            href="https://www.behance.net/mayur_ux"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="font-silk text-xs uppercase text-pxCoral underline underline-offset-4 hover:text-pxInk"
-          >
-            View on Behance ↗
-          </a>
-          <div class="flex gap-2">
-            <button id="prev-case" class="pixel-btn bg-pxPaper px-3 py-1.5 font-pixel text-[9px] uppercase text-pxInk">← PREV</button>
-            <button id="next-case" class="pixel-btn bg-pxGold px-3 py-1.5 font-pixel text-[9px] uppercase text-pxInk">NEXT →</button>
+        <!-- Collapsible Channels Section -->
+        <div>
+          <button onclick="toggleSection('channels-list', 'channels-chevron')" class="w-full flex items-center gap-1.5 px-4 py-1 text-[13px] font-medium text-[#CFC3CF] hover:text-white">
+            <svg id="channels-chevron" class="w-3 h-3 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" />
+            </svg>
+            <span>Channels</span>
+          </button>
+          <div id="channels-list" class="mt-1 px-2 space-y-0.5 text-[14px]">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+
+        <!-- Collapsible Direct Messages Section -->
+        <div>
+          <button onclick="toggleSection('dms-list', 'dms-chevron')" class="w-full flex items-center gap-1.5 px-4 py-1 text-[13px] font-medium text-[#CFC3CF] hover:text-white">
+            <svg id="dms-chevron" class="w-3 h-3 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" />
+            </svg>
+            <span>Direct messages</span>
+          </button>
+          <div id="dms-list" class="mt-1 px-2 space-y-0.5 text-[14px]">
+            <!-- Populated dynamically -->
           </div>
         </div>
       </div>
-    </div>
+
+      <!-- Sidebar Footer: Quick Copy Info -->
+      <div class="p-3 border-t border-[#522653] text-[12px] bg-[#350D36]/50">
+        <p class="text-white/90 font-semibold mb-1">Indore, Madhya Pradesh</p>
+        <button onclick="copyText('maya.hurpude@gmail.com', 'Email copied to clipboard!')" class="text-[#CFC3CF] hover:text-white hover:underline block truncate w-full text-left">
+          maya.hurpude@gmail.com
+        </button>
+      </div>
+    </nav>
+
+    <!-- MAIN CHAT PANE (#FFFFFF) -->
+    <main class="flex-1 flex flex-col bg-white min-w-0 relative">
+      <!-- Sticky Channel Header -->
+      <div class="shrink-0 border-b border-gray-200 bg-white z-10">
+        <div class="h-14 px-4 sm:px-5 flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <h2 id="channel-header-title" class="text-[18px] font-black text-[#1D1C1D] truncate"># about-me</h2>
+            <span id="channel-header-desc" class="hidden lg:inline text-[13px] text-[#616061] truncate border-l border-gray-200 pl-2 ml-1"></span>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="hidden sm:flex items-center gap-1.5 border border-gray-300 rounded-md px-2 py-1 text-[12px] font-bold text-[#616061]">
+              <div class="flex -space-x-1.5">
+                <span class="w-5 h-5 rounded bg-[#1164A3] text-white text-[9px] flex items-center justify-center border border-white font-bold">M</span>
+                <span class="w-5 h-5 rounded bg-[#2BAC76] text-white text-[9px] flex items-center justify-center border border-white font-bold">H</span>
+              </div>
+              <span id="member-count">42</span>
+            </div>
+            <button id="toggle-details-btn" onclick="toggleRightPanel()" class="flex items-center gap-1.5 border border-gray-300 hover:bg-gray-50 rounded-md px-2.5 py-1 text-[12px] font-bold text-[#1D1C1D] transition">
+              <svg class="w-4 h-4 text-[#616061]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span class="hidden sm:inline">Details</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Slack Bookmark Bar -->
+        <div class="px-4 sm:px-5 py-1.5 border-t border-gray-100 flex items-center gap-4 overflow-x-auto text-[12px] font-medium text-[#616061] bg-[#FAFAFA]">
+          <a href="https://www.behance.net/mayur_ux" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 hover:text-[#1264A3] whitespace-nowrap shrink-0">
+            <span class="w-4 h-4 rounded bg-[#1769FF] text-white text-[9px] font-black flex items-center justify-center">Bē</span>
+            <span>Behance</span>
+          </a>
+          <a href="https://www.linkedin.com/in/mayurhurpude/" target="_blank" rel="noopener noreferrer" class="flex items-center gap-1.5 hover:text-[#1264A3] whitespace-nowrap shrink-0">
+            <span class="w-4 h-4 rounded bg-[#0A66C2] text-white text-[9px] font-black flex items-center justify-center">in</span>
+            <span>LinkedIn</span>
+          </a>
+          <button onclick="copyText('maya.hurpude@gmail.com', 'Email copied: maya.hurpude@gmail.com')" class="flex items-center gap-1.5 hover:text-[#1264A3] whitespace-nowrap shrink-0">
+            <span>📧</span>
+            <span>maya.hurpude@gmail.com</span>
+          </button>
+          <button onclick="copyText('+91 99815 14625', 'Phone copied: +91 99815 14625')" class="flex items-center gap-1.5 hover:text-[#1264A3] whitespace-nowrap shrink-0">
+            <span>📞</span>
+            <span>+91 99815 14625</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Messages Stream -->
+      <div id="messages-container" class="flex-1 overflow-y-auto slack-scroll pb-6">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Bottom Slack Message Composer -->
+      <div class="shrink-0 px-4 sm:px-5 pb-4 pt-1 bg-white">
+        <div class="border border-gray-300 rounded-lg focus-within:border-[#1264A3] focus-within:ring-1 focus-within:ring-[#1264A3] transition bg-white overflow-hidden">
+          <!-- Formatting Bar -->
+          <div class="bg-[#F8F8F8] border-b border-gray-200 px-3 py-1.5 flex items-center gap-3 text-[#616061] text-[13px]">
+            <button type="button" onclick="wrapComposer('**')" class="font-bold hover:text-[#1D1C1D]" title="Bold">B</button>
+            <button type="button" onclick="wrapComposer('*')" class="italic hover:text-[#1D1C1D]" title="Italic">I</button>
+            <button type="button" onclick="wrapComposer('~~')" class="line-through hover:text-[#1D1C1D]" title="Strikethrough">S</button>
+            <span class="h-4 w-px bg-gray-300"></span>
+            <button type="button" onclick="insertEmoji('🙌')" class="hover:scale-110 transition" title="Insert emoji">🙌</button>
+            <button type="button" onclick="insertEmoji('🔥')" class="hover:scale-110 transition" title="Insert emoji">🔥</button>
+            <button type="button" onclick="insertEmoji('✨')" class="hover:scale-110 transition" title="Insert emoji">✨</button>
+          </div>
+          <!-- Input -->
+          <div class="px-3 py-2">
+            <input
+              id="composer-input"
+              type="text"
+              placeholder="Message #about-me"
+              class="w-full text-[15px] text-[#1D1C1D] outline-none placeholder-gray-400"
+              autocomplete="off"
+            />
+          </div>
+          <!-- Action Row -->
+          <div class="px-3 pb-2 flex items-center justify-between">
+            <div class="flex items-center gap-2 text-[#616061] text-[12px]">
+              <button type="button" onclick="copyText('maya.hurpude@gmail.com', 'Email copied!')" class="px-2 py-0.5 rounded bg-gray-100 hover:bg-gray-200 text-[#1D1C1D] font-medium transition">
+                + Copy Email
+              </button>
+              <span class="hidden sm:inline text-gray-400">Press Enter to send</span>
+            </div>
+            <button
+              id="send-btn"
+              type="button"
+              class="bg-[#007A5A] hover:bg-[#148567] text-white px-3 py-1 rounded text-[13px] font-bold flex items-center gap-1 transition"
+            >
+              <span>Send</span>
+              <svg class="w-3.5 h-3.5" fill="currentColor" viewBox="0 0 20 20">
+                <path d="M10.894 2.553a1 1 0 00-1.788 0l-7 14a1 1 0 001.169 1.409l5-1.429A1 1 0 009 15.571V11a1 1 0 112 0v4.571a1 1 0 00.725.962l5 1.428a1 1 0 001.17-1.408l-7-14z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT SLIDE-OVER THREAD / PROFILE PANEL -->
+    <aside id="right-panel" class="hidden w-full sm:w-[360px] shrink-0 bg-white border-l border-gray-200 flex-col z-20 absolute sm:static inset-y-0 right-0 shadow-2xl sm:shadow-none">
+      <div class="h-14 shrink-0 px-4 flex items-center justify-between border-b border-gray-200">
+        <div class="flex items-center gap-2 min-w-0">
+          <h3 id="right-panel-title" class="text-[16px] font-black text-[#1D1C1D] truncate">Profile</h3>
+          <span id="right-panel-subtitle" class="text-[12px] text-[#616061] truncate"></span>
+        </div>
+        <button onclick="closeRightPanel()" class="p-1.5 rounded hover:bg-gray-100 text-[#616061] font-bold" aria-label="Close panel">
+          ✕
+        </button>
+      </div>
+      <div id="right-panel-content" class="flex-1 overflow-y-auto slack-scroll p-4">
+        <!-- Populated dynamically -->
+      </div>
+    </aside>
   </div>
 
-  <!-- Retro Confirmation Toast -->
-  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden border-4 border-pxInk bg-pxGold px-4 py-3 font-pixel text-[10px] text-pxInk shadow-[5px_5px_0_#1b1626]">
-    ✔ EMAIL COPIED!
-  </div>
+  <!-- SLACK NOTIFICATION TOAST -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
 
   <script>
-    // 1. Live Indore IST Clock
+    // =========================================================================
+    // DATA — Strictly from Mayur Hurpude's Resume & Creative Context
+    // =========================================================================
+    const PROFILE_PHOTO = 'ACE64A7D-741E-41CE-8C61-45ABD0012687.jpg';
+
+    const channels = [
+      { id: 'about-me', name: 'about-me', desc: 'UX/UI & Brand Designer · Indore, MP', members: 42 },
+      { id: 'experience', name: 'experience', desc: 'StayVista, Bikayi & Vatsana Technologies', members: 28 },
+      { id: 'stayvista-brand', name: 'stayvista-brand', desc: 'Creative Design Manager · July 2022 – Present', members: 19 },
+      { id: 'bikayi-design-system', name: 'bikayi-design-system', desc: 'Sr. Visual Designer · Jan 2021 – June 2022', members: 16 },
+      { id: 'stage-and-foodmate', name: 'stage-and-foodmate', desc: 'Graphic Designer & Video Editor · 2018 – 2020', members: 21 },
+      { id: 'packaging-and-merch', name: 'packaging-and-merch', desc: "Gram's Tiffin, Guest Gift Box & Stickers", members: 15 },
+      { id: 'skills-and-tools', name: 'skills-and-tools', desc: 'Design, UX, Motion & Tool Stack', members: 34 },
+      { id: 'education', name: 'education', desc: 'Animation, VFX & UX Design Training', members: 12 },
+    ];
+
+    const dms = [
+      { id: 'dm-mayur', name: 'Mayur Hurpude (you)', initials: 'MH', photo: PROFILE_PHOTO, color: 'from-[#2BAC76] to-[#1164A3]', status: 'online' },
+      { id: 'dm-hiring', name: 'Hiring Manager', initials: 'HM', color: 'from-[#E01E5A] to-[#ECB22E]', status: 'online' },
+    ];
+
+    // Detailed thread/case study records
+    const threadDetails = {
+      stayvista: {
+        title: 'StayVista Brand & Experience',
+        subtitle: '#stayvista-brand',
+        role: 'Creative Design Manager, Brand & Communication',
+        period: 'July 2022 – Present',
+        summary: 'Owning brand communication, conversion-focused email campaigns, performance ad creatives, website UI iterations based on guest feedback, and luxury hospitality collateral at stayvista.com.',
+        deliverables: [
+          'Guest stay experience visuals & hospitality print collateral',
+          'High-converting sales email designs',
+          'Google & Facebook lead-generation ad creatives',
+          'Website UI management incorporating real guest feedback',
+        ],
+        tools: ['Figma', 'Adobe Photoshop', 'Adobe Illustrator', 'Adobe After Effects'],
+      },
+      bikayi: {
+        title: 'Bikayi Marketing Design System',
+        subtitle: '#bikayi-design-system',
+        role: 'Sr. Visual Designer',
+        period: 'Jan 2021 – June 2022',
+        summary: 'Built a scalable marketing design system for Bikayi (bik.ai / Comida Technologies) to accelerate campaign turnaround while elevating product consistency across notifications, banners, and iconography.',
+        deliverables: [
+          'App marketing content strategy & execution',
+          'Interactive notifications & in-app banner templates',
+          'Modular marketing design system',
+          'Custom iconography & product app UI iterations',
+        ],
+        tools: ['Figma', 'Adobe XD', 'Adobe Illustrator', 'Adobe Photoshop'],
+      },
+      stage: {
+        title: 'STAGE & FoodMate Visuals',
+        subtitle: '#stage-and-foodmate',
+        role: 'Graphic Designer and Video Editor',
+        period: 'June 2018 – Nov 2020',
+        summary: 'Delivered multi-format digital content for Vatsana Technologies (stage.in & FoodMate), blending graphic design, video editing, thumbnails, UI layout elements, logos, and animation.',
+        deliverables: [
+          'Social media creatives, web banners & ads for STAGE and FoodMate',
+          'High-CTR video thumbnails & cover designs',
+          'Food video editing tailored for audience & client goals',
+          'UI elements, iconography, logo design & animation for Stage and Catch Up apps',
+        ],
+        tools: ['Adobe Premiere Pro', 'Adobe After Effects', 'Adobe Photoshop', 'Adobe Illustrator'],
+      },
+      packaging: {
+        title: 'Packaging, Gift Boxes & Merch',
+        subtitle: '#packaging-and-merch',
+        role: 'Brand & Visual Designer',
+        period: 'Selected Brand Projects',
+        summary: 'Tactile brand extensions bringing digital identities into the real world—spanning custom food packaging, hospitality guest gifting, and print-ready merchandise.',
+        deliverables: [
+          "Gram's Tiffin custom lunch box mockups",
+          'StayVista branded electric toothbrush guest gift box',
+          'Dosa & samosa caricature laptop sticker series',
+        ],
+        tools: ['Adobe Illustrator', 'Adobe Photoshop', 'Figma'],
+      },
+    };
+
+    // Messages stored per channel ID
+    const messagesByChannel = {
+      'about-me': [
+        {
+          id: 'm-about-1',
+          author: 'Mayur Hurpude',
+          initials: 'MH',
+          photo: PROFILE_PHOTO,
+          avatarBg: 'from-[#2BAC76] to-[#1164A3]',
+          badge: 'DESIGNER',
+          time: '09:42 AM',
+          text: `Hey there! 👋 Welcome to my interactive portfolio workspace.\n\nI'm **Mayur Hurpude**, a **UX/UI & Brand Designer** currently leading Brand & Communication as Creative Design Manager at **StayVista Pvt. Ltd.** Based in **Indore, Madhya Pradesh 452009**.`,
+          reactions: [{ emoji: '👋', count: 14, active: false }, { emoji: '✨', count: 9, active: false }],
+        },
+        {
+          id: 'm-about-2',
+          author: 'Mayur Hurpude',
+          initials: 'MH',
+          photo: PROFILE_PHOTO,
+          avatarBg: 'from-[#2BAC76] to-[#1164A3]',
+          badge: 'APP',
+          time: '09:44 AM',
+          text: `My core philosophy for every project:`,
+          attachment: {
+            accent: '#2BAC76',
+            title: 'Design the right thing, and design the thing right.',
+            body: 'I am passionate about people, interfaces and helping startups being successful. Creating simple, streamlined solutions to complex problems is my goal.',
+            fields: [
+              { label: 'Current Role', value: 'Creative Design Manager @ StayVista' },
+              { label: 'Location', value: 'Indore, MP 452009' },
+              { label: 'Email', value: 'maya.hurpude@gmail.com' },
+              { label: 'Phone', value: '+91 99815 14625' },
+            ],
+            threadKey: 'stayvista',
+          },
+          reactions: [{ emoji: '🎯', count: 19, active: true }, { emoji: '🔥', count: 8, active: false }],
+        },
+        {
+          id: 'm-about-3',
+          author: 'Mayur Hurpude',
+          initials: 'MH',
+          photo: PROFILE_PHOTO,
+          avatarBg: 'from-[#2BAC76] to-[#1164A3]',
+          time: '09:46 AM',
+          text: `Explore the channels on the left to dive into my experience, **#stayvista-brand**, **#bikayi-design-system**, **#stage-and-foodmate**, and **#packaging-and-merch**—or drop a message right below!`,
+          reactions: [{ emoji: '🚀', count: 6, active: false }],
+        },
+      ],
+
+      'experience': [
+        {
+          id: 'm-exp-1',
+          author: 'Mayur Hurpude',
+          initials: 'MH',
+          photo: PROFILE_PHOTO,
+          avatarBg: 'from-[#2BAC76] to-[#1164A3]',
+          badge: 'TIMELINE',
+          time: '10:00 AM',
+          text: `Here's a quick overview of my career journey across hospitality, SaaS/commerce, and media startups:`,
+          attachment: {
+            accent: '#1264A3',
+            title: 'StayVista Pvt. Ltd. — Creative Design Manager, Brand & Communication',
+            subtitle: 'July 2022 – Present · stayvista.com',
+            body: '• Designing visuals that support guests’ stay experiences.\n• Create email designs to support sales conversion.\n• Develop Google and Facebook advertising creatives for lead generation.\n• Manage website UI and incorporate guest feedback.\n• Designing brand collateral that helps bring business to StayVista.',
+            threadKey: 'stayvista',
+          },
+          reactions: [{ emoji: '🏡', count: 11, active: false }, { emoji: '👏', count: 7, active: false }],
+        },
+        {
+          id: 'm-exp-2',
+          author: 'Mayur Hurpude',
+          initials: 'MH',
+          photo: PROFILE_PHOTO,
+          avatarBg: 'from-[#2BAC76] to-[#1164A3]',
+          time: '10:02 AM',
+          text: ``,
+          attachment: {
+            accent: '#ECB22E',
+            title: 'Bikayi / Comida Technologies Pvt. Ltd. — Sr. Visual Designer',
+            subtitle: 'Jan 2021 – June 2022 · bik.ai',
+            body: '• Planned and designed marketing content for the app.\n• Worked on interactive notifications and in-app banners.\n• Created a design system for marketing.\n• Worked on iconography and app iterations.',
+            threadKey: 'bikayi',
+          },
+          reactions: [{ emoji: '🎨', count: 9, active: false }],
+        },
+        {
+          id: 'm-exp-3',
+          author: 'Mayur Hurpude',
+          initials: 'MH',
+          photo: PROFILE_PHOTO,
+          avatarBg: 'from-[#2BAC76] to-[#1164A3]',
+          time: '10:04 AM',
+          text: ``,
+          attachment: {
+            accent: '#E01E5A',
+            title: 'Vatsana Technologies Pvt. Ltd. — Graphic Designer & Video Editor',
+            subtitle: 'June 2018 – Nov 2020 · stage.in & FoodMate',
+            body: '• Designed engaging visual content, social media creatives, and promotional graphics for the STAGE app.\n• Created video thumbnails and cover designs to boost visibility.\n• Worked on UI design elements, icons, graphic assets, and logo/animation.\n• Edited food videos and planned web banners/ads for FoodMate & Catch Up.',
+            threadKey: 'stage',
+          },
+          reactions: [{ emoji: '🎬', count: 12, active: false }],
+        },
+      ],
+
+      'stayvista-brand': [
+        {
+          id: 'm-sv-1',
+          author: 'Mayur Hurpude',
+          initials: 'MH',
+          photo: PROFILE_PHOTO,
+          avatarBg: 'from-[#2BAC76] to-[#1164A3]',
+          badge: 'CASE STUDY',
+          time: '11:15 AM',
+          text: `At **StayVista** (stayvista.com), I bridge brand storytelling and measurable performance across digital and physical guest touchpoints.`,
+          attachment: {
+            accent: '#2BAC76',
+            title: 'StayVista — Brand, Web UI & Lead-Gen System',
+            subtitle: 'July 2022 – Present',
+            body: 'Crafted cohesive email design systems for sales conversion, Google & Facebook lead-generation ad creatives, website UI updates driven by guest feedback, and on-property guest experience visuals.',
+            mockupType: 'stayvista',
+            threadKey: 'stayvista',
+          },
+          reactions: [{ emoji: '✨', count: 15, active: false }, { emoji: '📈', count: 8, active: false }],
+        },
+      ],
+
+      'bikayi-design-system': [
+        {
+          id: 'm-bk-1',
+          author: 'Mayur Hurpude',
+          initials: 'MH',
+          photo: PROFILE_PHOTO,
+          avatarBg: 'from-[#2BAC76] to-[#1164A3]',
+          badge: 'SYSTEM',
+          time: '11:30 AM',
+          text: `At **Bikayi (bik.ai)**, I built a scalable **marketing design system** so product and growth teams could launch crisp campaigns faster without losing visual consistency.`,
+          attachment: {
+            accent: '#1264A3',
+            title: 'Bikayi — Marketing Design System & In-App UI',
+            subtitle: 'Jan 2021 – June 2022',
+            body: 'Standardized interactive notifications, in-app promotional banners, custom iconography, and iterative app marketing layouts.',
+            mockupType: 'bikayi',
+            threadKey: 'bikayi',
+          },
+          reactions: [{ emoji: '🧩', count: 13, active: false }, { emoji: '⚡', count: 6, active: false }],
+        },
+      ],
+
+      'stage-and-foodmate': [
+        {
+          id: 'm-st-1',
+          author: 'Mayur Hurpude',
+          initials: 'MH',
+          photo: PROFILE_PHOTO,
+          avatarBg: 'from-[#2BAC76] to-[#1164A3]',
+          badge: 'MEDIA & MOTION',
+          time: '12:05 PM',
+          text: `At **Vatsana Technologies**, I wore both the **Graphic Designer** and **Video Editor** hats across **STAGE**, **FoodMate**, and **Catch Up**.`,
+          attachment: {
+            accent: '#E01E5A',
+            title: 'STAGE & FoodMate — Digital Content, Video & App Assets',
+            subtitle: 'June 2018 – Nov 2020',
+            body: 'High-impact social media creatives, video thumbnails & cover designs, edited food videos, UI layout elements, logos, iconography, and motion assets.',
+            mockupType: 'stage',
+            threadKey: 'stage',
+          },
+          reactions: [{ emoji: '🍿', count: 10, active: false }, { emoji: '🎥', count: 7, active: false }],
+        },
+      ],
+
+      'packaging-and-merch': [
+        {
+          id: 'm-pk-1',
+          author: 'Mayur Hurpude',
+          initials: 'MH',
+          photo: PROFILE_PHOTO,
+          avatarBg: 'from-[#2BAC76] to-[#1164A3]',
+          badge: 'PRINT & PACKAGING',
+          time: '01:00 PM',
+          text: `A few favorite tactile brand & packaging explorations—from food boxes to hospitality gifting and playful sticker merch:`,
+          attachment: {
+            accent: '#ECB22E',
+            title: "Gram's Tiffin · StayVista Gift Box · Caricature Stickers",
+            subtitle: 'Packaging, Mockups & Print-Ready Merch',
+            body: "• **Gram's Tiffin:** Custom lunch box packaging mockups.\n• **StayVista Gift Box:** Branded electric toothbrush guest gift box.\n• **Sticker Series:** Print-ready dosa & samosa caricature laptop stickers.",
+            mockupType: 'packaging',
+            threadKey: 'packaging',
+          },
+          reactions: [{ emoji: '📦', count: 16, active: false }, { emoji: '😋', count: 11, active: false }],
+        },
+      ],
+
+      'skills-and-tools': [
+        {
+          id: 'm-sk-1',
+          author: 'Mayur Hurpude',
+          initials: 'MH',
+          photo: PROFILE_PHOTO,
+          avatarBg: 'from-[#2BAC76] to-[#1164A3]',
+          badge: 'STACK',
+          time: '01:10 PM',
+          text: `Here's my core skillset and daily toolset:`,
+          attachment: {
+            accent: '#3F0E40',
+            title: 'Skills & Software Proficiency',
+            body: '**Core Skills:** UX/UI Design · Graphic Design · Design Systems · Website UI · App Iterations · Iconography · Logo Design · Animation · Social Media Design · Digital Advertising · Email Design · In-app Banners · Interactive Notifications · Video Editing',
+            fields: [
+              { label: 'UI & Prototyping', value: 'Figma, Adobe XD' },
+              { label: 'Visual & Print', value: 'Adobe Photoshop, Adobe Illustrator' },
+              { label: 'Motion & Video', value: 'Adobe Premiere Pro, Adobe After Effects' },
+              { label: 'Leadership', value: 'Design Strategy, Cross-functional Collaboration, Team Leadership' },
+            ],
+          },
+          reactions: [{ emoji: '🛠️', count: 12, active: false }],
+        },
+      ],
+
+      'education': [
+        {
+          id: 'm-ed-1',
+          author: 'Mayur Hurpude',
+          initials: 'MH',
+          photo: PROFILE_PHOTO,
+          avatarBg: 'from-[#2BAC76] to-[#1164A3]',
+          badge: 'TRAINING',
+          time: '09:15 AM',
+          text: `Formal education and specialized UX training:`,
+          attachment: {
+            accent: '#1264A3',
+            title: 'Education & Certifications',
+            body: '• **UX Design** — Udemy / Coursera (2019–2020)\n• **Diploma in Animation & VFX** — Virtual Voyage (2011–2013)',
+          },
+          reactions: [{ emoji: '🎓', count: 9, active: false }],
+        },
+      ],
+
+      'dm-mayur': [
+        {
+          id: 'm-dmm-1',
+          author: 'Mayur Hurpude',
+          initials: 'MH',
+          photo: PROFILE_PHOTO,
+          avatarBg: 'from-[#2BAC76] to-[#1164A3]',
+          badge: 'YOU',
+          time: 'Just now',
+          text: `This is your direct line to **Mayur Hurpude**! Use the buttons below or type a message to say hi.`,
+          attachment: {
+            accent: '#2BAC76',
+            title: 'Direct Contact Card',
+            body: 'Available for select freelance brand, packaging & UX/UI collaborations.',
+            fields: [
+              { label: 'Email', value: 'maya.hurpude@gmail.com' },
+              { label: 'Phone', value: '+91 99815 14625' },
+              { label: 'LinkedIn', value: 'linkedin.com/in/mayurhurpude' },
+              { label: 'Behance', value: 'behance.net/mayur_ux' },
+            ],
+          },
+          reactions: [{ emoji: '💬', count: 5, active: false }],
+        },
+      ],
+
+      'dm-hiring': [
+        {
+          id: 'm-dmh-1',
+          author: 'Hiring Manager',
+          initials: 'HM',
+          avatarBg: 'from-[#E01E5A] to-[#ECB22E]',
+          time: '10:30 AM',
+          text: `Hey Mayur! We need someone who can balance brand identity, hospitality/marketing campaigns, and crisp UX/UI systems without overcomplicating things.`,
+          reactions: [],
+        },
+        {
+          id: 'm-dmh-2',
+          author: 'Mayur Hurpude',
+          initials: 'MH',
+          photo: PROFILE_PHOTO,
+          avatarBg: 'from-[#2BAC76] to-[#1164A3]',
+          badge: 'DESIGNER',
+          time: '10:32 AM',
+          text: `Count me in! My motto is simple: **design the right thing and design the thing right.** I love collaborating cross-functionally with product, growth, and content teams to ship streamlined solutions quickly. Let's hop on a call or connect at **maya.hurpude@gmail.com**.`,
+          reactions: [{ emoji: '🙌', count: 4, active: true }],
+        },
+      ],
+    };
+
+    // =========================================================================
+    // STATE & HISTORY
+    // =========================================================================
+    let currentChannelId = 'about-me';
+    let historyStack = ['about-me'];
+    let historyIndex = 0;
+
+    // =========================================================================
+    // HELPERS
+    // =========================================================================
+    function formatSlackText(text) {
+      if (!text) return '';
+      return text
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/\*\*(.*?)\*\*/g, '<strong class="font-bold text-[#1D1C1D]">$1</strong>')
+        .replace(/\*(.*?)\*/g, '<em class="italic">$1</em>')
+        .replace(/~~(.*?)~~/g, '<del class="line-through">$1</del>')
+        .replace(/\n/g, '<br/>');
+    }
+
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'toast-anim bg-[#1D1C1D] text-white text-[13px] font-medium px-4 py-2.5 rounded-lg shadow-xl border border-white/10 flex items-center gap-2';
+      el.innerHTML = `<span class="w-2 h-2 rounded-full bg-[#2BAC76]"></span><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2400);
+    }
+
+    function copyText(text, successMsg) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg || `Copied: ${text}`);
+      } catch (e) {
+        showToast(`Copy: ${text}`);
+      }
+      document.body.removeChild(temp);
+    }
+
     function updateClock() {
       const now = new Date();
       const ist = now.toLocaleTimeString('en-IN', {
@@ -881,200 +867,551 @@
         minute: '2-digit',
         hour12: true,
       });
-      const el = document.getElementById('ist-clock');
-      if (el) el.textContent = ist + ' IST';
+      const el = document.getElementById('live-clock');
+      if (el) el.textContent = `${ist.toUpperCase()} IST`;
     }
-    updateClock();
-    setInterval(updateClock, 30000);
 
-    // 2. Resume-backed Project Cartridges
-    const projects = [
-      {
-        id: 0,
-        category: 'brand',
-        tag: 'Hospitality & Brand',
-        title: 'StayVista Brand & Guest Experience',
-        company: 'StayVista Pvt. Ltd. · 2022–Present',
-        screenBg: 'bg-[#1e5245] text-[#ffd166]',
-        visualLabel: 'STAYVISTA\nBRAND SYSTEM',
-        desc: 'Designing visuals that elevate guests’ stay experiences across properties, sales-converting email designs, Google & Facebook lead-gen ad creatives, and business-driving brand collateral.',
-        deliverables: ['Guest Experience Visuals', 'Email Design', 'Google & Meta Ads', 'Brand Collateral'],
-      },
-      {
-        id: 1,
-        category: 'ui',
-        tag: 'Website UI & UX',
-        title: 'StayVista Web UI Iterations',
-        company: 'StayVista Pvt. Ltd. · 2022–Present',
-        screenBg: 'bg-[#1b1626] text-[#6ee7b7]',
-        visualLabel: 'WEB UI\nITERATIONS',
-        desc: 'Managing website UI and continuously incorporating real guest feedback to streamline navigation, clarify visual hierarchy, and improve conversion flows.',
-        deliverables: ['Website UI', 'Guest Feedback Loops', 'Booking Flow UX'],
-      },
-      {
-        id: 2,
-        category: 'ui',
-        tag: 'Design Systems',
-        title: 'Bikayi Marketing Design System',
-        company: 'Bikayi / Comida Technologies · 2021–2022',
-        screenBg: 'bg-[#5e2750] text-[#ffd166]',
-        visualLabel: 'BIK.AI\nDESIGN SYSTEM',
-        desc: 'Created a scalable marketing design system for the Bikayi app, paired with interactive notifications, in-app promotional banners, custom iconography, and app iterations.',
-        deliverables: ['Marketing Design System', 'Interactive Notifications', 'In-app Banners', 'Iconography'],
-      },
-      {
-        id: 3,
-        category: 'motion',
-        tag: 'Content & Video',
-        title: 'STAGE App Visuals & Social',
-        company: 'Vatsana Technologies · 2018–2020',
-        screenBg: 'bg-[#c94b4b] text-[#fff8eb]',
-        visualLabel: 'STAGE APP\nCREATIVES',
-        desc: 'Designed engaging social media creatives, promotional graphics, video thumbnails, cover designs, and UI layout elements for the STAGE app with cross-functional teams.',
-        deliverables: ['Social Media Creatives', 'Video Thumbnails', 'Cover Designs', 'UI Elements'],
-      },
-      {
-        id: 4,
-        category: 'motion',
-        tag: 'Food Media & Motion',
-        title: 'FoodMate Video & Brand Content',
-        company: 'Vatsana Technologies · 2018–2020',
-        screenBg: 'bg-[#23163b] text-[#ff6b4a]',
-        visualLabel: 'FOODMATE\nVIDEO & LOGO',
-        desc: 'Planned and designed social media content, website banners, and advertisements for FoodMate, alongside editing food videos, logo design, and animation.',
-        deliverables: ['Video Editing', 'Website Banners', 'Logo Design', 'Animation'],
-      },
-      {
-        id: 5,
-        category: 'brand',
-        tag: 'Product Collaboration',
-        title: 'Catch Up App Assets & Icons',
-        company: 'Vatsana Technologies · 2018–2020',
-        screenBg: 'bg-[#3b946a] text-[#fff8eb]',
-        visualLabel: 'CATCH UP\nICONOGRAPHY',
-        desc: 'Designed consistent icon sets, graphic assets, and promotional layouts while collaborating with product teams across Stage and Catch Up.',
-        deliverables: ['Iconography', 'Graphic Assets', 'Brand Consistency'],
-      },
-    ];
+    function renderMockup(type) {
+      if (type === 'stayvista') {
+        return `
+          <div class="mt-3 rounded-md border border-gray-200 overflow-hidden bg-gradient-to-br from-[#0F2C23] via-[#1B4332] to-[#2D6A4F] p-4 text-white">
+            <div class="flex items-center justify-between text-[10px] uppercase tracking-widest opacity-80 mb-3">
+              <span>StayVista Brand System</span>
+              <span>Hospitality · UI · Ads</span>
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <div class="bg-white/10 backdrop-blur rounded p-2 border border-white/15">
+                <div class="text-[10px] opacity-70">Email Design</div>
+                <div class="font-bold text-[12px] mt-0.5">Sales Conversion</div>
+              </div>
+              <div class="bg-white/10 backdrop-blur rounded p-2 border border-white/15">
+                <div class="text-[10px] opacity-70">Performance</div>
+                <div class="font-bold text-[12px] mt-0.5">Google &amp; Meta Ads</div>
+              </div>
+              <div class="bg-white/10 backdrop-blur rounded p-2 border border-white/15">
+                <div class="text-[10px] opacity-70">Product</div>
+                <div class="font-bold text-[12px] mt-0.5">Website UI</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      if (type === 'bikayi') {
+        return `
+          <div class="mt-3 rounded-md border border-gray-200 overflow-hidden bg-gradient-to-r from-[#0B2545] to-[#134074] p-4 text-white">
+            <div class="flex items-center justify-between text-[10px] uppercase tracking-widest opacity-80 mb-3">
+              <span>bik.ai Design System</span>
+              <span>Tokens · Icons · Banners</span>
+            </div>
+            <div class="flex gap-2 flex-wrap">
+              <span class="px-2.5 py-1 rounded bg-[#2BAC76] text-[11px] font-bold">In-App Banner</span>
+              <span class="px-2.5 py-1 rounded bg-[#ECB22E] text-[#1D1C1D] text-[11px] font-bold">Interactive Push</span>
+              <span class="px-2.5 py-1 rounded bg-white/20 text-[11px] font-bold">Iconography</span>
+              <span class="px-2.5 py-1 rounded bg-white/20 text-[11px] font-bold">App Iterations</span>
+            </div>
+          </div>
+        `;
+      }
+      if (type === 'stage') {
+        return `
+          <div class="mt-3 rounded-md border border-gray-200 overflow-hidden bg-gradient-to-r from-[#2D0A1B] via-[#6E1234] to-[#E01E5A] p-4 text-white">
+            <div class="flex items-center justify-between text-[10px] uppercase tracking-widest opacity-80 mb-2">
+              <span>STAGE · FoodMate · Catch Up</span>
+              <span>2018 – 2020</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-lg">▶</div>
+              <div>
+                <div class="font-bold text-[13px]">Video Thumbnails, Food Edits &amp; Social</div>
+                <div class="text-[11px] opacity-80">Logos · Motion · UI Layout Elements</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      if (type === 'packaging') {
+        return `
+          <div class="mt-3 grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div class="rounded-md border border-amber-200 bg-amber-50 p-3 text-center">
+              <div class="text-xl mb-1">🍱</div>
+              <div class="font-bold text-[12px] text-amber-950">Gram's Tiffin</div>
+              <div class="text-[10px] text-amber-800">Lunch Box Mockups</div>
+            </div>
+            <div class="rounded-md border border-emerald-200 bg-emerald-50 p-3 text-center">
+              <div class="text-xl mb-1">🪥</div>
+              <div class="font-bold text-[12px] text-emerald-950">StayVista Gift Box</div>
+              <div class="text-[10px] text-emerald-800">Guest Amenity Box</div>
+            </div>
+            <div class="rounded-md border border-rose-200 bg-rose-50 p-3 text-center">
+              <div class="text-xl mb-1">🥟</div>
+              <div class="font-bold text-[12px] text-rose-950">Sticker Merch</div>
+              <div class="text-[10px] text-rose-800">Dosa &amp; Samosa Art</div>
+            </div>
+          </div>
+        `;
+      }
+      return '';
+    }
 
-    const grid = document.getElementById('project-grid');
-    let currentIndex = 0;
-
-    function renderProjects(filter = 'all') {
-      const list = filter === 'all' ? projects : projects.filter((p) => p.category === filter);
-      grid.innerHTML = list
+    // =========================================================================
+    // RENDER SIDEBAR
+    // =========================================================================
+    function renderSidebar() {
+      const chList = document.getElementById('channels-list');
+      chList.innerHTML = channels
         .map(
-          (p) => `
-          <article
-            onclick="openModal(${p.id})"
-            class="group cursor-pointer flex flex-col"
+          (ch) => `
+          <button
+            onclick="selectChannel('${ch.id}')"
+            class="channel-item ${currentChannelId === ch.id ? 'active' : ''} w-full flex items-center gap-2 px-2.5 py-1 rounded-md hover:bg-[#350D36] text-left transition-colors"
           >
-            <!-- Retro Pixel Laptop Mockup -->
-            <div class="px-2 transition-transform duration-150 group-hover:-translate-y-1.5">
-              <div class="laptop-screen rounded-t-sm">
-                <!-- Bezel Header with Pixel LED -->
-                <div class="flex items-center justify-between bg-[#251f33] px-3 py-1.5 border-b-2 border-pxInk">
-                  <div class="flex gap-1.5">
-                    <span class="h-2 w-2 bg-pxCoral"></span>
-                    <span class="h-2 w-2 bg-pxGold"></span>
-                  </div>
-                  <span class="font-silk text-[8px] uppercase text-pxCream/60">${p.tag}</span>
-                  <span class="h-2 w-2 bg-pxMint"></span>
-                </div>
-                <!-- Screen Display -->
-                <div class="${p.screenBg} flex h-40 flex-col items-center justify-center p-5 text-center">
-                  <span class="whitespace-pre-line font-pixel text-xs leading-relaxed sm:text-sm">${p.visualLabel}</span>
-                  <span class="mt-3 border border-current px-2 py-0.5 font-silk text-[9px] uppercase opacity-90 group-hover:bg-pxCream group-hover:text-pxInk transition-colors">
-                    OPEN FILE ↗
-                  </span>
-                </div>
-              </div>
-              <div class="laptop-base">
-                <div class="laptop-notch"></div>
-              </div>
-            </div>
+            <span class="opacity-80 font-bold">#</span>
+            <span class="truncate">${ch.name}</span>
+          </button>
+        `
+        )
+        .join('');
 
-            <!-- Card Metadata -->
-            <div class="mt-5 px-1 flex-1 flex flex-col">
-              <h3 class="font-sans text-lg font-bold text-pxInk group-hover:text-pxCoral transition-colors">${p.title}</h3>
-              <p class="mt-1 font-silk text-[10px] uppercase text-pxPine">${p.company}</p>
-              <p class="mt-2 text-sm leading-relaxed text-pxInk/80 flex-1">${p.desc}</p>
+      const dmList = document.getElementById('dms-list');
+      dmList.innerHTML = dms
+        .map(
+          (dm) => `
+          <button
+            onclick="selectChannel('${dm.id}')"
+            class="channel-item ${currentChannelId === dm.id ? 'active' : ''} w-full flex items-center gap-2 px-2.5 py-1 rounded-md hover:bg-[#350D36] text-left transition-colors"
+          >
+            <div class="relative shrink-0">
+              <span class="w-5 h-5 rounded bg-gradient-to-br ${dm.color} text-white text-[9px] font-bold flex items-center justify-center overflow-hidden">
+                ${dm.photo ? `<img src="${dm.photo}" alt="${dm.name}" class="w-full h-full object-cover object-top" onerror="this.remove();" />` : ''}
+                <span class="pointer-events-none">${dm.initials}</span>
+              </span>
+              <span class="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-[#2BAC76] border border-[#3F0E40]"></span>
             </div>
-          </article>
+            <span class="truncate">${dm.name}</span>
+          </button>
         `
         )
         .join('');
     }
 
-    renderProjects();
+    // =========================================================================
+    // RENDER MESSAGES
+    // =========================================================================
+    function renderMessages() {
+      const container = document.getElementById('messages-container');
+      const msgs = messagesByChannel[currentChannelId] || [];
+      const ch = channels.find((c) => c.id === currentChannelId);
+      const dm = dms.find((d) => d.id === currentChannelId);
 
-    document.querySelectorAll('.filter-btn').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        document.querySelectorAll('.filter-btn').forEach((b) => b.classList.remove('active'));
-        btn.classList.add('active');
-        renderProjects(btn.dataset.filter);
-      });
-    });
-
-    // 3. Interactive Case Study Modal
-    const modal = document.getElementById('case-modal');
-    function openModal(id) {
-      currentIndex = projects.findIndex((p) => p.id === id);
-      const p = projects[currentIndex];
-      document.getElementById('modal-tag').textContent = p.tag;
-      document.getElementById('modal-title').textContent = p.title;
-      document.getElementById('modal-company').textContent = p.company;
-      const visual = document.getElementById('modal-visual');
-      visual.className = `my-6 flex h-44 items-center justify-center border-4 border-pxInk p-6 text-center shadow-[4px_4px_0_#1b1626] ${p.screenBg}`;
-      visual.innerHTML = `<span class="whitespace-pre-line font-pixel text-sm sm:text-base leading-relaxed">${p.visualLabel}</span>`;
-      document.getElementById('modal-desc').textContent = p.desc;
-      document.getElementById('modal-deliverables').innerHTML = p.deliverables
-        .map((d) => `<span class="border-2 border-pxInk bg-pxPaper px-2.5 py-1 font-silk text-[10px] uppercase">${d}</span>`)
-        .join('');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-      document.body.classList.add('modal-open');
-    }
-
-    function closeModal() {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-      document.body.classList.remove('modal-open');
-    }
-
-    document.getElementById('close-modal').addEventListener('click', closeModal);
-    modal.addEventListener('click', (e) => {
-      if (e.target === modal) closeModal();
-    });
-    document.getElementById('prev-case').addEventListener('click', () => {
-      const next = (currentIndex - 1 + projects.length) % projects.length;
-      openModal(projects[next].id);
-    });
-    document.getElementById('next-case').addEventListener('click', () => {
-      const next = (currentIndex + 1) % projects.length;
-      openModal(projects[next].id);
-    });
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
-    });
-
-    // 4. Copy Email with iFrame-safe execCommand fallback
-    document.getElementById('copy-email').addEventListener('click', () => {
-      const email = 'maya.hurpude@gmail.com';
-      const tempInput = document.createElement('input');
-      tempInput.value = email;
-      document.body.appendChild(tempInput);
-      tempInput.select();
-      try {
-        document.execCommand('copy');
-      } catch (err) {
-        // Silent fallback
+      // Update Header
+      if (ch) {
+        document.getElementById('channel-header-title').textContent = `# ${ch.name}`;
+        document.getElementById('channel-header-desc').textContent = ch.desc;
+        document.getElementById('member-count').textContent = ch.members;
+        document.getElementById('composer-input').placeholder = `Message #${ch.name}`;
+      } else if (dm) {
+        document.getElementById('channel-header-title').textContent = dm.name;
+        document.getElementById('channel-header-desc').textContent = 'Direct Message';
+        document.getElementById('member-count').textContent = '2';
+        document.getElementById('composer-input').placeholder = `Message ${dm.name}`;
       }
-      document.body.removeChild(tempInput);
-      const toast = document.getElementById('toast');
-      toast.classList.remove('hidden');
-      setTimeout(() => toast.classList.add('hidden'), 2400);
+
+      const introBanner = ch
+        ? `
+          <div class="px-5 pt-7 pb-4 border-b border-gray-100 mb-2">
+            <div class="w-14 h-14 rounded-xl bg-gray-100 flex items-center justify-center text-2xl font-black text-[#1D1C1D] mb-3">#</div>
+            <h3 class="text-[24px] font-black text-[#1D1C1D]">Welcome to #${ch.name}!</h3>
+            <p class="text-[14px] text-[#616061] mt-1">${ch.desc}. Click any reaction to interact, or click <strong>View Thread / Case Study</strong> on cards for full details.</p>
+          </div>
+        `
+        : `
+          <div class="px-5 pt-7 pb-4 border-b border-gray-100 mb-2">
+            <div class="w-14 h-14 rounded-xl bg-gradient-to-br ${dm.color} flex items-center justify-center text-xl font-black text-white mb-3 overflow-hidden">
+              ${dm.photo ? `<img src="${dm.photo}" alt="${dm.name}" class="w-full h-full object-cover object-top" onerror="this.remove();" />` : ''}
+              <span class="pointer-events-none">${dm.initials}</span>
+            </div>
+            <h3 class="text-[22px] font-black text-[#1D1C1D]">${dm.name}</h3>
+            <p class="text-[14px] text-[#616061] mt-1">This is the very beginning of your direct message history with <strong>${dm.name}</strong>.</p>
+          </div>
+        `;
+
+      const msgHtml = msgs
+        .map((m, idx) => {
+          const att = m.attachment
+            ? `
+              <div class="mt-2 border-l-4 rounded-r-md pl-3.5 py-1.5 max-w-2xl" style="border-color: ${m.attachment.accent}">
+                <div class="font-bold text-[15px] text-[#1D1C1D]">${m.attachment.title}</div>
+                ${m.attachment.subtitle ? `<div class="text-[12px] font-semibold text-[#616061] mb-1">${m.attachment.subtitle}</div>` : ''}
+                <div class="text-[14px] text-[#1D1C1D] leading-relaxed">${formatSlackText(m.attachment.body)}</div>
+                ${
+                  m.attachment.fields
+                    ? `<div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-2.5">
+                        ${m.attachment.fields
+                          .map(
+                            (f) => `<div><div class="text-[12px] font-bold text-[#1D1C1D]">${f.label}</div><div class="text-[13px] text-[#616061]">${f.value}</div></div>`
+                          )
+                          .join('')}
+                      </div>`
+                    : ''
+                }
+                ${m.attachment.mockupType ? renderMockup(m.attachment.mockupType) : ''}
+                ${
+                  m.attachment.threadKey
+                    ? `<button onclick="openRightPanel('thread', '${m.attachment.threadKey}')" class="mt-3 inline-flex items-center gap-1.5 text-[12px] font-bold text-[#1264A3] hover:underline bg-[#F4F8FB] px-2.5 py-1 rounded border border-[#1264A3]/20">
+                        <span>💬</span>
+                        <span>View Thread / Case Study</span>
+                      </button>`
+                    : ''
+                }
+              </div>
+            `
+            : '';
+
+          const reactionsHtml = (m.reactions || [])
+            .map(
+              (r, rIdx) => `
+              <button
+                onclick="toggleReaction('${currentChannelId}', ${idx}, ${rIdx})"
+                class="reaction-pill ${r.active ? 'active' : 'bg-[#F8F8F8] border-gray-300 text-[#1D1C1D]'} border rounded-full px-2 py-0.5 text-[12px] inline-flex items-center gap-1 cursor-pointer"
+              >
+                <span>${r.emoji}</span>
+                <span>${r.count}</span>
+              </button>
+            `
+            )
+            .join('');
+
+          return `
+            <article class="msg-row relative px-4 sm:px-5 py-2.5 flex gap-3 group">
+              <!-- Hover quick reaction toolbar -->
+              <div class="msg-actions absolute -top-3 right-5 bg-white border border-gray-200 rounded-md shadow-sm flex items-center gap-0.5 p-0.5 text-[13px]">
+                <button onclick="addQuickReaction('${currentChannelId}', ${idx}, '👍')" class="p-1 hover:bg-gray-100 rounded" title="Thumbs up">👍</button>
+                <button onclick="addQuickReaction('${currentChannelId}', ${idx}, '🔥')" class="p-1 hover:bg-gray-100 rounded" title="Fire">🔥</button>
+                <button onclick="addQuickReaction('${currentChannelId}', ${idx}, '❤️')" class="p-1 hover:bg-gray-100 rounded" title="Heart">❤️</button>
+              </div>
+
+              <!-- Avatar -->
+              <div class="w-9 h-9 rounded-md bg-gradient-to-br ${m.avatarBg} text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 overflow-hidden">
+                ${m.photo ? `<img src="${m.photo}" alt="${m.author}" class="w-full h-full object-cover object-top" onerror="this.remove();" />` : ''}
+                <span class="pointer-events-none">${m.initials}</span>
+              </div>
+
+              <!-- Content -->
+              <div class="flex-1 min-w-0">
+                <div class="flex items-baseline gap-2 flex-wrap">
+                  <span class="font-black text-[15px] text-[#1D1C1D]">${m.author}</span>
+                  ${m.badge ? `<span class="text-[10px] font-bold uppercase tracking-wider bg-gray-200/80 text-[#616061] px-1.5 py-0.5 rounded">${m.badge}</span>` : ''}
+                  <span class="text-[12px] text-[#616061]">${m.time}</span>
+                </div>
+                ${m.text ? `<div class="text-[15px] text-[#1D1C1D] leading-[1.46] mt-0.5">${formatSlackText(m.text)}</div>` : ''}
+                ${att}
+                <div class="mt-2 flex items-center gap-1.5 flex-wrap">
+                  ${reactionsHtml}
+                </div>
+              </div>
+            </article>
+          `;
+        })
+        .join('');
+
+      container.innerHTML = introBanner + msgHtml;
+      container.scrollTop = container.scrollHeight;
+    }
+
+    // =========================================================================
+    // INTERACTIONS
+    // =========================================================================
+    function selectChannel(id, pushHistory = true) {
+      currentChannelId = id;
+      if (pushHistory && historyStack[historyIndex] !== id) {
+        historyStack = historyStack.slice(0, historyIndex + 1);
+        historyStack.push(id);
+        historyIndex = historyStack.length - 1;
+      }
+      updateHistoryButtons();
+      renderSidebar();
+      renderMessages();
+      closeMobileSidebar();
+    }
+
+    function updateHistoryButtons() {
+      document.getElementById('history-back').disabled = historyIndex <= 0;
+      document.getElementById('history-forward').disabled = historyIndex >= historyStack.length - 1;
+    }
+
+    document.getElementById('history-back').addEventListener('click', () => {
+      if (historyIndex > 0) {
+        historyIndex--;
+        selectChannel(historyStack[historyIndex], false);
+      }
     });
+    document.getElementById('history-forward').addEventListener('click', () => {
+      if (historyIndex < historyStack.length - 1) {
+        historyIndex++;
+        selectChannel(historyStack[historyIndex], false);
+      }
+    });
+
+    function toggleSection(listId, chevronId) {
+      const list = document.getElementById(listId);
+      const chev = document.getElementById(chevronId);
+      list.classList.toggle('hidden');
+      chev.classList.toggle('-rotate-90');
+    }
+
+    function toggleReaction(chId, msgIdx, rIdx) {
+      const r = messagesByChannel[chId][msgIdx].reactions[rIdx];
+      r.active = !r.active;
+      r.count += r.active ? 1 : -1;
+      renderMessages();
+    }
+
+    function addQuickReaction(chId, msgIdx, emoji) {
+      const list = messagesByChannel[chId][msgIdx].reactions;
+      const existing = list.find((r) => r.emoji === emoji);
+      if (existing) {
+        existing.active = !existing.active;
+        existing.count += existing.active ? 1 : -1;
+      } else {
+        list.push({ emoji, count: 1, active: true });
+      }
+      renderMessages();
+    }
+
+    // Composer Send
+    function sendMessage() {
+      const input = document.getElementById('composer-input');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const timeStr = new Date().toLocaleTimeString('en-IN', {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: true,
+      });
+
+      messagesByChannel[currentChannelId].push({
+        id: 'u-' + Date.now(),
+        author: 'Visitor (You)',
+        initials: 'YO',
+        avatarBg: 'from-[#616061] to-[#1D1C1D]',
+        time: timeStr.toUpperCase(),
+        text,
+        reactions: [],
+      });
+
+      input.value = '';
+      renderMessages();
+
+      // Friendly auto-reply in DMs
+      if (currentChannelId.startsWith('dm-')) {
+        setTimeout(() => {
+          messagesByChannel[currentChannelId].push({
+            id: 'r-' + Date.now(),
+            author: 'Mayur Hurpude',
+            initials: 'MH',
+            photo: PROFILE_PHOTO,
+            avatarBg: 'from-[#2BAC76] to-[#1164A3]',
+            badge: 'DESIGNER',
+            time: new Date().toLocaleTimeString('en-IN', { hour: '2-digit', minute: '2-digit', hour12: true }).toUpperCase(),
+            text: `Thanks for reaching out! 🙌 To connect directly, email me at **maya.hurpude@gmail.com** or call **+91 99815 14625**.`,
+            reactions: [{ emoji: '✅', count: 1, active: false }],
+          });
+          renderMessages();
+        }, 650);
+      }
+    }
+
+    document.getElementById('send-btn').addEventListener('click', sendMessage);
+    document.getElementById('composer-input').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') sendMessage();
+    });
+
+    function wrapComposer(token) {
+      const input = document.getElementById('composer-input');
+      input.value += `${token}text${token}`;
+      input.focus();
+    }
+    function insertEmoji(e) {
+      const input = document.getElementById('composer-input');
+      input.value += ` ${e} `;
+      input.focus();
+    }
+
+    // Right Panel (Profile or Thread Case Study)
+    function openRightPanel(mode, key) {
+      const panel = document.getElementById('right-panel');
+      const title = document.getElementById('right-panel-title');
+      const subtitle = document.getElementById('right-panel-subtitle');
+      const content = document.getElementById('right-panel-content');
+
+      panel.classList.remove('hidden');
+      panel.classList.add('flex');
+
+      if (mode === 'profile') {
+        title.textContent = 'Profile';
+        subtitle.textContent = '';
+        content.innerHTML = `
+          <div class="rounded-xl bg-gradient-to-br from-[#2BAC76] to-[#1164A3] h-56 flex items-center justify-center text-white text-5xl font-black mb-4 overflow-hidden">
+            <img src="${PROFILE_PHOTO}" alt="Mayur Hurpude" class="w-full h-full object-cover object-top" onerror="this.remove();" />
+            <span class="pointer-events-none">MH</span>
+          </div>
+          <h4 class="text-[20px] font-black text-[#1D1C1D]">Mayur Hurpude</h4>
+          <p class="text-[14px] text-[#616061]">UX/UI &amp; Brand Designer</p>
+          <div class="flex items-center gap-1.5 text-[13px] text-[#2BAC76] font-semibold mt-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-[#2BAC76] inline-block"></span>
+            Available for select projects
+          </div>
+          <p class="text-[13px] text-[#1D1C1D] leading-relaxed mt-4 bg-gray-50 p-3 rounded-lg border border-gray-200">
+            "I am passionate about people, interfaces and helping startups being successful. My motto for every project is to design the right thing and design the thing right."
+          </p>
+          <div class="mt-5 space-y-3 text-[13px]">
+            <div>
+              <div class="text-[11px] font-bold uppercase text-[#616061]">Location</div>
+              <div class="font-medium">Indore, Madhya Pradesh 452009</div>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold uppercase text-[#616061]">Email</div>
+              <button onclick="copyText('maya.hurpude@gmail.com', 'Email copied!')" class="text-[#1264A3] hover:underline font-medium">maya.hurpude@gmail.com</button>
+            </div>
+            <div>
+              <div class="text-[11px] font-bold uppercase text-[#616061]">Phone</div>
+              <button onclick="copyText('+91 99815 14625', 'Phone copied!')" class="text-[#1264A3] hover:underline font-medium">+91 99815 14625</button>
+            </div>
+            <div class="pt-2 flex gap-2">
+              <a href="https://www.behance.net/mayur_ux" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 rounded bg-[#1264A3] text-white font-bold hover:opacity-90">Behance ↗</a>
+              <a href="https://www.linkedin.com/in/mayurhurpude/" target="_blank" rel="noopener noreferrer" class="flex-1 text-center py-2 rounded border border-gray-300 text-[#1D1C1D] font-bold hover:bg-gray-50">LinkedIn ↗</a>
+            </div>
+          </div>
+        `;
+      } else if (mode === 'thread' && threadDetails[key]) {
+        const d = threadDetails[key];
+        title.textContent = 'Thread';
+        subtitle.textContent = d.subtitle;
+        content.innerHTML = `
+          <div class="mb-4">
+            <h4 class="text-[18px] font-black text-[#1D1C1D]">${d.title}</h4>
+            <p class="text-[12px] font-bold text-[#1264A3] mt-0.5">${d.role} · ${d.period}</p>
+            <p class="text-[14px] text-[#1D1C1D] leading-relaxed mt-3">${d.summary}</p>
+          </div>
+          <div class="border-t border-gray-200 pt-4">
+            <h5 class="text-[12px] font-bold uppercase tracking-wider text-[#616061] mb-2">Key Deliverables</h5>
+            <ul class="space-y-2 text-[13px] text-[#1D1C1D]">
+              ${d.deliverables.map((item) => `<li class="flex gap-2"><span class="text-[#2BAC76] font-bold">✓</span><span>${item}</span></li>`).join('')}
+            </ul>
+          </div>
+          <div class="border-t border-gray-200 pt-4 mt-4">
+            <h5 class="text-[12px] font-bold uppercase tracking-wider text-[#616061] mb-2">Tools Used</h5>
+            <div class="flex flex-wrap gap-1.5">
+              ${d.tools.map((t) => `<span class="px-2 py-1 rounded bg-gray-100 text-[12px] font-medium text-[#1D1C1D]">${t}</span>`).join('')}
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function closeRightPanel() {
+      const panel = document.getElementById('right-panel');
+      panel.classList.add('hidden');
+      panel.classList.remove('flex');
+    }
+
+    function toggleRightPanel() {
+      const panel = document.getElementById('right-panel');
+      if (panel.classList.contains('hidden')) {
+        openRightPanel('profile');
+      } else {
+        closeRightPanel();
+      }
+    }
+
+    document.getElementById('open-profile-top').addEventListener('click', () => openRightPanel('profile'));
+
+    // Global Search
+    const searchInput = document.getElementById('global-search');
+    const searchResults = document.getElementById('search-results');
+
+    searchInput.addEventListener('input', () => {
+      const q = searchInput.value.trim().toLowerCase();
+      if (!q) {
+        searchResults.classList.add('hidden');
+        return;
+      }
+
+      const matches = [];
+      channels.forEach((ch) => {
+        if (ch.name.toLowerCase().includes(q) || ch.desc.toLowerCase().includes(q)) {
+          matches.push({ type: 'channel', id: ch.id, title: `# ${ch.name}`, snippet: ch.desc });
+        }
+      });
+
+      Object.entries(messagesByChannel).forEach(([chId, msgs]) => {
+        msgs.forEach((m) => {
+          const hay = `${m.text || ''} ${m.attachment?.title || ''} ${m.attachment?.body || ''}`.toLowerCase();
+          if (hay.includes(q)) {
+            matches.push({
+              type: 'msg',
+              id: chId,
+              title: chId.startsWith('dm-') ? m.author : `# ${chId}`,
+              snippet: (m.attachment?.title || m.text || '').slice(0, 75),
+            });
+          }
+        });
+      });
+
+      if (matches.length === 0) {
+        searchResults.innerHTML = `<div class="p-4 text-[13px] text-[#616061]">No results found for "${q}".</div>`;
+      } else {
+        searchResults.innerHTML = matches
+          .slice(0, 8)
+          .map(
+            (m) => `
+            <button onclick="selectChannel('${m.id}'); document.getElementById('search-results').classList.add('hidden'); document.getElementById('global-search').value='';" class="w-full text-left px-4 py-2.5 hover:bg-[#1264A3] hover:text-white border-b border-gray-100 last:border-b-0 transition-colors">
+              <div class="font-bold text-[13px]">${m.title}</div>
+              <div class="text-[12px] opacity-80 truncate">${m.snippet}</div>
+            </button>
+          `
+          )
+          .join('');
+      }
+      searchResults.classList.remove('hidden');
+    });
+
+    document.addEventListener('click', (e) => {
+      if (!searchInput.contains(e.target) && !searchResults.contains(e.target)) {
+        searchResults.classList.add('hidden');
+      }
+    });
+
+    // Cmd/Ctrl + K focus search
+    document.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        searchInput.focus();
+      }
+    });
+
+    // Mobile Sidebar Drawer
+    const sidebar = document.getElementById('channels-sidebar');
+    const backdrop = document.getElementById('sidebar-backdrop');
+    function openMobileSidebar() {
+      sidebar.classList.remove('-translate-x-full');
+      backdrop.classList.remove('hidden');
+    }
+    function closeMobileSidebar() {
+      sidebar.classList.add('-translate-x-full');
+      backdrop.classList.add('hidden');
+    }
+    document.getElementById('mobile-menu-btn').addEventListener('click', openMobileSidebar);
+    document.getElementById('close-sidebar-mobile').addEventListener('click', closeMobileSidebar);
+    backdrop.addEventListener('click', closeMobileSidebar);
+
+    // Initialize
+    updateClock();
+    setInterval(updateClock, 30000);
+    renderSidebar();
+    renderMessages();
   </script>
 </body>
 </html>
+```[cite: 3, 5]
