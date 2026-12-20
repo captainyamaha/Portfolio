@@ -282,6 +282,10 @@
             </svg>
             <span>Profile &amp; Contact</span>
           </button>
+          <button onclick="selectChannel('logo-wall')" class="w-full flex items-center gap-2.5 px-2.5 py-1 rounded-md hover:bg-[#350D36] text-left transition-colors">
+            <span class="w-4 text-center opacity-80">🏷️</span>
+            <span>Logo Wall</span>
+          </button>
           <button onclick="selectChannel('pdf-portfolio')" class="w-full flex items-center gap-2.5 px-2.5 py-1 rounded-md hover:bg-[#350D36] text-left transition-colors">
             <span class="w-4 text-center opacity-80">📄</span>
             <span>PDF Portfolio</span>
@@ -477,6 +481,7 @@
       { id: 'bikayi-design-system', name: 'bikayi-design-system', desc: 'Sr. Visual Designer · Jan 2021 – June 2022', members: 16 },
       { id: 'stage-and-foodmate', name: 'stage-and-foodmate', desc: 'Graphic Designer & Video Editor · 2018 – 2020', members: 21 },
       { id: 'packaging-and-merch', name: 'packaging-and-merch', desc: "Gram's Tiffin, Guest Gift Box & Stickers", members: 15 },
+      { id: 'logo-wall', name: 'logo-wall', desc: 'Brand identities & logos · 12 marks', members: 12 },
       { id: 'pdf-portfolio', name: 'pdf-portfolio', desc: 'Portfolio PDFs · 8 case studies & samples', members: 8 },
       { id: 'skills-and-tools', name: 'skills-and-tools', desc: 'Design, UX, Motion & Tool Stack', members: 34 },
       { id: 'education', name: 'education', desc: 'Animation, VFX & UX Design Training', members: 12 },
@@ -560,6 +565,45 @@
       { title: 'PDF Title 7', desc: 'Short one-line description of this project.', tag: 'Motion',    file: 'pdfs/project-07.pdf' },
       { title: 'PDF Title 8', desc: 'Short one-line description of this project.', tag: 'Print',     file: 'pdfs/project-08.pdf' },
     ];
+
+    // =========================================================================
+    // LOGO WALL — EDIT THIS LIST. Images live in the /logos folder.
+    // =========================================================================
+    const logoFiles = [
+      { name: "it's UNITED",        file: 'its-united.png' },
+      { name: 'KDM Nagdawala',      file: 'kdm-nagdawala.png' },
+      { name: 'VEO by StayVista',   file: 'veo.png' },
+      { name: 'Vieda by StayVista', file: 'vieda.png' },
+      { name: 'Fierce',             file: 'fierce.png' },
+      { name: 'Sova by StayVista',  file: 'sova.png' },
+      { name: 'Vaana by StayVista', file: 'vaana.png' },
+      { name: "Gram's Tiffin",      file: 'grams-tiffin.png' },
+      { name: 'Boost Expo',         file: 'boost-expo.png' },
+      { name: 'Hygiacura FM',       file: 'hygiacura-fm.png' },
+      { name: 'LJ4CA',              file: 'lj4ca.png' },
+      { name: "Gram's by StayVista", file: 'grams.png' },
+    ];
+
+    function renderLogoWall() {
+      return `
+        <div class="bg-white px-4 sm:px-5 py-4">
+          <div class="flex items-center gap-2 mb-4">
+            <span class="text-[10px] font-bold uppercase tracking-wider bg-gray-200/80 text-[#616061] px-1.5 py-0.5 rounded">BRAND IDENTITY</span>
+            <span class="text-[13px] text-[#616061]">${logoFiles.length} logos designed &amp; refined</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
+            ${logoFiles.map((l) => `
+              <figure class="m-0 bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg hover:border-gray-300 transition group">
+                <div class="aspect-square bg-white flex items-center justify-center p-2">
+                  <img src="${l.file}" alt="${l.name} logo" loading="lazy" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" />
+                </div>
+                <figcaption class="px-3 py-2 border-t border-gray-100 text-[12px] font-bold text-[#1D1C1D] text-center truncate">${l.name}</figcaption>
+              </figure>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
 
     function renderPdfGrid() {
       return `
@@ -1202,7 +1246,7 @@
         })
         .join('');
 
-      container.innerHTML = introBanner + (currentChannelId === 'pdf-portfolio' ? renderPdfGrid() : msgHtml);
+      container.innerHTML = introBanner + (currentChannelId === 'pdf-portfolio' ? renderPdfGrid() : currentChannelId === 'logo-wall' ? renderLogoWall() : msgHtml);
       container.scrollTop = container.scrollHeight;
     }
 
@@ -1429,6 +1473,12 @@
       channels.forEach((ch) => {
         if (ch.name.toLowerCase().includes(q) || ch.desc.toLowerCase().includes(q)) {
           matches.push({ type: 'channel', id: ch.id, title: `# ${ch.name}`, snippet: ch.desc });
+        }
+      });
+
+      logoFiles.forEach((l) => {
+        if (l.name.toLowerCase().includes(q)) {
+          matches.push({ type: 'logo', id: 'logo-wall', title: '# logo-wall', snippet: l.name });
         }
       });
 
