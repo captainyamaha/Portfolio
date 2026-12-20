@@ -276,26 +276,22 @@
       <div class="flex-1 overflow-y-auto slack-scroll-dark py-3 space-y-5">
         <!-- Quick Jump Links -->
         <div class="px-2 space-y-0.5 text-[14px]">
-          <button onclick="openRightPanel('profile')" class="w-full flex items-center gap-2.5 px-2.5 py-1 rounded-md hover:bg-[#350D36] text-left transition-colors">
-            <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-            </svg>
+          <button onclick="openRightPanel('profile')" class="w-full flex items-center gap-2 px-2.5 py-1 rounded-md hover:bg-[#350D36] text-left transition-colors">
+            <span class="w-4 text-center shrink-0">👤</span>
             <span>Profile &amp; Contact</span>
           </button>
-          <button onclick="selectChannel('logo-wall')" class="w-full flex items-center gap-2.5 px-2.5 py-1 rounded-md hover:bg-[#350D36] text-left transition-colors">
-            <span class="w-4 text-center opacity-80">🏷️</span>
-            <span>Logo Wall</span>
-          </button>
-          <button onclick="selectChannel('pdf-portfolio')" class="w-full flex items-center gap-2.5 px-2.5 py-1 rounded-md hover:bg-[#350D36] text-left transition-colors">
-            <span class="w-4 text-center opacity-80">📄</span>
-            <span>PDF Portfolio</span>
-          </button>
-          <a href="https://www.behance.net/mayur_ux" target="_blank" rel="noopener noreferrer" class="w-full flex items-center gap-2.5 px-2.5 py-1 rounded-md hover:bg-[#350D36] text-left transition-colors">
-            <svg class="w-4 h-4 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
+          <div id="quick-links" class="space-y-0.5"></div>
+        </div>
+
+        <!-- Starred Section -->
+        <div>
+          <button onclick="toggleSection('starred-list', 'starred-chevron')" class="w-full flex items-center gap-1.5 px-4 py-1 text-[13px] font-medium text-[#CFC3CF] hover:text-white">
+            <svg id="starred-chevron" class="w-3 h-3 transition-transform" fill="currentColor" viewBox="0 0 20 20">
+              <path d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z" />
             </svg>
-            <span>Behance Portfolio</span>
-          </a>
+            <span>⭐ Starred</span>
+          </button>
+          <div id="starred-list" class="mt-1 px-2 space-y-0.5 text-[14px]"></div>
         </div>
 
         <!-- Collapsible Channels Section -->
@@ -388,7 +384,7 @@
       </div>
 
       <!-- Bottom Slack Message Composer -->
-      <div class="shrink-0 px-4 sm:px-5 pb-4 pt-1 bg-white">
+      <div id="composer-wrap" class="shrink-0 px-4 sm:px-5 pb-4 pt-1 bg-white">
         <div class="border border-gray-300 rounded-lg focus-within:border-[#1264A3] focus-within:ring-1 focus-within:ring-[#1264A3] transition bg-white overflow-hidden">
           <!-- Formatting Bar -->
           <div class="bg-[#F8F8F8] border-b border-gray-200 px-3 py-1.5 flex items-center gap-3 text-[#616061] text-[13px]">
@@ -450,18 +446,21 @@
     </aside>
   </div>
 
-  <!-- PDF VIEWER MODAL -->
-  <div id="pdf-modal" class="hidden fixed inset-0 z-[60] bg-black/70 items-center justify-center p-3 sm:p-8" onclick="if(event.target===this) closePdf()">
+  <!-- FILE VIEWER MODAL (PDF + image) -->
+  <div id="viewer" class="hidden fixed inset-0 z-[60] bg-black/70 items-center justify-center p-3 sm:p-8" onclick="if(event.target===this) closeViewer()">
     <div class="bg-white rounded-lg shadow-2xl w-full max-w-5xl h-full flex flex-col overflow-hidden">
       <div class="h-12 shrink-0 px-4 flex items-center justify-between border-b border-gray-200 gap-3">
-        <h3 id="pdf-modal-title" class="font-black text-[15px] truncate"></h3>
+        <h3 id="viewer-title" class="font-black text-[15px] truncate"></h3>
         <div class="flex items-center gap-2 shrink-0 text-[12px] font-bold">
-          <a id="pdf-modal-newtab" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded border border-gray-300 hover:bg-gray-50">Open in new tab ↗</a>
-          <a id="pdf-modal-download" href="#" download class="hidden sm:inline px-2.5 py-1 rounded border border-gray-300 hover:bg-gray-50">Download</a>
-          <button onclick="closePdf()" class="p-1.5 rounded hover:bg-gray-100 text-[#616061]" aria-label="Close">✕</button>
+          <a id="viewer-newtab" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded border border-gray-300 hover:bg-gray-50">Open in new tab ↗</a>
+          <a id="viewer-download" href="#" download class="hidden sm:inline px-2.5 py-1 rounded border border-gray-300 hover:bg-gray-50">Download</a>
+          <button onclick="closeViewer()" class="p-1.5 rounded hover:bg-gray-100 text-[#616061]" aria-label="Close">✕</button>
         </div>
       </div>
-      <iframe id="pdf-modal-frame" class="flex-1 w-full bg-gray-100" title="PDF preview"></iframe>
+      <iframe id="viewer-frame" class="flex-1 w-full bg-gray-100" style="display:none" title="PDF preview"></iframe>
+      <div id="viewer-img-wrap" class="flex-1 bg-white items-center justify-center p-4 overflow-auto min-h-0" style="display:none">
+        <img id="viewer-img" src="" alt="" class="max-w-full max-h-full object-contain" />
+      </div>
     </div>
   </div>
 
@@ -474,17 +473,31 @@
     // =========================================================================
     const PROFILE_PHOTO = 'ACE64A7D-741E-41CE-8C61-45ABD0012687.jpg';
 
+    // group: 'starred' (top list), 'folder' (Channels list), 'view' (My Resume / Behance)
     const channels = [
-      { id: 'about-me', name: 'about-me', desc: 'UX/UI & Brand Designer · Indore, MP', members: 42 },
-      { id: 'experience', name: 'experience', desc: 'StayVista, Bikayi & Vatsana Technologies', members: 28 },
-      { id: 'stayvista-brand', name: 'stayvista-brand', desc: 'Creative Design Manager · July 2022 – Present', members: 19 },
-      { id: 'bikayi-design-system', name: 'bikayi-design-system', desc: 'Sr. Visual Designer · Jan 2021 – June 2022', members: 16 },
-      { id: 'stage-and-foodmate', name: 'stage-and-foodmate', desc: 'Graphic Designer & Video Editor · 2018 – 2020', members: 21 },
-      { id: 'packaging-and-merch', name: 'packaging-and-merch', desc: "Gram's Tiffin, Guest Gift Box & Stickers", members: 15 },
-      { id: 'logo-wall', name: 'logo-wall', desc: 'Brand identities & logos · 12 marks', members: 12 },
-      { id: 'pdf-portfolio', name: 'pdf-portfolio', desc: 'Portfolio PDFs · 8 case studies & samples', members: 8 },
-      { id: 'skills-and-tools', name: 'skills-and-tools', desc: 'Design, UX, Motion & Tool Stack', members: 34 },
-      { id: 'education', name: 'education', desc: 'Animation, VFX & UX Design Training', members: 12 },
+      // ---- Starred ----
+      { id: 'education',            label: 'Education',  icon: '🎓', group: 'starred', desc: 'Animation, VFX & UX Design Training', members: 12 },
+      { id: 'skills-and-tools',     label: 'Skills',     icon: '🛠️', group: 'starred', desc: 'Design, UX, Motion & Tool Stack', members: 34 },
+      { id: 'about-me',             label: 'About me',   icon: '👋', group: 'starred', desc: 'UX/UI & Brand Designer · Indore, MP', members: 42 },
+      { id: 'experience',           label: 'Experience', icon: '💼', group: 'starred', desc: 'StayVista, Bikayi & Vatsana Technologies', members: 28 },
+      { id: 'stayvista-brand',      label: 'STAYVISTA',  icon: '🏡', group: 'starred', desc: 'Creative Design Manager · July 2022 – Present', members: 19 },
+      { id: 'bikayi-design-system', label: 'BIKAYI',     icon: '🧩', group: 'starred', desc: 'Sr. Visual Designer · Jan 2021 – June 2022', members: 16 },
+      { id: 'stage',                label: 'STAGE',      icon: '🎬', group: 'starred', desc: 'Graphic Designer & Video Editor · 2018 – 2020', members: 21 },
+      { id: 'foodmate',             label: 'FOODMATE',   icon: '🍽️', group: 'starred', desc: 'Food video edits & web banners · 2018 – 2020', members: 14 },
+      // ---- Top views ----
+      { id: 'resume',  label: 'My Resume', icon: '📄', group: 'view', desc: 'View & download my resume (PDF)', members: 1 },
+      { id: 'behance', label: 'Behance',   icon: '🎨', group: 'view', desc: 'Full portfolio on Behance', members: 1 },
+      // ---- Folders (PDF / JPG files) ----
+      { id: 'branding',     label: 'Branding',     icon: '📁', group: 'folder', desc: 'Folder · PDF & JPG files', members: 8 },
+      { id: 'logo',         label: 'Logo',         icon: '📁', group: 'folder', desc: 'Folder · PDF & JPG files', members: 12 },
+      { id: 'brochures',    label: 'Brochures',    icon: '📁', group: 'folder', desc: 'Folder · PDF & JPG files', members: 8 },
+      { id: 'websites',     label: 'Websites',     icon: '📁', group: 'folder', desc: 'Folder · PDF & JPG files', members: 8 },
+      { id: 'emailers',     label: 'Emailers',     icon: '📁', group: 'folder', desc: 'Folder · PDF & JPG files', members: 8 },
+      { id: 'ooh',          label: 'OOH',          icon: '📁', group: 'folder', desc: 'Out-of-home · PDF & JPG files', members: 8 },
+      { id: 'thumbnails',   label: 'Thumbnails',   icon: '📁', group: 'folder', desc: 'Folder · PDF & JPG files', members: 8 },
+      { id: 'food-menus',   label: 'Food Menus',   icon: '📁', group: 'folder', desc: 'Folder · PDF & JPG files', members: 8 },
+      { id: 'creatives',    label: 'Creatives',    icon: '📁', group: 'folder', desc: 'Folder · PDF & JPG files', members: 8 },
+      { id: 'social-posts', label: 'Social Posts', icon: '📁', group: 'folder', desc: 'Folder · PDF & JPG files', members: 8 },
     ];
 
     const dms = [
@@ -523,133 +536,193 @@
         tools: ['Figma', 'Adobe XD', 'Adobe Illustrator', 'Adobe Photoshop'],
       },
       stage: {
-        title: 'STAGE & FoodMate Visuals',
-        subtitle: '#stage-and-foodmate',
+        title: 'STAGE Visuals',
+        subtitle: '#stage',
         role: 'Graphic Designer and Video Editor',
         period: 'June 2018 – Nov 2020',
-        summary: 'Delivered multi-format digital content for Vatsana Technologies (stage.in & FoodMate), blending graphic design, video editing, thumbnails, UI layout elements, logos, and animation.',
+        summary: 'Delivered digital content for the STAGE app (stage.in) at Vatsana Technologies, blending graphic design, thumbnails, UI layout elements, icons, logo design and animation.',
         deliverables: [
-          'Social media creatives, web banners & ads for STAGE and FoodMate',
+          'Social media creatives & promotional graphics for STAGE',
           'High-CTR video thumbnails & cover designs',
-          'Food video editing tailored for audience & client goals',
           'UI elements, iconography, logo design & animation for Stage and Catch Up apps',
         ],
-        tools: ['Adobe Premiere Pro', 'Adobe After Effects', 'Adobe Photoshop', 'Adobe Illustrator'],
+        tools: ['Adobe Photoshop', 'Adobe Illustrator', 'Adobe After Effects', 'Adobe Premiere Pro'],
       },
-      packaging: {
-        title: 'Packaging, Gift Boxes & Merch',
-        subtitle: '#packaging-and-merch',
-        role: 'Brand & Visual Designer',
-        period: 'Selected Brand Projects',
-        summary: 'Tactile brand extensions bringing digital identities into the real world—spanning custom food packaging, hospitality guest gifting, and print-ready merchandise.',
+      foodmate: {
+        title: 'FoodMate Videos & Banners',
+        subtitle: '#foodmate',
+        role: 'Graphic Designer and Video Editor',
+        period: 'June 2018 – Nov 2020',
+        summary: 'Edited food videos and planned web banners and ads for FoodMate at Vatsana Technologies.',
         deliverables: [
-          "Gram's Tiffin custom lunch box mockups",
-          'StayVista branded electric toothbrush guest gift box',
-          'Dosa & samosa caricature laptop sticker series',
+          'Food video editing tailored for audience & client goals',
+          'Web banners & ads planning for FoodMate',
         ],
-        tools: ['Adobe Illustrator', 'Adobe Photoshop', 'Figma'],
+        tools: ['Adobe Premiere Pro', 'Adobe After Effects', 'Adobe Photoshop', 'Adobe Illustrator'],
       },
     };
 
     // =========================================================================
-    // PDF PORTFOLIO — EDIT THIS LIST. Put the PDF files in the /pdfs folder.
-    // `file` must match the exact file name (case-sensitive on GitHub Pages).
+    // RESUME — upload your resume PDF to the repo with exactly this file name
     // =========================================================================
-    const pdfFiles = [
-      { title: 'PDF Title 1', desc: 'Short one-line description of this project.', tag: 'Branding',  file: 'pdfs/project-01.pdf' },
-      { title: 'PDF Title 2', desc: 'Short one-line description of this project.', tag: 'UX/UI',     file: 'pdfs/project-02.pdf' },
-      { title: 'PDF Title 3', desc: 'Short one-line description of this project.', tag: 'Packaging', file: 'pdfs/project-03.pdf' },
-      { title: 'PDF Title 4', desc: 'Short one-line description of this project.', tag: 'Ads',       file: 'pdfs/project-04.pdf' },
-      { title: 'PDF Title 5', desc: 'Short one-line description of this project.', tag: 'Email',     file: 'pdfs/project-05.pdf' },
-      { title: 'PDF Title 6', desc: 'Short one-line description of this project.', tag: 'Design System', file: 'pdfs/project-06.pdf' },
-      { title: 'PDF Title 7', desc: 'Short one-line description of this project.', tag: 'Motion',    file: 'pdfs/project-07.pdf' },
-      { title: 'PDF Title 8', desc: 'Short one-line description of this project.', tag: 'Print',     file: 'pdfs/project-08.pdf' },
-    ];
+    const RESUME_FILE = 'Mayur-Hurpude-Resume.pdf';
+    const BEHANCE_URL = 'https://www.behance.net/mayur_ux';
 
     // =========================================================================
-    // LOGO WALL — EDIT THIS LIST. Images live in the /logos folder.
+    // FOLDERS — EDIT THESE LISTS. Each folder holds PDF and/or JPG/PNG files.
+    // `file` = path of the file in your GitHub repo (same level as index.html
+    // means just the name, e.g. 'veo.png'; inside a folder: 'branding/guide.pdf').
+    // `title` = caption shown under the file.
     // =========================================================================
-    const logoFiles = [
-      { name: "it's UNITED",        file: 'its-united.png' },
-      { name: 'KDM Nagdawala',      file: 'kdm-nagdawala.png' },
-      { name: 'VEO by StayVista',   file: 'veo.png' },
-      { name: 'Vieda by StayVista', file: 'vieda.png' },
-      { name: 'Fierce',             file: 'fierce.png' },
-      { name: 'Sova by StayVista',  file: 'sova.png' },
-      { name: 'Vaana by StayVista', file: 'vaana.png' },
-      { name: "Gram's Tiffin",      file: 'grams-tiffin.png' },
-      { name: 'Boost Expo',         file: 'boost-expo.png' },
-      { name: 'Hygiacura FM',       file: 'hygiacura-fm.png' },
-      { name: 'LJ4CA',              file: 'lj4ca.png' },
-      { name: "Gram's by StayVista", file: 'grams.png' },
-    ];
+    const folderFiles = {
+      'branding': [
+        // { title: 'Brand Guidelines', file: 'branding/brand-guidelines.pdf' },
+        // { title: 'Brand Mockup',     file: 'branding/mockup-01.jpg' },
+      ],
+      'logo': [
+        { title: "it's UNITED",         file: 'its-united.png' },
+        { title: 'KDM Nagdawala',       file: 'kdm-nagdawala.png' },
+        { title: 'VEO by StayVista',    file: 'veo.png' },
+        { title: 'Vieda by StayVista',  file: 'vieda.png' },
+        { title: 'Fierce',              file: 'fierce.png' },
+        { title: 'Sova by StayVista',   file: 'sova.png' },
+        { title: 'Vaana by StayVista',  file: 'vaana.png' },
+        { title: "Gram's Tiffin",       file: 'grams-tiffin.png' },
+        { title: 'Boost Expo',          file: 'boost-expo.png' },
+        { title: 'Hygiacura FM',        file: 'hygiacura-fm.png' },
+        { title: 'LJ4CA',               file: 'lj4ca.png' },
+        { title: "Gram's by StayVista", file: 'grams.png' },
+      ],
+      'brochures':    [ /* { title: 'Brochure name', file: 'brochures/brochure-01.pdf' }, */ ],
+      'websites':     [ /* { title: 'Website name',  file: 'websites/site-01.jpg' }, */ ],
+      'emailers':     [ /* { title: 'Emailer name',  file: 'emailers/emailer-01.jpg' }, */ ],
+      'ooh':          [ /* { title: 'Hoarding name', file: 'ooh/hoarding-01.jpg' }, */ ],
+      'thumbnails':   [ /* { title: 'Thumbnail',     file: 'thumbnails/thumb-01.jpg' }, */ ],
+      'food-menus':   [ /* { title: 'Menu name',     file: 'food-menus/menu-01.pdf' }, */ ],
+      'creatives':    [ /* { title: 'Creative',      file: 'creatives/creative-01.jpg' }, */ ],
+      'social-posts': [ /* { title: 'Post',          file: 'social-posts/post-01.jpg' }, */ ],
+    };
 
-    function renderLogoWall() {
+    function fileKind(path) {
+      return /\.pdf$/i.test(path) ? 'pdf' : 'image';
+    }
+
+    function renderFolder(id) {
+      const ch = channels.find((c) => c.id === id);
+      const files = folderFiles[id] || [];
+      const head = `
+        <div class="flex items-center gap-2 mb-4 flex-wrap">
+          <span class="text-[10px] font-bold uppercase tracking-wider bg-gray-200/80 text-[#616061] px-1.5 py-0.5 rounded">FOLDER</span>
+          <span class="text-[13px] text-[#616061]">${files.length} ${files.length === 1 ? 'file' : 'files'} · PDF &amp; JPG</span>
+        </div>`;
+      if (!files.length) {
+        return `
+          <div class="bg-white px-4 sm:px-5 py-4">
+            ${head}
+            <div class="border-2 border-dashed border-gray-200 rounded-xl py-16 text-center">
+              <div class="text-4xl mb-2">📂</div>
+              <div class="font-black text-[16px] text-[#1D1C1D]">${ch.label} — coming soon</div>
+              <p class="text-[13px] text-[#616061] mt-1">Work for this folder is being added.</p>
+            </div>
+          </div>`;
+      }
       return `
         <div class="bg-white px-4 sm:px-5 py-4">
-          <div class="flex items-center gap-2 mb-4">
-            <span class="text-[10px] font-bold uppercase tracking-wider bg-gray-200/80 text-[#616061] px-1.5 py-0.5 rounded">BRAND IDENTITY</span>
-            <span class="text-[13px] text-[#616061]">${logoFiles.length} logos designed &amp; refined</span>
-          </div>
+          ${head}
           <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
-            ${logoFiles.map((l) => `
-              <figure class="m-0 bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg hover:border-gray-300 transition group">
-                <div class="aspect-square bg-white flex items-center justify-center p-2">
-                  <img src="${l.file}" alt="${l.name} logo" loading="lazy" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" />
-                </div>
-                <figcaption class="px-3 py-2 border-t border-gray-100 text-[12px] font-bold text-[#1D1C1D] text-center truncate">${l.name}</figcaption>
-              </figure>
-            `).join('')}
+            ${files.map((f, i) => {
+              const pdf = fileKind(f.file) === 'pdf';
+              return `
+                <figure class="m-0 bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg hover:border-gray-300 transition group flex flex-col">
+                  <button onclick="openViewer('${id}', ${i})" class="aspect-square bg-white flex items-center justify-center p-2 w-full cursor-zoom-in">
+                    ${pdf
+                      ? `<div class="flex flex-col items-center gap-2"><div class="w-16 h-20 rounded bg-[#E01E5A] text-white text-sm font-black flex items-center justify-center shadow">PDF</div><span class="text-[11px] text-[#616061]">Click to preview</span></div>`
+                      : `<img src="${f.file}" alt="${f.title}" loading="lazy" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" />`}
+                  </button>
+                  <figcaption class="px-3 py-2 border-t border-gray-100 flex items-center justify-between gap-2">
+                    <span class="text-[12px] font-bold text-[#1D1C1D] truncate">${f.title}</span>
+                    <a href="${f.file}" download class="text-[11px] font-bold text-[#1264A3] hover:underline shrink-0">⬇ Download</a>
+                  </figcaption>
+                </figure>`;
+            }).join('')}
           </div>
-        </div>
-      `;
+        </div>`;
     }
 
-    function renderPdfGrid() {
+    function renderResume() {
       return `
-        <div class="px-4 sm:px-5 py-3">
-          <div class="flex items-center gap-2 mb-3">
-            <span class="text-[10px] font-bold uppercase tracking-wider bg-gray-200/80 text-[#616061] px-1.5 py-0.5 rounded">PORTFOLIO</span>
-            <span class="text-[13px] text-[#616061]">${pdfFiles.length} PDFs · click Preview to read here, or Download to save</span>
+        <div class="bg-white px-4 sm:px-5 py-4">
+          <div class="flex items-center justify-between gap-3 flex-wrap mb-4">
+            <div>
+              <h3 class="text-[20px] font-black text-[#1D1C1D]">Mayur Hurpude — Resume</h3>
+              <p class="text-[13px] text-[#616061]">UX/UI &amp; Brand Designer · Indore, Madhya Pradesh</p>
+            </div>
+            <div class="flex gap-2">
+              <a href="${RESUME_FILE}" download class="px-3 py-1.5 rounded bg-[#007A5A] hover:bg-[#148567] text-white text-[13px] font-bold transition">⬇ Download PDF</a>
+              <a href="${RESUME_FILE}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded border border-gray-300 hover:bg-gray-50 text-[#1D1C1D] text-[13px] font-bold transition">Open in new tab ↗</a>
+            </div>
           </div>
-          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
-            ${pdfFiles.map((f, i) => `
-              <div class="border border-gray-200 rounded-lg p-3.5 hover:shadow-md hover:border-gray-300 transition bg-white flex flex-col">
-                <div class="flex items-start gap-3">
-                  <div class="w-11 h-14 rounded bg-[#E01E5A] text-white text-[11px] font-black flex items-center justify-center shrink-0 shadow-sm">PDF</div>
-                  <div class="min-w-0">
-                    <div class="font-black text-[15px] text-[#1D1C1D] leading-tight">${f.title}</div>
-                    <span class="inline-block mt-1 text-[10px] font-bold uppercase tracking-wider bg-[#F4F8FB] text-[#1264A3] px-1.5 py-0.5 rounded">${f.tag}</span>
-                  </div>
-                </div>
-                <p class="text-[13px] text-[#616061] mt-2.5 flex-1">${f.desc}</p>
-                <div class="flex gap-2 mt-3">
-                  <button onclick="openPdf(${i})" class="flex-1 text-[12px] font-bold py-1.5 rounded bg-[#007A5A] hover:bg-[#148567] text-white transition">👁 Preview</button>
-                  <a href="${f.file}" download class="flex-1 text-center text-[12px] font-bold py-1.5 rounded border border-gray-300 hover:bg-gray-50 text-[#1D1C1D] transition">⬇ Download</a>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        </div>
-      `;
+          <iframe src="${RESUME_FILE}#view=FitH" title="Resume preview" class="w-full h-[72vh] border border-gray-200 rounded-lg bg-gray-50"></iframe>
+          <p class="text-[12px] text-[#616061] mt-2">Preview not showing on your device? Use <strong>Download PDF</strong> or <strong>Open in new tab</strong>.</p>
+        </div>`;
     }
 
-    function openPdf(i) {
-      const f = pdfFiles[i];
-      document.getElementById('pdf-modal-title').textContent = f.title;
-      document.getElementById('pdf-modal-frame').src = f.file;
-      document.getElementById('pdf-modal-newtab').href = f.file;
-      document.getElementById('pdf-modal-download').href = f.file;
-      document.getElementById('pdf-modal').classList.remove('hidden');
-      document.getElementById('pdf-modal').classList.add('flex');
+    function renderBehance() {
+      const folders = channels.filter((c) => c.group === 'folder');
+      return `
+        <div class="bg-white px-4 sm:px-5 py-4">
+          <div class="border border-gray-200 rounded-xl p-5 max-w-2xl">
+            <div class="flex items-center gap-3 mb-3">
+              <span class="w-12 h-12 rounded-lg bg-[#1769FF] text-white text-lg font-black flex items-center justify-center">Bē</span>
+              <div>
+                <h3 class="text-[20px] font-black text-[#1D1C1D] leading-tight">Behance Portfolio</h3>
+                <p class="text-[13px] text-[#616061]">behance.net/mayur_ux</p>
+              </div>
+            </div>
+            <p class="text-[14px] text-[#1D1C1D] leading-relaxed">Full case studies and project galleries live on my Behance profile — branding, UX/UI, packaging and more.</p>
+            <a href="${BEHANCE_URL}" target="_blank" rel="noopener noreferrer" class="inline-block mt-4 px-4 py-2 rounded bg-[#1769FF] hover:opacity-90 text-white text-[13px] font-bold transition">Open Behance ↗</a>
+          </div>
+          <div class="mt-6">
+            <h4 class="text-[12px] font-bold uppercase tracking-wider text-[#616061] mb-2">Or browse work folders here</h4>
+            <div class="flex flex-wrap gap-2">
+              ${folders.map((f) => `<button onclick="selectChannel('${f.id}')" class="px-2.5 py-1 rounded-full border border-gray-300 hover:bg-gray-50 text-[12px] font-bold text-[#1D1C1D]">📁 ${f.label}</button>`).join('')}
+            </div>
+          </div>
+        </div>`;
     }
-    function closePdf() {
-      const m = document.getElementById('pdf-modal');
+
+    // ---- Viewer (PDF + image lightbox) ----
+    function openViewer(id, i) {
+      const f = folderFiles[id][i];
+      const pdf = fileKind(f.file) === 'pdf';
+      const frame = document.getElementById('viewer-frame');
+      const wrap = document.getElementById('viewer-img-wrap');
+      const img = document.getElementById('viewer-img');
+      document.getElementById('viewer-title').textContent = f.title;
+      document.getElementById('viewer-newtab').href = f.file;
+      document.getElementById('viewer-download').href = f.file;
+      if (pdf) {
+        frame.src = f.file;
+        frame.style.display = 'block';
+        wrap.style.display = 'none';
+      } else {
+        img.src = f.file;
+        img.alt = f.title;
+        wrap.style.display = 'flex';
+        frame.style.display = 'none';
+      }
+      const m = document.getElementById('viewer');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeViewer() {
+      const m = document.getElementById('viewer');
       m.classList.add('hidden');
       m.classList.remove('flex');
-      document.getElementById('pdf-modal-frame').src = '';
+      document.getElementById('viewer-frame').src = 'about:blank';
+      document.getElementById('viewer-img').src = '';
     }
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closePdf(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeViewer(); });
 
     // Messages stored per channel ID
     const messagesByChannel = {
@@ -695,7 +768,7 @@
           photo: PROFILE_PHOTO,
           avatarBg: 'from-[#2BAC76] to-[#1164A3]',
           time: '09:46 AM',
-          text: `Explore the channels on the left to dive into my experience, **#stayvista-brand**, **#bikayi-design-system**, **#stage-and-foodmate**, and **#packaging-and-merch**—or drop a message right below!`,
+          text: `Explore the **Starred** items and the folders on the left — **Branding, Logo, Brochures, Websites** and more — check out **My Resume**, or drop a message right below!`,
           reactions: [{ emoji: '🚀', count: 6, active: false }],
         },
       ],
@@ -799,7 +872,7 @@
         },
       ],
 
-      'stage-and-foodmate': [
+      'stage': [
         {
           id: 'm-st-1',
           author: 'Mayur Hurpude',
@@ -808,12 +881,12 @@
           avatarBg: 'from-[#2BAC76] to-[#1164A3]',
           badge: 'MEDIA & MOTION',
           time: '12:05 PM',
-          text: `At **Vatsana Technologies**, I wore both the **Graphic Designer** and **Video Editor** hats across **STAGE**, **FoodMate**, and **Catch Up**.`,
+          text: `At **Vatsana Technologies**, I wore both the **Graphic Designer** and **Video Editor** hats for the **STAGE** app (stage.in), and supported **Catch Up** too.`,
           attachment: {
             accent: '#E01E5A',
-            title: 'STAGE & FoodMate — Digital Content, Video & App Assets',
+            title: 'STAGE — Social Creatives, Thumbnails & App Assets',
             subtitle: 'June 2018 – Nov 2020',
-            body: 'High-impact social media creatives, video thumbnails & cover designs, edited food videos, UI layout elements, logos, iconography, and motion assets.',
+            body: 'Social media creatives and promotional graphics, video thumbnails & cover designs, UI layout elements, icons, logos and animation.',
             mockupType: 'stage',
             threadKey: 'stage',
           },
@@ -821,25 +894,25 @@
         },
       ],
 
-      'packaging-and-merch': [
+      'foodmate': [
         {
-          id: 'm-pk-1',
+          id: 'm-fm-1',
           author: 'Mayur Hurpude',
           initials: 'MH',
           photo: PROFILE_PHOTO,
           avatarBg: 'from-[#2BAC76] to-[#1164A3]',
-          badge: 'PRINT & PACKAGING',
-          time: '01:00 PM',
-          text: `A few favorite tactile brand & packaging explorations—from food boxes to hospitality gifting and playful sticker merch:`,
+          badge: 'VIDEO & BANNERS',
+          time: '12:20 PM',
+          text: `At **FoodMate**, I edited food videos and planned web banners and ads — always tuned to the audience and the client's goals.`,
           attachment: {
-            accent: '#ECB22E',
-            title: "Gram's Tiffin · StayVista Gift Box · Caricature Stickers",
-            subtitle: 'Packaging, Mockups & Print-Ready Merch',
-            body: "• **Gram's Tiffin:** Custom lunch box packaging mockups.\n• **StayVista Gift Box:** Branded electric toothbrush guest gift box.\n• **Sticker Series:** Print-ready dosa & samosa caricature laptop stickers.",
-            mockupType: 'packaging',
-            threadKey: 'packaging',
+            accent: '#F59E0B',
+            title: 'FoodMate — Food Video Edits & Web Banners',
+            subtitle: 'June 2018 – Nov 2020',
+            body: 'Food video editing tailored for audience & client goals, plus web banners and ads for FoodMate.',
+            mockupType: 'foodmate',
+            threadKey: 'foodmate',
           },
-          reactions: [{ emoji: '📦', count: 16, active: false }, { emoji: '😋', count: 11, active: false }],
+          reactions: [{ emoji: '🍽️', count: 9, active: false }, { emoji: '🎬', count: 6, active: false }],
         },
       ],
 
@@ -1051,14 +1124,31 @@
         return `
           <div class="mt-3 rounded-md border border-gray-200 overflow-hidden bg-gradient-to-r from-[#2D0A1B] via-[#6E1234] to-[#E01E5A] p-4 text-white">
             <div class="flex items-center justify-between text-[10px] uppercase tracking-widest opacity-80 mb-2">
-              <span>STAGE · FoodMate · Catch Up</span>
+              <span>STAGE · Catch Up</span>
               <span>2018 – 2020</span>
             </div>
             <div class="flex items-center gap-3">
               <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-lg">▶</div>
               <div>
-                <div class="font-bold text-[13px]">Video Thumbnails, Food Edits &amp; Social</div>
+                <div class="font-bold text-[13px]">Thumbnails, Covers &amp; Social</div>
                 <div class="text-[11px] opacity-80">Logos · Motion · UI Layout Elements</div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      if (type === 'foodmate') {
+        return `
+          <div class="mt-3 rounded-md border border-gray-200 overflow-hidden bg-gradient-to-r from-[#3B1A00] via-[#9A3412] to-[#F59E0B] p-4 text-white">
+            <div class="flex items-center justify-between text-[10px] uppercase tracking-widest opacity-80 mb-2">
+              <span>FoodMate</span>
+              <span>2018 – 2020</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-lg">🍽️</div>
+              <div>
+                <div class="font-bold text-[13px]">Food Video Edits &amp; Web Banners</div>
+                <div class="text-[11px] opacity-80">Ads · Banners · Premiere Pro</div>
               </div>
             </div>
           </div>
@@ -1092,20 +1182,17 @@
     // RENDER SIDEBAR
     // =========================================================================
     function renderSidebar() {
-      const chList = document.getElementById('channels-list');
-      chList.innerHTML = channels
-        .map(
-          (ch) => `
-          <button
-            onclick="selectChannel('${ch.id}')"
-            class="channel-item ${currentChannelId === ch.id ? 'active' : ''} w-full flex items-center gap-2 px-2.5 py-1 rounded-md hover:bg-[#350D36] text-left transition-colors"
-          >
-            <span class="opacity-80 font-bold">#</span>
-            <span class="truncate">${ch.name}</span>
-          </button>
-        `
-        )
-        .join('');
+      const btn = (ch) => `
+        <button
+          onclick="selectChannel('${ch.id}')"
+          class="channel-item ${currentChannelId === ch.id ? 'active' : ''} w-full flex items-center gap-2 px-2.5 py-1 rounded-md hover:bg-[#350D36] text-left transition-colors"
+        >
+          <span class="w-4 text-center shrink-0">${ch.icon || '#'}</span>
+          <span class="truncate">${ch.label || ch.name}</span>
+        </button>`;
+      document.getElementById('quick-links').innerHTML = channels.filter((c) => c.group === 'view').map(btn).join('');
+      document.getElementById('starred-list').innerHTML = channels.filter((c) => c.group === 'starred').map(btn).join('');
+      document.getElementById('channels-list').innerHTML = channels.filter((c) => c.group === 'folder').map(btn).join('');
 
       const dmList = document.getElementById('dms-list');
       dmList.innerHTML = dms
@@ -1139,10 +1226,10 @@
 
       // Update Header
       if (ch) {
-        document.getElementById('channel-header-title').textContent = `# ${ch.name}`;
+        document.getElementById('channel-header-title').textContent = `${ch.icon || '#'} ${ch.label || ch.name}`;
         document.getElementById('channel-header-desc').textContent = ch.desc;
         document.getElementById('member-count').textContent = ch.members;
-        document.getElementById('composer-input').placeholder = `Message #${ch.name}`;
+        document.getElementById('composer-input').placeholder = `Message ${ch.label || ch.name}`;
       } else if (dm) {
         document.getElementById('channel-header-title').textContent = dm.name;
         document.getElementById('channel-header-desc').textContent = 'Direct Message';
@@ -1150,11 +1237,14 @@
         document.getElementById('composer-input').placeholder = `Message ${dm.name}`;
       }
 
-      const introBanner = ch
+      const isView = !!ch && (ch.group === 'folder' || ch.group === 'view');
+      document.getElementById('composer-wrap').style.display = isView ? 'none' : '';
+
+      const introBanner = isView ? '' : ch
         ? `
           <div class="px-5 pt-7 pb-4 border-b border-gray-100 mb-2">
             <div class="w-14 h-14 rounded-xl bg-gray-100 flex items-center justify-center text-2xl font-black text-[#1D1C1D] mb-3">#</div>
-            <h3 class="text-[24px] font-black text-[#1D1C1D]">Welcome to #${ch.name}!</h3>
+            <h3 class="text-[24px] font-black text-[#1D1C1D]">Welcome to ${ch.label || ch.name}!</h3>
             <p class="text-[14px] text-[#616061] mt-1">${ch.desc}. Click any reaction to interact, or click <strong>View Thread / Case Study</strong> on cards for full details.</p>
           </div>
         `
@@ -1246,8 +1336,8 @@
         })
         .join('');
 
-      container.innerHTML = introBanner + (currentChannelId === 'pdf-portfolio' ? renderPdfGrid() : currentChannelId === 'logo-wall' ? renderLogoWall() : msgHtml);
-      container.scrollTop = container.scrollHeight;
+      container.innerHTML = introBanner + (currentChannelId === 'resume' ? renderResume() : currentChannelId === 'behance' ? renderBehance() : ch && ch.group === 'folder' ? renderFolder(ch.id) : msgHtml);
+      container.scrollTop = isView ? 0 : container.scrollHeight;
     }
 
     // =========================================================================
@@ -1471,22 +1561,20 @@
 
       const matches = [];
       channels.forEach((ch) => {
-        if (ch.name.toLowerCase().includes(q) || ch.desc.toLowerCase().includes(q)) {
-          matches.push({ type: 'channel', id: ch.id, title: `# ${ch.name}`, snippet: ch.desc });
+        if ((ch.label || ch.name).toLowerCase().includes(q) || ch.desc.toLowerCase().includes(q)) {
+          matches.push({ type: 'channel', id: ch.id, title: `${ch.icon || '#'} ${ch.label || ch.name}`, snippet: ch.desc });
         }
       });
 
-      logoFiles.forEach((l) => {
-        if (l.name.toLowerCase().includes(q)) {
-          matches.push({ type: 'logo', id: 'logo-wall', title: '# logo-wall', snippet: l.name });
-        }
+      Object.entries(folderFiles).forEach(([fid, arr]) => {
+        const fch = channels.find((c) => c.id === fid);
+        arr.forEach((f) => {
+          if (f.title.toLowerCase().includes(q)) {
+            matches.push({ type: 'file', id: fid, title: `📁 ${fch ? fch.label : fid}`, snippet: f.title });
+          }
+        });
       });
-
-      pdfFiles.forEach((f) => {
-        if (`${f.title} ${f.desc} ${f.tag}`.toLowerCase().includes(q)) {
-          matches.push({ type: 'pdf', id: 'pdf-portfolio', title: '# pdf-portfolio', snippet: f.title });
-        }
-      });
+      if ('resume cv'.includes(q)) matches.push({ type: 'view', id: 'resume', title: '📄 My Resume', snippet: 'View & download my resume (PDF)' });
 
       Object.entries(messagesByChannel).forEach(([chId, msgs]) => {
         msgs.forEach((m) => {
