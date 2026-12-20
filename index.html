@@ -641,7 +641,7 @@
                 <figure class="m-0 bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg hover:border-gray-300 transition group flex flex-col">
                   <button onclick="openViewer('${id}', ${i})" class="aspect-square bg-white flex items-center justify-center p-2 w-full cursor-zoom-in">
                     ${pdf
-                      ? `<div class="flex flex-col items-center gap-2"><div class="w-16 h-20 rounded bg-[#E01E5A] text-white text-sm font-black flex items-center justify-center shadow">PDF</div><span class="text-[11px] text-[#616061]">Click to preview</span></div>`
+                      ? `<canvas data-pdf="${f.file}" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" style="display:none"></canvas><div data-fallback class="flex flex-col items-center gap-2"><div class="w-16 h-20 rounded bg-[#E01E5A] text-white text-sm font-black flex items-center justify-center shadow">PDF</div><span class="text-[11px] text-[#616061]">Click to preview</span></div>`
                       : `<img src="${f.file}" alt="${f.title}" loading="lazy" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" />`}
                   </button>
                   <figcaption class="px-3 py-2 border-t border-gray-100 text-center">
@@ -695,6 +695,46 @@
         </div>`;
     }
 
+    // ---- PDF first-page thumbnails (pdf.js, loaded only when needed) ----
+    const PDFJS_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
+    let pdfjsPromise = null;
+    function loadPdfJs() {
+      if (pdfjsPromise) return pdfjsPromise;
+      pdfjsPromise = new Promise((resolve, reject) => {
+        if (window.pdfjsLib) return resolve(window.pdfjsLib);
+        const sc = document.createElement('script');
+        sc.src = PDFJS_BASE + 'pdf.min.js';
+        sc.onload = () => {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + 'pdf.worker.min.js';
+          resolve(window.pdfjsLib);
+        };
+        sc.onerror = reject;
+        document.head.appendChild(sc);
+      });
+      return pdfjsPromise;
+    }
+    async function renderPdfThumbs() {
+      const canvases = Array.from(document.querySelectorAll('canvas[data-pdf]'));
+      if (!canvases.length) return;
+      let lib;
+      try { lib = await loadPdfJs(); } catch (e) { return; }
+      for (const cv of canvases) {
+        try {
+          const pdf = await lib.getDocument(cv.dataset.pdf).promise;
+          const page = await pdf.getPage(1);
+          const base = page.getViewport({ scale: 1 });
+          const vp = page.getViewport({ scale: 700 / base.width });
+          cv.width = vp.width;
+          cv.height = vp.height;
+          await page.render({ canvasContext: cv.getContext('2d'), viewport: vp }).promise;
+          if (!cv.isConnected) continue;
+          cv.style.display = 'block';
+          const fb = cv.parentElement.querySelector('[data-fallback]');
+          if (fb) fb.style.display = 'none';
+        } catch (e) { /* keep the PDF badge as fallback */ }
+      }
+    }
+
     // ---- Viewer (PDF + image lightbox) ----
     function openViewer(id, i) {
       const f = folderFiles[id][i];
@@ -705,7 +745,7 @@
       document.getElementById('viewer-title').textContent = f.title;
       document.getElementById('viewer-newtab').href = f.file;
       if (pdf) {
-        frame.src = f.file;
+        frame.src = f.file + '#toolbar=0&navpanes=0';
         frame.style.display = 'block';
         wrap.style.display = 'none';
       } else {
@@ -1341,6 +1381,7 @@
 
       container.innerHTML = introBanner + (currentChannelId === 'resume' ? renderResume() : currentChannelId === 'behance' ? renderBehance() : ch && ch.group === 'folder' ? renderFolder(ch.id) : msgHtml);
       container.scrollTop = isView ? 0 : container.scrollHeight;
+      renderPdfThumbs();
     }
 
     // =========================================================================
