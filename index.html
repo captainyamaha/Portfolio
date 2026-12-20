@@ -453,7 +453,6 @@
         <h3 id="viewer-title" class="font-black text-[15px] truncate"></h3>
         <div class="flex items-center gap-2 shrink-0 text-[12px] font-bold">
           <a id="viewer-newtab" href="#" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1 rounded border border-gray-300 hover:bg-gray-50">Open in new tab ↗</a>
-          <a id="viewer-download" href="#" download class="hidden sm:inline px-2.5 py-1 rounded border border-gray-300 hover:bg-gray-50">Download</a>
           <button onclick="closeViewer()" class="p-1.5 rounded hover:bg-gray-100 text-[#616061]" aria-label="Close">✕</button>
         </div>
       </div>
@@ -565,7 +564,7 @@
     // =========================================================================
     // RESUME — upload your resume PDF to the repo with exactly this file name
     // =========================================================================
-    const RESUME_FILE = 'Mayur-Hurpude-Resume.pdf';
+    const RESUME_FILE = 'resume.pdf';
     const BEHANCE_URL = 'https://www.behance.net/mayur_ux';
 
     // =========================================================================
@@ -575,11 +574,9 @@
     // `title` = caption shown under the file.
     // =========================================================================
     const folderFiles = {
-    'branding': [
-  { title: 'Sova by StayVista', file: 'branding/sova.pdf' },
-  { title: 'Fierce',            file: 'branding/fierce.pdf' },
-],
-        // { title: 'Brand Mockup',     file: 'branding/mockup-01.jpg' },
+      'branding': [
+        { title: 'Fierce', file: 'branding/fierce.pdf' },
+        { title: 'Sova',   file: 'branding/sova.pdf' },
       ],
       'logo': [
         { title: "it's UNITED",         file: 'its-united.png' },
@@ -595,7 +592,13 @@
         { title: 'LJ4CA',               file: 'lj4ca.png' },
         { title: "Gram's by StayVista", file: 'grams.png' },
       ],
-      'brochures':    [ /* { title: 'Brochure name', file: 'brochures/brochure-01.pdf' }, */ ],
+      'brochures': [
+        { title: "Gram's",       file: 'brochures/grams.pdf' },
+        { title: 'Vaana',        file: 'brochures/vaana.pdf' },
+        { title: 'Sova',         file: 'brochures/sova.pdf' },
+        { title: 'SV Residence', file: 'brochures/sv-residence.pdf' },
+        { title: 'StayVista',    file: 'brochures/stayvista.pdf' },
+      ],
       'websites':     [ /* { title: 'Website name',  file: 'websites/site-01.jpg' }, */ ],
       'emailers':     [ /* { title: 'Emailer name',  file: 'emailers/emailer-01.jpg' }, */ ],
       'ooh':          [ /* { title: 'Hoarding name', file: 'ooh/hoarding-01.jpg' }, */ ],
@@ -615,7 +618,7 @@
       const head = `
         <div class="flex items-center gap-2 mb-4 flex-wrap">
           <span class="text-[10px] font-bold uppercase tracking-wider bg-gray-200/80 text-[#616061] px-1.5 py-0.5 rounded">FOLDER</span>
-          <span class="text-[13px] text-[#616061]">${files.length} ${files.length === 1 ? 'file' : 'files'} · PDF &amp; JPG</span>
+          <span class="text-[13px] text-[#616061]">${files.length} ${files.length === 1 ? 'file' : 'files'} · click to view</span>
         </div>`;
       if (!files.length) {
         return `
@@ -641,9 +644,8 @@
                       ? `<div class="flex flex-col items-center gap-2"><div class="w-16 h-20 rounded bg-[#E01E5A] text-white text-sm font-black flex items-center justify-center shadow">PDF</div><span class="text-[11px] text-[#616061]">Click to preview</span></div>`
                       : `<img src="${f.file}" alt="${f.title}" loading="lazy" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" />`}
                   </button>
-                  <figcaption class="px-3 py-2 border-t border-gray-100 flex items-center justify-between gap-2">
-                    <span class="text-[12px] font-bold text-[#1D1C1D] truncate">${f.title}</span>
-                    <a href="${f.file}" download class="text-[11px] font-bold text-[#1264A3] hover:underline shrink-0">⬇ Download</a>
+                  <figcaption class="px-3 py-2 border-t border-gray-100 text-center">
+                    <span class="text-[12px] font-bold text-[#1D1C1D] truncate block">${f.title}</span>
                   </figcaption>
                 </figure>`;
             }).join('')}
@@ -702,7 +704,6 @@
       const img = document.getElementById('viewer-img');
       document.getElementById('viewer-title').textContent = f.title;
       document.getElementById('viewer-newtab').href = f.file;
-      document.getElementById('viewer-download').href = f.file;
       if (pdf) {
         frame.src = f.file;
         frame.style.display = 'block';
