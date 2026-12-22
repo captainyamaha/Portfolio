@@ -599,10 +599,26 @@
         { title: 'SV Residence', file: 'brochures/sv-residence.pdf' },
         { title: 'StayVista',    file: 'brochures/stayvista.pdf' },
       ],
-      'websites':     [ /* { title: 'Website name',  file: 'websites/site-01.jpg' }, */ ],
+      'websites': [
+        { title: 'Fierce', file: 'websites/fierce-web.jpg' },
+        { title: 'P&M',    file: 'websites/p-and-m.jpg' },
+        { title: 'Sova',   file: 'websites/sova-web.jpg' },
+        { title: 'Veilux', file: 'websites/veilux.jpg' },
+      ],
       'emailers':     [ /* { title: 'Emailer name',  file: 'emailers/emailer-01.jpg' }, */ ],
       'ooh':          [ /* { title: 'Hoarding name', file: 'ooh/hoarding-01.jpg' }, */ ],
-      'thumbnails':   [ /* { title: 'Thumbnail',     file: 'thumbnails/thumb-01.jpg' }, */ ],
+      'thumbnails':   [ /* files placed directly in Thumbnails, e.g. { title: 'Thumbnail', file: 'thumbnails/thumb-01.jpg' }, */ ],
+      // Files inside the "Fierce Lab" sub-folder of Thumbnails:
+      'thumbnails/fierce-lab': [
+        { title: 'Thumbnail 1', file: 'thumbnails/fierce-lab/thumb01.jpg' },
+        { title: 'Thumbnail 2', file: 'thumbnails/fierce-lab/thumb02.jpg' },
+        { title: 'Thumbnail 3', file: 'thumbnails/fierce-lab/thumb03.jpg' },
+        { title: 'Thumbnail 4', file: 'thumbnails/fierce-lab/thumb04.jpg' },
+        { title: 'Thumbnail 5', file: 'thumbnails/fierce-lab/thumb05.jpg' },
+        { title: 'Thumbnail 6', file: 'thumbnails/fierce-lab/thumb06.jpg' },
+        { title: 'Thumbnail 7', file: 'thumbnails/fierce-lab/thumb07.jpg' },
+        { title: 'Thumbnail 8', file: 'thumbnails/fierce-lab/thumb08.jpg' },
+      ],
       'food-menus':   [ /* { title: 'Menu name',     file: 'food-menus/menu-01.pdf' }, */ ],
       'creatives':    [ /* { title: 'Creative',      file: 'creatives/creative-01.jpg' }, */ ],
       'social-posts': [ /* { title: 'Post',          file: 'social-posts/post-01.jpg' }, */ ],
@@ -612,34 +628,72 @@
       return /\.pdf$/i.test(path) ? 'pdf' : 'image';
     }
 
+    // Sub-folders: shown as folder tiles inside a parent folder.
+    // Their files are listed in folderFiles['<parent>/<sub-id>'] above.
+    const subFolders = {
+      'thumbnails': [ { id: 'fierce-lab', label: 'Fierce Lab' } ],
+    };
+    let currentSub = null;
+    function openSub(sid) { currentSub = sid; renderMessages(); }
+    function closeSub() { currentSub = null; renderMessages(); }
+
     function renderFolder(id) {
       const ch = channels.find((c) => c.id === id);
-      const files = folderFiles[id] || [];
+      const subs = subFolders[id] || [];
+      const sub = currentSub ? subs.find((x) => x.id === currentSub) : null;
+      const key = sub ? `${id}/${sub.id}` : id;
+      const files = folderFiles[key] || [];
+      const crumb = sub
+        ? `<div class="flex items-center gap-2 mb-3 text-[14px]">
+             <button onclick="closeSub()" class="font-bold text-[#1264A3] hover:underline">← ${ch.label}</button>
+             <span class="text-[#616061]">/</span>
+             <span class="font-black text-[#1D1C1D]">📁 ${sub.label}</span>
+           </div>`
+        : '';
+      const countText = (!sub && subs.length)
+        ? `${subs.length} ${subs.length === 1 ? 'folder' : 'folders'}${files.length ? ' · ' + files.length + ' files' : ''}`
+        : `${files.length} ${files.length === 1 ? 'file' : 'files'} · click to view`;
       const head = `
         <div class="flex items-center gap-2 mb-4 flex-wrap">
           <span class="text-[10px] font-bold uppercase tracking-wider bg-gray-200/80 text-[#616061] px-1.5 py-0.5 rounded">FOLDER</span>
-          <span class="text-[13px] text-[#616061]">${files.length} ${files.length === 1 ? 'file' : 'files'} · click to view</span>
+          <span class="text-[13px] text-[#616061]">${countText}</span>
         </div>`;
-      if (!files.length) {
+      const subTiles = (!sub && subs.length)
+        ? `<div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 mb-4">
+            ${subs.map((x) => {
+              const n = (folderFiles[`${id}/${x.id}`] || []).length;
+              return `
+                <button onclick="openSub('${x.id}')" class="bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg hover:border-gray-300 transition text-left">
+                  <div class="aspect-square flex items-center justify-center bg-[#F8F8F8]"><span class="text-7xl">📁</span></div>
+                  <div class="px-3 py-2 border-t border-gray-100 text-center">
+                    <span class="text-[12px] font-bold text-[#1D1C1D] block truncate">${x.label}</span>
+                    <span class="text-[11px] text-[#616061]">${n} ${n === 1 ? 'file' : 'files'}</span>
+                  </div>
+                </button>`;
+            }).join('')}
+          </div>`
+        : '';
+      if (!files.length && !subTiles) {
         return `
           <div class="bg-white px-4 sm:px-5 py-4">
-            ${head}
+            ${crumb}${head}
             <div class="border-2 border-dashed border-gray-200 rounded-xl py-16 text-center">
               <div class="text-4xl mb-2">📂</div>
-              <div class="font-black text-[16px] text-[#1D1C1D]">${ch.label} — coming soon</div>
+              <div class="font-black text-[16px] text-[#1D1C1D]">${sub ? sub.label : ch.label} — coming soon</div>
               <p class="text-[13px] text-[#616061] mt-1">Work for this folder is being added.</p>
             </div>
           </div>`;
       }
       return `
         <div class="bg-white px-4 sm:px-5 py-4">
-          ${head}
+          ${crumb}${head}
+          ${subTiles}
           <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4">
             ${files.map((f, i) => {
               const pdf = fileKind(f.file) === 'pdf';
               return `
                 <figure class="m-0 bg-white border border-gray-200 rounded-xl overflow-hidden hover:shadow-lg hover:border-gray-300 transition group flex flex-col">
-                  <button onclick="openViewer('${id}', ${i})" class="aspect-square bg-white flex items-center justify-center p-2 w-full cursor-zoom-in">
+                  <button onclick="openViewer('${key}', ${i})" class="aspect-square bg-white flex items-center justify-center p-2 w-full cursor-zoom-in">
                     ${pdf
                       ? `<canvas data-pdf="${f.file}" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" style="display:none"></canvas><div data-fallback class="flex flex-col items-center gap-2"><div class="w-16 h-20 rounded bg-[#E01E5A] text-white text-sm font-black flex items-center justify-center shadow">PDF</div><span class="text-[11px] text-[#616061]">Click to preview</span></div>`
                       : `<img src="${f.file}" alt="${f.title}" loading="lazy" class="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300" />`}
@@ -1389,6 +1443,7 @@
     // =========================================================================
     function selectChannel(id, pushHistory = true) {
       currentChannelId = id;
+      currentSub = null;
       if (pushHistory && historyStack[historyIndex] !== id) {
         historyStack = historyStack.slice(0, historyIndex + 1);
         historyStack.push(id);
@@ -1611,10 +1666,10 @@
       });
 
       Object.entries(folderFiles).forEach(([fid, arr]) => {
-        const fch = channels.find((c) => c.id === fid);
+        const fch = channels.find((c) => c.id === fid.split('/')[0]);
         arr.forEach((f) => {
           if (f.title.toLowerCase().includes(q)) {
-            matches.push({ type: 'file', id: fid, title: `📁 ${fch ? fch.label : fid}`, snippet: f.title });
+            matches.push({ type: 'file', id: fid.split('/')[0], title: `📁 ${fch ? fch.label : fid}`, snippet: f.title });
           }
         });
       });
