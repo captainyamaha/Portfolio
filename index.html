@@ -79,6 +79,14 @@ section{scroll-margin-top:90px}
 .cur.blue span{background:#3bc2f0}
 .cur.red{color:#e0393e;opacity:0;transition:opacity .3s;z-index:9999}
 .cur.red span{background:#e0393e}
+
+/* Hide the native cursor on desktop/mouse devices */
+@media (pointer: fine) {
+  html, body, a, button, input, select, textarea, [onclick], .fc, .car, .g-tile .box {
+    cursor: none !important;
+  }
+}
+
 @keyframes float{0%,100%{transform:translate(0,0)}50%{transform:translate(10px,-12px)}}
 
 /* ---------- ABOUT ---------- */
@@ -838,16 +846,20 @@ const heroObs = new IntersectionObserver((es) => es.forEach((e) => { if (e.isInt
 heroObs.observe($('#top')); heroObs.observe($('#contact'));
 new IntersectionObserver((es) => es.forEach((e) => $('#nav').classList.toggle('dark', e.isIntersecting)), { rootMargin: '-40px 0px -92% 0px' }).observe($('#darkCore'));
 
-// Global cursors: "You" follows the mouse everywhere, "Mayur Hurpude" wanders randomly
+// Global cursors: "You" replaces the native mouse pointer everywhere, "Mayur Hurpude" wanders randomly
 (function () {
   const you = $('#you'), blue = document.querySelector('.cur.blue');
   const fine = matchMedia('(pointer:fine)').matches;
   if (fine) {
-    let tx = innerWidth * .7, ty = innerHeight * .5, cx = tx, cy = ty;
-    addEventListener('mousemove', (e) => { tx = e.clientX; ty = e.clientY; you.style.opacity = 1; }, { passive: true });
+    // Align the SVG arrow tip (3, 2 in the 24x24 viewBox) with the actual click hotspot
+    addEventListener('mousemove', (e) => {
+      you.style.transform = `translate(${e.clientX - 3}px, ${e.clientY - 2}px)`;
+      you.style.opacity = 1;
+    }, { passive: true });
     document.addEventListener('mouseleave', () => { you.style.opacity = 0; });
-    (function loop() { cx += (tx - cx) * .16; cy += (ty - cy) * .16; you.style.transform = `translate(${cx}px,${cy}px)`; requestAnimationFrame(loop); })();
-  } else { you.style.display = 'none'; }
+  } else {
+    you.style.display = 'none';
+  }
   if (blue) {
     const pick = () => ({ x: 20 + Math.random() * Math.max(100, innerWidth - 220), y: 90 + Math.random() * Math.max(100, innerHeight - 160) });
     let t = pick(), bx = innerWidth * .8, by = innerHeight * .6, next = 0;
